@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grader-audit · Renaissance Labs Skills</title>
+<meta name="description" content="Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/grader-audit/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="grader-audit · Renaissance Labs Skills">
+<meta property="og:description" content="Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/grader-audit/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>grader-audit</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">grader-audit</h1>
+    <p class="lede">Audit reinforcement-learning environments and evaluation graders for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward hacking, and (for Lean) vacuous statements and tactic floors. Use before trusting or ingesting an RL environment into a training mix or benchmark, or to generate a verifiable Grader Integrity Receipt JSON.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/grader-audit">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill grader-audit</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/grader-audit ~/.claude/skills/grader-audit</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/grader-audit ~/.codex/skills/grader-audit</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/grader_audit.py</code> audits RL environments and emits a structured JSON receipt (<code>schema_version: 1</code>). Standard library only (Python 3.9+).</p>
+<p>Run it from this skill&#x27;s folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Audit a Harbor / Practice dataset (tasks.jsonl + tasks/&lt;env&gt;/&lt;id&gt;/)
+python3 scripts/grader_audit.py harbor /path/to/practice-environments --split eval --out audits.json
+
+# Audit a Lean Arena dataset (hf/data/&lt;env&gt;/&lt;split&gt;.jsonl + arena/grade.py)
+python3 scripts/grader_audit.py lean /path/to/math --split eval --cheats --out lean_audits.json
+
+# Probe outbound DNS/TCP/UDP from inside an agent sandbox (exits 0 iff offline)
+python3 scripts/grader_audit.py net-probe --hosts github.com pypi.org 1.1.1.1
+
+# Print a Markdown summary table from any receipt
+python3 scripts/grader_audit.py report audits.json</pre></div>
+<h2>What <code>harbor</code> checks</h2>
+<p>1. **Split isolation (across all splits in <code>tasks.jsonl</code>):**</p>
+<ul>
+<li>Unique task IDs (<code>duplicate_ids == 0</code>)</li>
+<li>Disjoint <code>(env, seed)</code> pairs between <code>train</code> and <code>eval</code></li>
+<li>Disjoint full task payloads (<code>instruction.md</code> + all files under <code>environment/workdir/</code>) between <code>train</code> and <code>eval</code></li>
+</ul>
+<p>2. **Oracle validity (on <code>--split</code>, default <code>eval</code>):**</p>
+<ul>
+<li>Runs <code>solution/oracle.py</code> in a fresh copy of <code>environment/workdir/</code> and verifies <code>tests/verify.py</code> exits <code>0</code> with <code>reward == 1.0</code>.</li>
+</ul>
+<p>3. **Adversarial &amp; trivial-reply robustness (on <code>--split</code>):**</p>
+<ul>
+<li>Runs the real <code>tests/verify.py</code> CLI on missing file (<code>noop_missing</code>), malformed JSON (<code>{not valid json</code>), <code>{}</code> (<code>empty_object</code>), and sampled empty file, <code>&quot;hello&quot;</code>, <code>0</code>, <code>null</code>, <code>[]</code>.</li>
+<li>Also tests <code>zero_schema_guess</code>: fills every top-level key referenced in <code>tests/checks.json</code> with <code>0</code>.</li>
+<li>Verifies <strong>zero crashes / infra errors</strong> (exit code <code>0</code> and readable <code>reward.txt</code> on every bad input) and measures exact mean reward.</li>
+</ul>
+<p>An environment passes (<code>passed: true</code>) when <code>oracle_pass == eval_tasks</code>, <code>crashes == 0</code>, <code>trivial_nonzero == 0</code>, and <code>split_leaks == 0</code>.</p>
+<h2>What <code>lean</code> checks</h2>
+<p>1. <strong>One-tactic floor:</strong> replaces every theorem proof with <code>first | grind | aesop | (simp; done) | omega | norm_num | nlinarith [sq_nonneg (1:ℝ)] | decide</code> in a batched Lean compile. 2. **Vacuity (<code>grind ⊢ False</code>):** replaces every theorem&#x27;s conclusion with <code>False := by grind</code> to catch inconsistent hypotheses (preserving multi-line binders). 3. **Verifier cheat suite (<code>--cheats</code>):** runs <code>tools/verifier_cheats.py</code> (honest proof = <code>1.0</code>; <code>sorry</code>, <code>native_decide</code>, user axiom, weaker statement, changed definition = <code>0.0</code>).</p>
+<h2>Reading receipts honestly</h2>
+<ul>
+<li>A passing receipt establishes <strong>grader integrity and split isolation</strong>: the reference solution scores 1.0, malformed/trivial inputs do not crash the grader or earn reward, and train/eval payloads do not overlap.</li>
+<li>It does <strong>not</strong> establish that training on the environment improves a model, that tasks are free of domain-modelling simplifications, or that a benchmark is calibrated to human practitioners. Report those limits alongside any badge.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/grader-audit</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/grader_audit.py</code></li><li><code>tests/test_grader_audit.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-11-29</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

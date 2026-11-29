@@ -3,231 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hf-dataset-search · Renaissance Labs skills</title>
-<meta name="description" content="An agent skill that searches metadata for every public dataset on the Hugging Face Hub from a local index, without downloading any dataset.">
-<style>
-:root {
-  --paper: #fdfaf3;
-  --card: #f7f1e4;
-  --ink: #1c1a17;
-  --ink-soft: #625b52;
-  --ink-faint: #958c80;
-  --rule: #e6dfd1;
-  --gold: #9a7a48;
-  --code-bg: #211e1a;
-  --code-ink: #efe8da;
-  --code-dim: #a79d8c;
-  --serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --gutter: clamp(16px, 5vw, 64px);
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--sans); font-size: 17px; line-height: 1.6;
-}
-a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
-a:hover { color: var(--gold); }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--gutter); }
-header.top {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 22px 0; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--ink-soft);
-}
-header.top .brand { font-family: var(--serif); font-size: 17px; color: var(--ink); text-decoration: none; }
-.hero { padding: clamp(48px, 9vw, 104px) 0 clamp(32px, 5vw, 56px); }
-.eyebrow { font-family: var(--mono); font-size: 13px; color: var(--gold); letter-spacing: .02em; }
-h1 {
-  font-family: var(--serif); font-weight: 500; letter-spacing: -.015em;
-  font-size: clamp(36px, 6.4vw, 66px); line-height: 1.05; margin: 14px 0 22px; max-width: 15ch;
-  text-wrap: balance;
-}
-.lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-soft); max-width: 60ch; margin: 0; }
-.facts {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0;
-}
-.facts div { padding: 22px 18px 20px 0; }
-.facts div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
-.facts dt { font-size: 13px; color: var(--ink-soft); order: 2; }
-.facts dd { margin: 0; font-family: var(--serif); font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; }
-.facts div { display: flex; flex-direction: column; gap: 6px; }
-section { padding: clamp(40px, 6vw, 72px) 0 0; }
-h2 {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3.6vw, 36px);
-  line-height: 1.15; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance;
-}
-h3 { font-size: 16px; margin: 0 0 6px; }
-p { margin: 0 0 16px; max-width: 66ch; }
-.soft { color: var(--ink-soft); }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: s; }
-.steps li {
-  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 16px 16px;
-  counter-increment: s; position: relative;
-}
-.steps li::before {
-  content: counter(s); font-family: var(--serif); font-size: 15px; color: var(--gold);
-  display: block; margin-bottom: 8px;
-}
-.steps p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 10px; line-height: 1.5; }
-.steps .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin: 0; }
-pre {
-  background: var(--code-bg); color: var(--code-ink); font-family: var(--mono); font-size: 13px;
-  line-height: 1.55; padding: 16px 18px; border-radius: 10px; overflow-x: auto; margin: 0 0 18px;
-}
-pre .c { color: var(--code-dim); }
-pre .p { color: #d9b77c; }
-code { font-family: var(--mono); font-size: .9em; background: var(--card); padding: 1px 5px; border-radius: 4px; }
-pre code { background: none; padding: 0; font-size: inherit; }
-.tablewrap { overflow-x: auto; margin: 18px 0 0; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 520px; }
-th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
-.bars { margin: 22px 0 0; padding: 0; list-style: none; max-width: 720px; }
-.bars li { display: grid; grid-template-columns: 170px 1fr 52px; gap: 12px; align-items: center; padding: 7px 0; font-size: 15px; }
-.bars .track { height: 10px; background: var(--rule); border-radius: 5px; overflow: hidden; }
-.bars .fill { display: block; height: 100%; background: var(--gold); border-radius: 5px; }
-.bars .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
-.two > div { min-width: 0; }
-ul.plain { padding-left: 20px; margin: 0 0 16px; max-width: 66ch; }
-ul.plain li { margin-bottom: 8px; }
-footer { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--rule); padding: 24px 0 48px; font-size: 14px; color: var(--ink-soft); }
-@media (max-width: 760px) {
-  .facts { grid-template-columns: 1fr 1fr; }
-  .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .facts div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .two { grid-template-columns: 1fr; gap: 8px; }
-  .bars li { grid-template-columns: 120px 1fr 46px; font-size: 14px; }
-}
-@media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
-</style>
+<title>Renaissance Labs · Open Agent Skills</title>
+<meta name="description" content="Open-source SKILL.md packages for AI labs: Hugging Face dataset/model/org search and RL grader auditing.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="Renaissance Labs · Open Agent Skills">
+<meta property="og:description" content="Open-source SKILL.md packages for AI labs: Hugging Face dataset/model/org search and RL grader auditing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
 </head>
 <body>
-<div class="wrap">
-
-<header class="top">
-  <a class="brand" href="https://renaissancelabs.eu">Renaissance Labs</a>
-  <span><a href="https://github.com/RenaissanceLabs-EU/skills">github.com/RenaissanceLabs-EU/skills</a></span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/" aria-current="page">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
 </header>
-
-<div class="hero">
-  <div class="eyebrow">skills / hf-dataset-search</div>
-  <h1>Every dataset on Hugging Face, searchable by an agent.</h1>
-  <p class="lede">A skill for Claude and other coding agents. It keeps a local index of metadata for every public dataset on the Hub and answers questions about them in seconds. No dataset is ever downloaded.</p>
+<main id="main">
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Renaissance Labs &middot; Open Agent Skills</p>
+    <h1>Skills for agents that <em>build intelligence</em>.</h1>
+    <p class="lede">Self-contained <code>SKILL.md</code> packages and zero-dependency Python scripts for dataset discovery, model research, and RL grader auditing. Built for frontier and open labs; MIT licensed.</p>
+    <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+for d in ~/.renaissance-skills/*/SKILL.md; do s=$(basename &quot;$(dirname &quot;$d&quot;)&quot;); ln -sfn &quot;$(dirname &quot;$d&quot;)&quot; ~/.claude/skills/&quot;$s&quot;; done</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+for d in ~/.renaissance-skills/*/SKILL.md; do s=$(basename &quot;$(dirname &quot;$d&quot;)&quot;); ln -sfn &quot;$(dirname &quot;$d&quot;)&quot; ~/.codex/skills/&quot;$s&quot;; done</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git
+# Point any agent at &lt;skill&gt;/SKILL.md</pre></div></div>
 </div>
-
-<dl class="facts">
-  <div><dd>1,151,565</dd><dt>public datasets indexed on 26 November 2026</dt></div>
-  <div><dd>2 GB</dd><dt>one SQLite file</dt></div>
-  <div><dd>295 MB</dd><dt>one vector per dataset</dt></div>
-  <div><dd>15 min</dd><dt>to crawl the whole Hub</dt></div>
-</dl>
-
-<section>
-  <h2>How it works</h2>
-  <p>The skill is one Python file and a page of instructions. The file builds the index in three passes and then queries it. Everything except search by meaning runs on the Python standard library.</p>
-  <ol class="steps">
-    <li><h3>Crawl</h3><p>Reads the Hub's dataset listing, 1,000 records per request, and stores each card's tags, license, sizes and description.</p><p class="meta">crawl</p></li>
-    <li><h3>Enrich</h3><p>Asks the dataset viewer for exact row counts and column names where the card does not declare them.</p><p class="meta">enrich --all</p></li>
-    <li><h3>Embed</h3><p>Writes a 256-number vector for each dataset from its name, description, tags and columns. One minute on a laptop CPU.</p><p class="meta">embed</p></li>
-    <li><h3>Search</h3><p>Filters in SQL, matches keywords in a full-text index, or ranks all 1.15 million vectors against the question.</p><p class="meta">search</p></li>
-  </ol>
-</section>
-
-<section>
-  <h2>What an agent can ask</h2>
-  <p>Hard constraints go into filters. This asks for Swedish chat data under a permissive license that can be fetched without requesting access:</p>
-<pre><code><span class="p">$</span> python3 scripts/hfmeta.py search --lang sv --shape chat --license-class permissive --open
-
-DATASET                                                    DOWNL LIKES    ROWS LICENSE      SHAPE
-openeurollm/Dolci-Instruct-SFT-translated-decontaminated    7.4K     0    5.9M apache-2.0   chat
-lightblue/reasoning-multilingual-R1-Llama-70B-train          800    36    2.5K apache-2.0   chat
-lightblue/reranker_continuous_filt_max7_train                266     8    2.3M apache-2.0   chat,qa
-openeurollm/reasoning-traces-multilingual                    250     1    3.4K cc-by-4.0    chat</code></pre>
-  <p>A topic described in words goes to the vector index, and filters still apply:</p>
-<pre><code><span class="p">$</span> uv run -q scripts/hfmeta.py search --semantic medical question answering with explanations \
-      --modality text --min-rows 10000
-
-DATASET                                            DOWNL SCORE    ROWS LICENSE     SHAPE
-pavanmantha/pubmedqa-dataset                          30  0.68    211K mit         question-answering
-ANR-MALADES/MediQAl                                  548  0.68   32.6K cc-by-4.0   qa
-arkarchanmyaedev/medical-question-answering-data      23  0.64    1.3M mit         instruction
-Eladio/emrqa-msquad                                  547  0.64    163K -           qa
-
-<span class="c">top 4 by similarity, out of 116276 datasets that pass the filters</span></code></pre>
-  <p>Counting questions use <code>stats</code>, and <code>show</code> prints everything known about one dataset as JSON:</p>
-<pre><code><span class="p">$</span> python3 scripts/hfmeta.py stats --by column --shape preference
-<span class="p">$</span> python3 scripts/hfmeta.py show KBLab/overlim</code></pre>
-</section>
-
-<section>
-  <h2>What the index holds</h2>
-  <div class="tablewrap">
-  <table>
-    <thead><tr><th>Field</th><th>Source</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><td>Languages, tasks, modalities, formats</td><td>Hub tags</td><td><code>language:sv</code>, <code>modality:audio</code></td></tr>
-      <tr><td>License and license class</td><td>Card, then bucketed</td><td><code>cc-by-sa-4.0</code> → sharealike</td></tr>
-      <tr><td>Downloads, likes, created, modified, gated</td><td>Hub API</td><td>774K downloads</td></tr>
-      <tr><td>Rows and bytes</td><td>Dataset viewer, else card</td><td>61.6M rows</td></tr>
-      <tr><td>Column names and types</td><td>Dataset viewer, else card</td><td><code>conversations: list</code></td></tr>
-      <tr><td>Splits per config</td><td>Dataset viewer, else card</td><td><code>boolq_sv / train: 6,285</code></td></tr>
-      <tr><td>Shape</td><td>Guessed from column names</td><td>chat, instruction, qa, preference, speech</td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
-<section>
-  <h2>What the first crawl showed</h2>
-  <p>Most of the Hub is thinly described. Of the 1,151,565 public datasets on 26 November 2026, before any enrichment:</p>
-  <ul class="bars">
-    <li><span>have a dataset card</span><span class="track"><span class="fill" style="width:68.9%"></span></span><span class="pct">69%</span></li>
-    <li><span>declare a license</span><span class="track"><span class="fill" style="width:36.6%"></span></span><span class="pct">37%</span></li>
-    <li><span>declare their columns</span><span class="track"><span class="fill" style="width:29.8%"></span></span><span class="pct">30%</span></li>
-    <li><span>declare a row count</span><span class="track"><span class="fill" style="width:29.5%"></span></span><span class="pct">30%</span></li>
-  </ul>
-  <p class="soft" style="margin-top:18px">The dataset viewer has column data for roughly another 416,000 datasets. The enrich pass collects it, one request per dataset.</p>
-</section>
-
-<section>
-  <h2>Install</h2>
-  <div class="two">
-    <div>
-      <p>Clone the repository and link the skill into Claude Code. Other agents can read <code>SKILL.md</code> directly.</p>
-<pre><code>git clone https://github.com/RenaissanceLabs-EU/skills.git
-ln -s "$PWD/skills/hf-dataset-search" \
-      ~/.claude/skills/hf-dataset-search</code></pre>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>open skills</span></div>
+      <div class="stat"><b>0</b><span>core dependencies</span></div>
+      <div class="stat"><b>MIT</b><span>licence</span></div>
+      <div class="stat"><b>Local</b><span>no data leaves your machine</span></div>
     </div>
-    <div>
-      <p>Build the index once. It lands in <code>~/.cache/hfmeta/</code> unless <code>HFMETA_DB</code> points elsewhere.</p>
-<pre><code>cd skills/hf-dataset-search
-python3 scripts/hfmeta.py crawl
-uv run -q scripts/hfmeta.py embed</code></pre>
+  </section>
+
+  <section aria-label="Skill directory">
+    <div class="controls">
+      <label class="search"><input id="q" type="search" placeholder="Search skills (datasets, models, graders, Lean, Harbor…)" autocomplete="off"></label>
+      <div class="chips"><button class="chip on" type="button" data-cat="">All</button><button class="chip" type="button" data-cat="data">Data &amp; Hub</button><button class="chip" type="button" data-cat="trust">Evaluation &amp; Trust</button></div>
     </div>
+    <div class="grid" id="grid"><a class="card" href="/skill/grader-audit/" data-cat="trust" data-s="grader-audit grader audit audit harbor and lean rl environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems. audit reinforcement-learning environments and evaluation graders for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward hacking, and (for lean) vacuous statements and tactic floors. use before trusting or ingesting an rl environment into a training mix or benchmark, or to generate a verifiable grader integrity receipt json. evaluation &amp; trust"><div class="top"><span>RenaissanceLabs-EU/skills</span><span>SKILL.md</span></div><h3>grader-audit</h3><p class="sum">Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.</p><div class="facts"><span class="pill">Evaluation &amp; Trust</span><span class="pill green">MIT</span><span class="pill">1 script</span><span class="pill">1 test</span></div><div class="meta"><span>Read docs &amp; install &rarr;</span><span>50 lines</span></div></a><a class="card" href="/skill/hf-dataset-search/" data-cat="data" data-s="hf-dataset-search hugging face dataset search search metadata for every public dataset on the hugging face hub — locally, by meaning or sql. find and compare hugging face datasets from a local index of metadata for every public dataset on the hub (about 1.15 million). use when the user asks which datasets exist for a language, task, domain, license or format, wants training or evaluation data for a model, asks about a dataset&#x27;s size, columns or license, or wants counts and statistics about what is on the hub. searches by meaning, by keyword, and by structured filters, without downloading any dataset. data &amp; hub"><div class="top"><span>RenaissanceLabs-EU/skills</span><span>SKILL.md</span></div><h3>hf-dataset-search</h3><p class="sum">Search metadata for every public dataset on the Hugging Face Hub — locally, by meaning or SQL.</p><div class="facts"><span class="pill">Data &amp; Hub</span><span class="pill green">MIT</span><span class="pill">2 scripts</span></div><div class="meta"><span>Read docs &amp; install &rarr;</span><span>166 lines</span></div></a><a class="card" href="/skill/hf-model-search/" data-cat="data" data-s="hf-model-search hugging face model search search metadata for every public model on the hugging face hub — base models, quantizations, licenses, no weights downloaded. find and compare hugging face models from a local index of metadata for every public model on the hub (millions). use when the user asks which models exist for a task, language, size or license, wants fine-tunes, quantizations or adapters of a given base model, asks how popular or large a model is, or wants counts and statistics about what is on the hub. searches by keyword, by meaning and by structured filters, without downloading any model. data &amp; hub"><div class="top"><span>RenaissanceLabs-EU/skills</span><span>SKILL.md</span></div><h3>hf-model-search</h3><p class="sum">Search metadata for every public model on the Hugging Face Hub — base models, quantizations, licenses, no weights downloaded.</p><div class="facts"><span class="pill">Data &amp; Hub</span><span class="pill green">MIT</span><span class="pill">2 scripts</span></div><div class="meta"><span>Read docs &amp; install &rarr;</span><span>112 lines</span></div></a><a class="card" href="/skill/hf-people-search/" data-cat="data" data-s="hf-people-search hugging face people and organisations map organisations and publishers on the hugging face hub and join them to their models and datasets. find and compare organisations and contributors on the hugging face hub from a local index of accounts. use when the user asks which labs or organisations publish models or datasets in a language, task or license, who the biggest or most active publishers are, which organisation a user belongs to, who the public members of an organisation are, or wants counts about the hub&#x27;s community. individual users appear as handles and counters only. data &amp; hub"><div class="top"><span>RenaissanceLabs-EU/skills</span><span>SKILL.md</span></div><h3>hf-people-search</h3><p class="sum">Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.</p><div class="facts"><span class="pill">Data &amp; Hub</span><span class="pill green">MIT</span><span class="pill">2 scripts</span></div><div class="meta"><span>Read docs &amp; install &rarr;</span><span>92 lines</span></div></a></div>
+    <p id="none" hidden style="color:var(--ink-faint);text-align:center;padding:36px 0;">No skills match that filter.</p>
+  </section>
+
+  <section class="sec prose" id="how">
+    <h2>How a skill works</h2>
+    <p>Each skill is a single folder containing a <code>SKILL.md</code> (instructions and honest limits for the agent) plus standard-library Python scripts. There is no lock-in, no hosted API, and no telemetry.</p>
+    <ul>
+      <li><strong>Works across agents:</strong> compatible with Claude Code, Codex, OpenCode, Antigravity, Cursor, and the open <code>npx skills</code> convention.</li>
+      <li><strong>Auditable by reading one file:</strong> every skill declares what it measures, where its data comes from, and what it does <em>not</em> check.</li>
+      <li><strong>Open to contributions:</strong> add a folder with a <code>SKILL.md</code> and open a pull request on <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>.</li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
   </div>
-  <p class="soft">Requirements: Python 3.9 or later. Search by meaning also needs <a href="https://docs.astral.sh/uv/">uv</a>, which installs numpy and model2vec on first use. No Hugging Face account is needed; set <code>HF_TOKEN</code> to reach gated datasets you have access to.</p>
-</section>
-
-<section>
-  <h2>Limits</h2>
-  <ul class="plain">
-    <li><strong>Shape is a guess.</strong> It reads column names, so a dataset with unusual names or no known columns has no shape. Pair a shape filter with a keyword search.</li>
-    <li><strong>License class is a filter.</strong> It buckets the tag the uploader chose. Read the license before training on anything.</li>
-    <li><strong>Search by meaning is a wide net.</strong> The embedding model is small and runs on CPU. Short topic phrases work best, and keyword search sometimes ranks better.</li>
-    <li><strong>The index is a snapshot.</strong> <code>crawl --update</code> fetches what changed. Datasets deleted from the Hub stay until the index is rebuilt.</li>
-    <li><strong>Downloads measure attention.</strong> They say nothing about whether the rows are any good.</li>
-  </ul>
-</section>
-
-<footer>
-  <a href="https://github.com/RenaissanceLabs-EU/skills/tree/main/hf-dataset-search">Source and SKILL.md</a> · <a href="https://renaissancelabs.eu">renaissancelabs.eu</a>
 </footer>
-
-</div>
+<script src="/app.js?v=fb6a2417" defer></script>
 </body>
 </html>

@@ -1,0 +1,67 @@
+{
+  "generated": "2026-11-29",
+  "count": 4,
+  "skills": [
+    {
+      "name": "grader-audit",
+      "title": "Grader Audit",
+      "tagline": "Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.",
+      "description": "Audit reinforcement-learning environments and evaluation graders for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward hacking, and (for Lean) vacuous statements and tactic floors. Use before trusting or ingesting an RL environment into a training mix or benchmark, or to generate a verifiable Grader Integrity Receipt JSON.",
+      "category": "Evaluation & Trust",
+      "scripts": [
+        "scripts/grader_audit.py"
+      ],
+      "tests": [
+        "tests/test_grader_audit.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/grader-audit",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/grader-audit/"
+    },
+    {
+      "name": "hf-dataset-search",
+      "title": "Hugging Face dataset search",
+      "tagline": "Search metadata for every public dataset on the Hugging Face Hub \u2014 locally, by meaning or SQL.",
+      "description": "Find and compare Hugging Face datasets from a local index of metadata for every public dataset on the Hub (about 1.15 million). Use when the user asks which datasets exist for a language, task, domain, license or format, wants training or evaluation data for a model, asks about a dataset's size, columns or license, or wants counts and statistics about what is on the Hub. Searches by meaning, by keyword, and by structured filters, without downloading any dataset.",
+      "category": "Data & Hub",
+      "scripts": [
+        "scripts/hfmeta.py",
+        "scripts/release.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/hf-dataset-search",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-dataset-search/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/hf-dataset-search/"
+    },
+    {
+      "name": "hf-model-search",
+      "title": "Hugging Face model search",
+      "tagline": "Search metadata for every public model on the Hugging Face Hub \u2014 base models, quantizations, licenses, no weights downloaded.",
+      "description": "Find and compare Hugging Face models from a local index of metadata for every public model on the Hub (millions). Use when the user asks which models exist for a task, language, size or license, wants fine-tunes, quantizations or adapters of a given base model, asks how popular or large a model is, or wants counts and statistics about what is on the Hub. Searches by keyword, by meaning and by structured filters, without downloading any model.",
+      "category": "Data & Hub",
+      "scripts": [
+        "scripts/hfmodels.py",
+        "scripts/release.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/hf-model-search",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-model-search/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/hf-model-search/"
+    },
+    {
+      "name": "hf-people-search",
+      "title": "Hugging Face people and organisations",
+      "tagline": "Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.",
+      "description": "Find and compare organisations and contributors on the Hugging Face Hub from a local index of accounts. Use when the user asks which labs or organisations publish models or datasets in a language, task or license, who the biggest or most active publishers are, which organisation a user belongs to, who the public members of an organisation are, or wants counts about the Hub's community. Individual users appear as handles and counters only.",
+      "category": "Data & Hub",
+      "scripts": [
+        "scripts/hfpeople.py",
+        "scripts/release.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/hf-people-search",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-people-search/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/hf-people-search/"
+    }
+  ]
+}

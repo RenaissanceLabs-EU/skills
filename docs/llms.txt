@@ -1,0 +1,8 @@
+# Renaissance Labs Skills
+
+> 4 open-source agent skills (SKILL.md + standard-library Python) for AI labs. MIT license.
+
+- [grader-audit](https://skills.renaissancelabs.eu/skill/grader-audit/): Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md)
+- [hf-dataset-search](https://skills.renaissancelabs.eu/skill/hf-dataset-search/): Search metadata for every public dataset on the Hugging Face Hub — locally, by meaning or SQL. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-dataset-search/SKILL.md)
+- [hf-model-search](https://skills.renaissancelabs.eu/skill/hf-model-search/): Search metadata for every public model on the Hugging Face Hub — base models, quantizations, licenses, no weights downloaded. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-model-search/SKILL.md)
+- [hf-people-search](https://skills.renaissancelabs.eu/skill/hf-people-search/): Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-people-search/SKILL.md)
