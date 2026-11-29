@@ -29,7 +29,12 @@ Tell the user that date when freshness matters. If the index is missing, see "Bu
 | Details of one model | `show <owner/name>` |
 
 Semantic search embeds only the id, task, library, base model and a few tags, so it is a
-wide net. Run it **and** a keyword search **and** a filter-only search, then merge.
+wide net. Results are ranked by similarity blended with popularity (lifetime downloads), and the
+candidate pool includes the best matches among models with 10k+ downloads, so the real model is not
+buried under its hundred clones. `--sort downloads|likes|...` replaces that ranking. Put hard
+constraints (language, task, license, size) in filters, not in the query: `--semantic speech
+recognition --lang sv` works better than "swedish speech recognition". Run it **and** a keyword
+search **and** a filter-only search, then merge.
 
 ## Filters
 

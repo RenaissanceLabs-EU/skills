@@ -425,7 +425,7 @@ def cmd_search(args):
         if args.sort in (None, "relevance"):
             # similarity from a small static model is coarse and the pool is full of near-identical
             # clones; popularity separates the real model from its hundred copies
-            key = lambda r: sims[r["rid"]] + 0.03 * math.log10(1 + (r["downloads_all"] or r["downloads"] or 0))
+            key = lambda r: sims[r["rid"]] + 0.06 * math.log10(1 + (r["downloads_all"] or r["downloads"] or 0))
             rows.sort(key=key, reverse=True)
         else:
             col = SORTS[args.sort].split()[0]
