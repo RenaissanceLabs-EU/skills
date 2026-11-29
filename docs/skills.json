@@ -1,7 +1,23 @@
 {
   "generated": "2026-11-29",
-  "count": 4,
+  "count": 5,
   "skills": [
+    {
+      "name": "dataset-quality",
+      "title": "Dataset Quality",
+      "tagline": "Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0\u2013100 score.",
+      "description": "Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL/verifiable tasks) using multi-signal quality checks \u2014 schema integrity, exact and MinHash LSH near-deduplication, Gopher/FineWeb heuristics, zlib information density, lexical and prompt diversity, PII/secret scanning, post-training diagnostics, and optional train/eval contamination checks \u2014 producing a transparent 0-100 quality score and JSON receipt.",
+      "category": "Evaluation & Trust",
+      "scripts": [
+        "scripts/dataset_quality.py"
+      ],
+      "tests": [
+        "tests/test_dataset_quality.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/dataset-quality",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/dataset-quality/"
+    },
     {
       "name": "grader-audit",
       "title": "Grader Audit",

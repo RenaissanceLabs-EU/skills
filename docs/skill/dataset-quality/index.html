@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dataset-quality · Renaissance Labs Skills</title>
+<meta name="description" content="Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/dataset-quality/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="dataset-quality · Renaissance Labs Skills">
+<meta property="og:description" content="Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/dataset-quality/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>dataset-quality</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">dataset-quality</h1>
+    <p class="lede">Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL/verifiable tasks) using multi-signal quality checks — schema integrity, exact and MinHash LSH near-deduplication, Gopher/FineWeb heuristics, zlib information density, lexical and prompt diversity, PII/secret scanning, post-training diagnostics, and optional train/eval contamination checks — producing a transparent 0-100 quality score and JSON receipt.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/dataset-quality">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill dataset-quality</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/dataset-quality ~/.claude/skills/dataset-quality</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/dataset-quality ~/.codex/skills/dataset-quality</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/dataset_quality.py</code> evaluates local LLM training datasets across pre-training and post-training stages and emits a structured JSON quality receipt (<code>schema_version: 1</code>) plus a Markdown summary. Standard library only (Python 3.9+); supports <code>.jsonl</code>, <code>.ndjson</code>, <code>.json</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.gz</code> variants, directories, and optional <code>.parquet</code> (when <code>pyarrow</code> or <code>duckdb</code> is available).</p>
+<p>Run it from this skill&#x27;s folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Auto-detect dataset type (pretrain, sft, preference, rl) and score it
+python3 scripts/dataset_quality.py eval /path/to/dataset.jsonl --out receipt.json
+
+# Evaluate an SFT dataset and check for train/eval contamination
+python3 scripts/dataset_quality.py eval train.jsonl --type sft --eval-path eval.jsonl --out sft_receipt.json
+
+# Evaluate a code pre-training corpus (relaxes symbol/prose thresholds)
+python3 scripts/dataset_quality.py eval /path/to/code_corpus/ --type pretrain --domain code --max-rows 20000
+
+# Render a Markdown report or compare before/after cleaning receipts
+python3 scripts/dataset_quality.py report receipt.json
+python3 scripts/dataset_quality.py compare before.json after.json</pre></div>
+<h2>Supported dataset types</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Type (<code>--type</code>)</th><th>Auto-detected when</th><th>Extra checks enabled</th></tr></thead><tbody><tr><td><code>pretrain</code></td><td><code>text</code>, <code>content</code>, <code>document</code>, <code>body</code>, or plain <code>.txt</code></td><td>Stricter min-length (30 words), Gopher/FineWeb heuristics, zlib density, MinHash LSH near-dedup</td></tr><tr><td><code>sft</code></td><td><code>messages</code>, <code>conversations</code>, <code>instruction</code>/<code>output</code>, <code>prompt</code>/<code>completion</code>, <code>question</code>/<code>answer</code></td><td>Chat role alternation, refusal rate, AI-slop clichés, truncated fences, <code>&lt;think&gt;...&lt;/think&gt;</code> CoT balance</td></tr><tr><td><code>preference</code></td><td><code>chosen</code> + <code>rejected</code> (or <code>accepted</code> + <code>rejected</code>)</td><td>Verbosity/length bias (<code>len(chosen) &gt; len(rejected)</code>), identical/near-identical pairs, prefix mismatch, refusal-as-chosen</td></tr><tr><td><code>rl</code></td><td>Prompt column + <code>ground_truth</code>, <code>verifier</code>, <code>tests</code>, <code>solution</code>, <code>oracle</code>, or <code>expected_answer</code></td><td>Empty ground truth, answer distribution entropy, verbatim prompt-answer leakage</td></tr></tbody></table></div>
+<h2>Scoring dimensions (0–100)</h2>
+<p>Every dimension starts at <code>100</code> and applies documented, capped deductions for each measured defect. The overall <code>quality_score</code> is the weighted sum of active dimensions (<code>A</code>: &gt;= 90, <code>B</code>: &gt;= 80, <code>C</code>: &gt;= 70, <code>D</code>: &gt;= 55, <code>F</code>: &lt; 55).</p>
+<div class="twrap"><table class="t"><thead><tr><th>Dimension</th><th>Pretrain weight</th><th>SFT / RL weight</th><th>Preference weight</th><th>Techniques combined</th></tr></thead><tbody><tr><td><code>schema</code></td><td>12%</td><td>15% / 18%</td><td>15%</td><td>JSON/row parse errors, missing required fields, UTF-8 mojibake/U+FFFD, null/control bytes, chat role alternation, identical preference pairs</td></tr><tr><td><code>dedup</code></td><td>25%</td><td>18%</td><td>16%</td><td>Normalized SHA-256 exact dedup, pure-Python 64-hash MinHash LSH near-dedup (5-shingles), intra-document line/5-gram repetition, duplicate prompts, optional exact + 13-gram train/eval contamination (<code>--eval-path</code>)</td></tr><tr><td><code>heuristics</code></td><td>28%</td><td>17% / 16%</td><td>15%</td><td>Gopher/FineWeb rules (min words, mean word length, symbol/word ratio, stopword presence), web boilerplate &amp; raw HTML detection, <code>zlib</code> compression ratio (flags repetitive templates &lt; 0.18 and random/encoded noise &gt; 0.85)</td></tr><tr><td><code>diversity</code></td><td>20%</td><td>15% / 16%</td><td>14%</td><td>Moving-Average Type-Token Ratio (<code>MATTR-50</code>), corpus <code>distinct-2</code> / <code>distinct-3</code> n-gram diversity, token-length percentiles (<code>p10</code>/<code>p50</code>/<code>p90</code>/<code>p99</code>), top prompt-prefix concentration, Unicode script distribution</td></tr><tr><td><code>safety</code></td><td>15%</td><td>13% / 10%</td><td>12%</td><td>Regex + Luhn-validated credit cards, SSNs, emails, phone numbers, IPv4, exposed API/private keys (<code>sk-</code>, <code>ghp_</code>, <code>AKIA</code>, <code>hf_</code>, PEM blocks), unresolved <code>TODO</code>/<code>[INSERT ...]</code> placeholders</td></tr><tr><td><code>posttrain</code></td><td>—</td><td>22%</td><td>28%</td><td>Stage-specific diagnostics for SFT/CoT, Preference/DPO, and RL/verifiable tasks</td></tr></tbody></table></div>
+<h2>Verdicts &amp; critical flags</h2>
+<ul>
+<li><code>ready</code>: <code>quality_score &gt;= 80</code> and <code>critical_flags == 0</code>.</li>
+<li><code>needs_cleaning</code>: <code>60 &lt;= quality_score &lt; 80</code> and <code>critical_flags == 0</code>.</li>
+<li><code>high_risk</code>: <code>quality_score &lt; 60</code> or <code>critical_flags &gt; 0</code>.</li>
+</ul>
+<p>Critical flags are triggered immediately by <strong>exposed API/private keys</strong> or <strong>exact train/eval overlap</strong> when <code>--eval-path</code> is supplied.</p>
+<h2>Useful flags</h2>
+<ul>
+<li><code>--max-rows N</code> (default <code>10000</code>, <code>0</code> = all): streams large files with deterministic reservoir sampling (<code>--seed 42</code>) so multi-gigabyte corpora can be audited quickly in constant memory.</li>
+<li><code>--domain general|code</code> (default <code>general</code>): <code>code</code> relaxes symbol-to-word, HTML, and prose stopword rules.</li>
+<li><code>--text-field NAME</code>: explicitly pick the text column for <code>pretrain</code> datasets with custom schemas.</li>
+<li><code>--near-dup-threshold 0.80</code>: tune the MinHash LSH Jaccard threshold.</li>
+<li><code>--format json|markdown</code>: print raw JSON receipt or Markdown summary to stdout.</li>
+</ul>
+<h2>Reading scores honestly</h2>
+<ul>
+<li><strong>High score != semantic truth or benchmark gain:</strong> this skill measures structural, statistical, deduplication, hygiene, and post-training failure modes locally without running a model. It does <strong>not</strong> verify factual accuracy, mathematical correctness of CoT traces, code execution, or downstream training lift.</li>
+<li><strong>Sampling trade-offs:</strong> with <code>--max-rows 10000</code> on a 10M-row corpus, global exact/near-duplicate rates are lower bounds on true corpus-wide duplication. Increase <code>--max-rows</code> or run a dedicated full-corpus dedup pass before large pre-training runs.</li>
+<li><strong>PII &amp; safety are heuristic:</strong> regex + Luhn checks catch common leaks (keys, emails, SSNs, cards) but are not a legal compliance audit or a full toxicity classifier.</li>
+<li><strong>Domain calibration:</strong> non-Latin scripts skip the Latin stopword check automatically, and code corpora should be evaluated with <code>--domain code</code>. Always inspect <code>top_issues</code> and the raw <code>dimensions.*.metrics</code> rather than relying on the headline number alone.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/dataset-quality</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/dataset_quality.py</code></li><li><code>tests/test_dataset_quality.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-11-29</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>
