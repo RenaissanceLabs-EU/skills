@@ -25,6 +25,7 @@ CATEGORY = {
     "hf-people-search": ("Data & Hub", "data"),
     "grader-audit": ("Evaluation & Trust", "trust"),
     "dataset-quality": ("Evaluation & Trust", "trust"),
+    "lora-subspace": ("Evaluation & Trust", "trust"),
 }
 
 TAGLINE = {
@@ -33,6 +34,7 @@ TAGLINE = {
     "hf-people-search": "Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.",
     "grader-audit": "Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.",
     "dataset-quality": "Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score.",
+    "lora-subspace": "Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.",
 }
 
 

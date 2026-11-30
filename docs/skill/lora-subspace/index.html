@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lora-subspace · Renaissance Labs Skills</title>
+<meta name="description" content="Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/lora-subspace/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="lora-subspace · Renaissance Labs Skills">
+<meta property="og:description" content="Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/lora-subspace/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>lora-subspace</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">lora-subspace</h1>
+    <p class="lede">Analyze weight-delta (LoRA) subspace convergence across independent adapters of the same base model. Discovers cohorts via the local hf-model-search index, downloads only lightweight adapter safetensors, and computes exact low-rank SVD, layer/projection energy localization, effective rank, Frobenius cosine similarity, and Grassmann subspace overlap enriched over random baselines (with within-domain vs. between-domain contrast).</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/lora-subspace">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill lora-subspace</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/lora-subspace ~/.claude/skills/lora-subspace</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/lora-subspace ~/.codex/skills/lora-subspace</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/lora_subspace.py</code> tests whether independent fine-tunes or LoRA adapters of the same base model converge to shared low-rank weight subspaces and layer profiles in a domain (e.g. math, code, medical, or a target language).</p>
+<p>It reads <code>.safetensors</code> directly with NumPy (no PyTorch or GPU required) and uses exact low-rank QR + small-SVD algebra on $(B, A)$ factors without ever materializing full $d_{\text{out}} \times d_{\text{in}}$ weight matrices.</p>
+<p>Run it from this skill&#x27;s folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># 1. Discover independent adapters of a base model from local hfmodels.db
+python3 scripts/lora_subspace.py cohort --base-model Qwen/Qwen3-8B --query math --dedup-authors --limit 15 --out math_cohort.json
+
+# 2. Fetch only adapter_config.json + adapter_model.safetensors (skips adapters &gt; 150 MB)
+python3 scripts/lora_subspace.py fetch --cohort math_cohort.json --cache-dir ./adapters/math
+
+# 3. Analyze layer localization, effective rank, and subspace convergence (numpy via uv)
+uv run -q scripts/lora_subspace.py analyze ./adapters/math --top-k 8 --out receipt.json
+
+# 4. Compare within-domain vs. between-domain convergence (e.g. math vs. code)
+uv run -q scripts/lora_subspace.py analyze ./adapters/math ./adapters/code \
+  --group math=./adapters/math --group code=./adapters/code --top-k 8 --out contrast.json
+
+# Render Markdown from any receipt JSON
+python3 scripts/lora_subspace.py report contrast.json</pre></div>
+<h2>What it measures</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Metric</th><th>Definition</th><th>What it tells you</th></tr></thead><tbody><tr><td>**Effective rank (<code>erank</code>)**</td><td>$\exp(-\sum p_i \log p_i)$ over singular values of $\Delta W = s B A$</td><td>How many effective dimensions an adapter actually uses (often far smaller than configured <code>r</code>)</td></tr><tr><td><strong>Layer &amp; projection localization</strong></td><td>Fraction of total $\</td><td>\Delta W\</td><td>_F^2$ in each layer and projection (<code>q/k/v/o</code>, <code>gate/up/down</code>)</td><td>Where in the network a domain update concentrates its energy, and how consistent that profile is across independent labs</td></tr><tr><td><strong>Exact Frobenius cosine</strong></td><td>$\langle \Delta W_1, \Delta W_2 \rangle_F / (\</td><td>\Delta W_1\</td><td>_F \</td><td>\Delta W_2\</td><td>_F)$</td><td>Signed directional alignment between two weight updates (exact even when $r_1 \neq r_2$)</td></tr><tr><td><strong>Grassmann subspace overlap</strong></td><td>$\frac{1}{k}\</td><td>(U_1^{(k)})^T U_2^{(k)}\</td><td>_F^2$ (and same for $V^{(k)}$)</td><td>Sign-invariant alignment of the top-$k$ output and input subspaces</td></tr><tr><td><strong>Enrichment vs. random</strong></td><td>$\text{overlap} / (k / d)$</td><td>How many times stronger the shared subspace is than two random $k$-subspaces in $\mathbb{R}^d$ (<code>1.0x</code> = random chance)</td></tr><tr><td><strong>Group contrast</strong></td><td>Within-group vs. between-group enrichment (<code>--group</code>)</td><td>Separates *domain-specific* subspace convergence from *generic fine-tuning* directions shared by all adapters</td></tr></tbody></table></div>
+<h2>Cohort curation tips</h2>
+<ul>
+<li>Always pass <code>--dedup-authors</code> in <code>cohort</code> so multiple checkpoints from the same user/org do not inflate convergence.</li>
+<li>Always include a <strong>control group</strong> (e.g. <code>--group math=... --group control=...</code>): all SFT/LoRA runs on a base model share some generic chat/formatting directions, so <strong>within-domain enrichment &gt; between-domain enrichment</strong> is the real test for domain-specific structure.</li>
+<li><code>cohort</code> reads the local SQLite database from <code>hf-model-search</code> (<code>$HFMODELS_DB</code>, <code>../hf-model-search/hfmodels.db</code>, or <code>~/.cache/hfmodels/hfmodels.db</code>).</li>
+</ul>
+<h2>Reading results honestly</h2>
+<ul>
+<li><strong>Weight-space convergence requires a shared base model:</strong> comparing $\Delta W$ directly only makes sense for adapters trained from the *same* base checkpoint (permutation symmetry prevents direct weight comparison across distinct base models).</li>
+<li><strong>Generic SFT drift vs. domain structure:</strong> even unrelated fine-tunes of the same base model often show &gt;<code>1x</code> enrichment over random because they move along the same instruction-following or formatting directions. Always interpret raw enrichment alongside a between-group control.</li>
+<li><strong>Popularity != benchmark performance:</strong> <code>cohort</code> sorts by Hub downloads and likes. To link subspace structure to *capability*, pair the receipt with actual domain benchmark scores for each adapter.</li>
+<li><strong>No base weights needed, no inference run:</strong> this tool measures static weight-delta geometry; it does not evaluate functional accuracy or activation-space similarity (CKA).</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/lora-subspace</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/lora_subspace.py</code></li><li><code>tests/test_lora_subspace.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-11-30</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

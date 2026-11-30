@@ -7,6 +7,7 @@ with instructions for the agent, plus any scripts it needs.
 |---|---|
 | [hf-dataset-search](hf-dataset-search/) | Search metadata for every public dataset on the Hugging Face Hub from a local index: by meaning, by keyword and by structured filters, without downloading any dataset. The index is published as [RenaissanceLabsEU/hf-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-metadataset); `hfmeta.py pull` fetches it. |
 | [dataset-quality](dataset-quality/) | Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL tasks) across schema, exact & MinHash LSH dedup, Gopher/FineWeb heuristics, zlib density, diversity, PII/secrets, and train/eval contamination, emitting a 0–100 score and JSON receipt. |
+| [lora-subspace](lora-subspace/) | Analyze weight-delta (LoRA) subspace convergence and layer localization across independent adapters of a base model using exact low-rank SVD, Grassmann principal angles, and random-baseline enrichment (no PyTorch or GPU needed). |
 | [grader-audit](grader-audit/) | Audit RL environments (Harbor or Lean) for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward floors, and Lean vacuity/cheat resistance, emitting a JSON Grader Integrity Receipt. |
 | [hf-model-search](hf-model-search/) | The same for every public model: filter by task, language, size, license and lineage (fine-tunes, quantizations, adapters of a base model). Published as [RenaissanceLabsEU/hf-models-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-models-metadataset). |
 | [hf-people-search](hf-people-search/) | Organisations and contributors on the Hub: who publishes what, how much, under which licenses, and public organisation memberships. Individuals appear as handles and counters only. The data is kept in a private dataset (`RenaissanceLabsEU/hf-people-metadataset`), so the script builds it locally from the public models and datasets indexes. |
@@ -19,7 +20,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality; do
+for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality lora-subspace; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```
