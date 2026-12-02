@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-30",
-  "count": 6,
+  "generated": "2026-12-02",
+  "count": 7,
   "skills": [
     {
       "name": "dataset-quality",
@@ -94,6 +94,20 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/lora-subspace",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/lora-subspace/"
+    },
+    {
+      "name": "train-at-home",
+      "title": "Train at Home (`train-at-home`)",
+      "tagline": "Fine-tune open-weight LLMs (1B\u201332B) locally on Apple Silicon Macs (16\u2013128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face.",
+      "description": "Fine-tune open-weight LLMs (1B\u201332B) locally on Apple Silicon Macs (16\u2013128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. Uses Hemma v0.1 (Prelude 9B Swedish on a 32 GB M5 MacBook) as its worked example.",
+      "category": "Agent Skill",
+      "scripts": [
+        "scripts/train_at_home.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/train-at-home",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/train-at-home/"
     }
   ]
 }

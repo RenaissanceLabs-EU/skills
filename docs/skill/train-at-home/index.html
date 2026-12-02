@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>train-at-home · Renaissance Labs Skills</title>
+<meta name="description" content="Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/train-at-home/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="train-at-home · Renaissance Labs Skills">
+<meta property="og:description" content="Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/train-at-home/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>train-at-home</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Agent Skill</p>
+    <h1 style="max-width:22ch;">train-at-home</h1>
+    <p class="lede">Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. Uses Hemma v0.1 (Prelude 9B Swedish on a 32 GB M5 MacBook) as its worked example.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/train-at-home">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill train-at-home</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/train-at-home ~/.claude/skills/train-at-home</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/train-at-home ~/.codex/skills/train-at-home</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>A practical workflow and helper CLI (<code>scripts/train_at_home.py</code>) for fine-tuning open-weight language models <strong>locally on an Apple Silicon Mac</strong> — no CUDA, no SLURM queue, no cloud bill. Tested on a 32 GB Apple M5 MacBook training [<code>RenaissanceLabsEU/prelude-9b-sv-hemma-v0.1</code>](https://huggingface.co/RenaissanceLabsEU/prelude-9b-sv-hemma-v0.1) (9.1B Prelude Swedish SFT, 50 minutes, ~10.6 GB peak memory, ~158 tok/s).</p>
+<h2>Quickstart</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># 1. Inspect your Mac&#x27;s unified memory and get safe MLX QLoRA defaults
+python3 scripts/train_at_home.py plan --model openeurollm/Prelude-SFT-Propella-Excellent-v0.2 --params-b 9
+
+# 2. Convert a Hugging Face model to 4-bit MLX (fits 9B in ~5.5 GB)
+python3 scripts/train_at_home.py convert \
+  --hf-model openeurollm/Prelude-SFT-Propella-Excellent-v0.2 \
+  --out ./models/prelude-4bit --q-bits 4
+
+# 3. Validate your train.jsonl / valid.jsonl chat dataset (schema, lengths, prompt/assistant ratio)
+python3 scripts/train_at_home.py check-data --data-dir ./data
+
+# 4. Generate a ready-to-run lora_config.yaml + caffeinate overnight launcher
+python3 scripts/train_at_home.py init-run \
+  --model ./models/prelude-4bit \
+  --data-dir ./data \
+  --out-dir ./run_hemma \
+  --iters 1200 --lr 1e-5</pre></div>
+<h2>Memory Sizing Guide (Apple Silicon Unified Memory)</h2>
+<p>Full BF16 SFT of a 9B model needs ~85 GB (weights + AdamW optimizer + activations). <strong>4-bit MLX QLoRA</strong> with <code>grad_checkpoint: true</code> and <code>batch_size: 1</code> cuts that by ~8×:</p>
+<div class="twrap"><table class="t"><thead><tr><th>Mac Unified Memory</th><th>Comfortable Model Size (4-bit MLX QLoRA)</th><th>Suggested <code>num_layers</code> / <code>rank</code></th><th><code>max_seq_length</code></th><th>Typical Peak RAM</th></tr></thead><tbody><tr><td><strong>16 GB</strong></td><td>1B – 4B</td><td>8–16 layers · rank 8–16</td><td>1,024–2,048</td><td>~6–10 GB</td></tr><tr><td><strong>24 GB</strong></td><td>7B – 9B</td><td>12–16 layers · rank 8–16</td><td>1,024–2,048</td><td>~10–14 GB</td></tr><tr><td><strong>32 GB</strong></td><td>7B – 14B (e.g. Prelude 9B)</td><td>16 layers · rank 16</td><td>2,048</td><td>~10–16 GB</td></tr><tr><td><strong>64 GB</strong></td><td>14B – 32B (e.g. Gemma 4 31B)</td><td>16–24 layers · rank 16–32</td><td>2,048–4,096</td><td>~26–40 GB</td></tr><tr><td><strong>128 GB+</strong></td><td>32B – 70B</td><td>24–32 layers · rank 16–32</td><td>4,096</td><td>~45–80 GB</td></tr></tbody></table></div>
+<h2>Step-by-Step Recipe (Worked Example: Hemma v0.1)</h2>
+<h3>1. Choose a tokenizer-efficient base model</h3>
+<p>For non-English fine-tuning, measure <strong>tokenizer fertility (tokens/word)</strong> first. On Swedish text, <code>openeurollm/Prelude-SFT-Propella-Excellent-v0.2</code> (256k EU vocab) averages <strong>2.08 tok/word</strong> vs <strong>2.54 tok/word</strong> for Gemma 4 31B — <strong>~18% fewer tokens</strong> per example and <strong>~27% fewer</strong> on compound words, directly speeding up laptop training.</p>
+<h3>2. Quantize the frozen base to 4-bit MLX</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">uvx --from mlx-lm mlx_lm.convert \
+  --hf-path openeurollm/Prelude-SFT-Propella-Excellent-v0.2 \
+  --mlx-path ./models/prelude-4bit -q --q-bits 4</pre></div>
+<h3>3. Watch out for strict <code>/think</code> / <code>/no_think</code> chat templates</h3>
+<p>Modern reasoning-conditioned checkpoints (like Prelude Excellent v0.2) ship a <code>chat_template.jinja</code> that raises <code>TemplateError</code> if an assistant target has no <code>&lt;think&gt;</code> block and <code>thinking_instruction</code> is unset. For direct-answer SFT, default line 1 of your local converted <code>chat_template.jinja</code> to <code>&#x27;no_think&#x27;</code>:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">sed -i &#x27;&#x27; &quot;s/default(none)/default(&#x27;no_think&#x27;)/&quot; ./models/prelude-4bit/chat_template.jinja</pre></div>
+<h3>4. Curate a tight, zero-contamination chat dataset (<code>train.jsonl</code> &amp; <code>valid.jsonl</code>)</h3>
+<ul>
+<li>Format: one JSON object per line: <code>{&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;...&quot;}, {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;...&quot;}]}</code>.</li>
+<li>Keep sequences compact (<code>≤ 6,000</code> chars for <code>max_seq_length: 2048</code>) so laptop runs don&#x27;t waste compute on truncated tails.</li>
+<li>Include <strong>negative / non-over-editing controls</strong> (e.g. 500 already-correct sentences where the target is the unchanged sentence) so editing models don&#x27;t hallucinate unnecessary rewrites.</li>
+<li>Hold out <strong>5%</strong> for <code>valid.jsonl</code> and keep evaluation benchmarks (<code>sv-blimp</code>, <code>swedish-facts</code>, EuroEval) strictly disjoint.</li>
+</ul>
+<h3>5. Always run a <code>&lt;60s</code> before/after micro-eval</h3>
+<p>Never train blind. Run a small, repeatable <code>&lt;60s</code> eval (20–35 objective items + 4 qualitative probes saved to JSON) <strong>before</strong> step 0 and <strong>after</strong> training using the <strong>exact same chat template</strong>. On Hemma v0.1, a 39-second micro-eval immediately exposed baseline word-fusion typos (*&quot;medduta er&quot;*, *&quot;gemensammavättstugna&quot;*, *&quot;ochförtroendet&quot;*) and confirmed they vanished after 50 minutes of QLoRA without breaking JSON or non-editing controls.</p>
+<h3>6. Train with conservative LR + <code>caffeinate -i</code></h3>
+<ul>
+<li>If starting from an <strong>already-SFT checkpoint</strong> (like <code>Prelude-SFT-Propella-Excellent-v0.2</code>), use a **low learning rate (<code>5e-6</code> to <code>1e-5</code>, cosine decay)** and <code>mask_prompt: true</code> (assistant-only loss) so you don&#x27;t overwrite prior reasoning/tool-calling calibration.</li>
+<li>Always wrap overnight runs in <code>caffeinate -i</code> so macOS never sleeps mid-epoch:</li>
+</ul>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">caffeinate -i uvx --from mlx-lm mlx_lm.lora --config ./run_hemma/lora_config.yaml</pre></div>
+<h3>7. Publish BOTH fused weights and unfused LoRA adapters</h3>
+<p>Fuse for zero-friction local inference (<code>mlx_lm.fuse</code>), <strong>and</strong> include the <code>adapters/</code> directory (final + lowest-validation-loss checkpoint, e.g. <code>0000800_adapters.safetensors</code>) so you or collaborators can resume training in Part 2.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">uvx --from mlx-lm mlx_lm.fuse \
+  --model ./models/prelude-4bit \
+  --adapter-path ./run_hemma/adapters \
+  --save-path ./exports/my-home-model</pre></div>
+<h2>Reference Recipe</h2>
+<p>Full worked example, figures, SHA-256 checksums, and before/after Swedish outputs:</p>
+<ul>
+<li>Recipe page: https://learn.renaissancelabs.eu/recipes/prelude-9b-sv-hemma-v0.1/</li>
+<li>Checkpoint: https://huggingface.co/RenaissanceLabsEU/prelude-9b-sv-hemma-v0.1</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/train-at-home</code></dd></div>
+      <div><dt>Category</dt><dd>Agent Skill</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/train_at_home.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-02</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

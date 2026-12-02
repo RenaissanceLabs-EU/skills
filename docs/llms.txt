@@ -1,6 +1,6 @@
 # Renaissance Labs Skills
 
-> 6 open-source agent skills (SKILL.md + standard-library Python) for AI labs. MIT license.
+> 7 open-source agent skills (SKILL.md + standard-library Python) for AI labs. MIT license.
 
 - [dataset-quality](https://skills.renaissancelabs.eu/skill/dataset-quality/): Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md)
 - [grader-audit](https://skills.renaissancelabs.eu/skill/grader-audit/): Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md)
@@ -8,3 +8,4 @@
 - [hf-model-search](https://skills.renaissancelabs.eu/skill/hf-model-search/): Search metadata for every public model on the Hugging Face Hub — base models, quantizations, licenses, no weights downloaded. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-model-search/SKILL.md)
 - [hf-people-search](https://skills.renaissancelabs.eu/skill/hf-people-search/): Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/hf-people-search/SKILL.md)
 - [lora-subspace](https://skills.renaissancelabs.eu/skill/lora-subspace/): Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md)
+- [train-at-home](https://skills.renaissancelabs.eu/skill/train-at-home/): Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md)

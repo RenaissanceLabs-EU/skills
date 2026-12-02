@@ -11,6 +11,7 @@ with instructions for the agent, plus any scripts it needs.
 | [grader-audit](grader-audit/) | Audit RL environments (Harbor or Lean) for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward floors, and Lean vacuity/cheat resistance, emitting a JSON Grader Integrity Receipt. |
 | [hf-model-search](hf-model-search/) | The same for every public model: filter by task, language, size, license and lineage (fine-tunes, quantizations, adapters of a base model). Published as [RenaissanceLabsEU/hf-models-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-models-metadataset). |
 | [hf-people-search](hf-people-search/) | Organisations and contributors on the Hub: who publishes what, how much, under which licenses, and public organisation memberships. Individuals appear as handles and counters only. The data is kept in a private dataset (`RenaissanceLabsEU/hf-people-metadataset`), so the script builds it locally from the public models and datasets indexes. |
+| [train-at-home](train-at-home/) | Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, `caffeinate`-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
