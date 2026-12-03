@@ -62,7 +62,7 @@ ln -s ~/.renaissance-skills/nemotron-personas-builder ~/.codex/skills/nemotron-p
 <p>1. <strong>Follow the 4-stage NeMo Data Designer pipeline:</strong></p>
 <ul>
 <li><strong>Stage 1 — OCEAN Big-Five:</strong> Sample psychological traits (<code>openness</code>, <code>conscientiousness</code>, <code>extraversion</code>, <code>agreeableness</code>, <code>neuroticism</code>) to anchor behavioral diversity.</li>
-<li><strong>Stage 2 — Demographically Grounded Sampling:</strong> Sample age, sex, geography (municipality/county), education, employment, occupation, and cohort-appropriate names from official national statistics (e.g. SCB for Sweden, SSB for Norway) via conditional/PGM tables — never let an LLM invent demographics.</li>
+<li><strong>Stage 2 — Demographically Grounded Sampling:</strong> Sample age, sex, geography (municipality/county), education, employment, occupation, and cohort-appropriate names from official national statistics (e.g. SCB for Sweden, SSB for Norway) via conditional/PGM tables — never let an LLM invent demographics. For full-scale cascaded Bayesian networks with PyTorch/GPU sampling and native Data Designer plugin integration, use <a href="https://github.com/NVIDIA-NeMo/SDG-PGMs"><strong>NVIDIA-NeMo/SDG-PGMs</strong></a> (<code>PGMGenerator</code> + <code>PGMGeneratorPluginConfig</code>); use <code>personas_cli.py sample</code> for fast zero-dependency local prototyping.</li>
 <li>**Stage 3 — Structured Persona Attributes (<code>LLMStructuredColumnConfig</code>):** Use Pydantic-validated structured outputs to expand seeds into <code>skills_and_expertise_list</code>, <code>hobbies_and_interests_list</code>, cultural background, and career context.</li>
 <li>**Stage 4 — Native-Language Narrative Descriptions (<code>LLMTextColumnConfig</code>):** Generate natural, idiomatic prose (<code>persona</code>, <code>professional_persona</code>, etc.) in the target locale.</li>
 </ul>
@@ -89,12 +89,20 @@ python3 scripts/personas_cli.py init ./se-personas --locale sv-SE --json</pre></
   --out seeds_working_age.jsonl</pre></div>
 <h3>3. Emit a NeMo Data Designer Pipeline (<code>emit-pipeline</code>)</h3>
 <p>Generates a runnable Python script using <code>data_designer.config</code> (<code>DataDesignerConfigBuilder</code>, <code>SamplerColumnConfig</code>, <code>LLMStructuredColumnConfig</code>, <code>LLMTextColumnConfig</code>) wired to your seed dataset and model alias:</p>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Official lean Nemotron-Personas core schema
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Official lean Nemotron-Personas core schema (seed JSONL)
 python3 scripts/personas_cli.py emit-pipeline \
   --locale sv-SE \
   --seeds seeds_vasteras.jsonl \
   --model-alias gemma4-31b \
   --out pipeline.py
+
+# Official NeMo Data Designer + NVIDIA-NeMo/SDG-PGMs plugin (cascaded Bayesian network)
+python3 scripts/personas_cli.py emit-pipeline \
+  --locale sv-SE \
+  --pgm-class my_generators.SwedishPersonGenerator \
+  --evidence &#x27;{&quot;municipality&quot;: &quot;Västerås&quot;}&#x27; \
+  --model-alias gemma4-31b \
+  --out pipeline_pgm.py
 
 # Include optional custom/experimental extension columns (separate from official core)
 python3 scripts/personas_cli.py emit-pipeline \
@@ -133,6 +141,7 @@ python3 scripts/personas_cli.py audit personas.jsonl --locale sv-SE --json</pre>
 <h2>Reference Guides</h2>
 <ul>
 <li>[NeMo Data Designer 4-Stage Pipeline &amp; Review Rubric](references/data-designer-pipeline.md)</li>
+<li>[Probabilistic Graphical Models with NVIDIA-NeMo/SDG-PGMs](references/sdg-pgms.md)</li>
 <li>[Official Locale Data Sources (SCB, SSB &amp; New Countries)](references/locale-data-sources.md)</li>
 <li>[Structuring Personas for RL Rollouts](references/rl-rollouts.md)</li>
 </ul></article>

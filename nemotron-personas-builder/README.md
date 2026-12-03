@@ -13,6 +13,7 @@ nemotron-personas-builder/
 │   └── personas_cli.py                    # Zero-dependency Python 3.9+ CLI (--json supported)
 └── references/
     ├── data-designer-pipeline.md          # 4-stage NeMo Data Designer architecture & review rubric
+    ├── sdg-pgms.md                        # NVIDIA-NeMo/SDG-PGMs cascaded Bayesian networks & plugin guide
     ├── locale-data-sources.md             # Official SCB (Sweden), SSB (Norway) & custom country recipes
     └── rl-rollouts.md                     # Structuring personas + OCEAN traits for RL rollouts
 ```

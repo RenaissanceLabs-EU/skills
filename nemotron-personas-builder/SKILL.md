@@ -11,7 +11,7 @@ Build statistically grounded, privacy-safe synthetic persona datasets aligned wi
 
 1. **Follow the 4-stage NeMo Data Designer pipeline:**
    - **Stage 1 — OCEAN Big-Five:** Sample psychological traits (`openness`, `conscientiousness`, `extraversion`, `agreeableness`, `neuroticism`) to anchor behavioral diversity.
-   - **Stage 2 — Demographically Grounded Sampling:** Sample age, sex, geography (municipality/county), education, employment, occupation, and cohort-appropriate names from official national statistics (e.g. SCB for Sweden, SSB for Norway) via conditional/PGM tables — never let an LLM invent demographics.
+   - **Stage 2 — Demographically Grounded Sampling:** Sample age, sex, geography (municipality/county), education, employment, occupation, and cohort-appropriate names from official national statistics (e.g. SCB for Sweden, SSB for Norway) via conditional/PGM tables — never let an LLM invent demographics. For full-scale cascaded Bayesian networks with PyTorch/GPU sampling and native Data Designer plugin integration, use [**NVIDIA-NeMo/SDG-PGMs**](https://github.com/NVIDIA-NeMo/SDG-PGMs) (`PGMGenerator` + `PGMGeneratorPluginConfig`); use `personas_cli.py sample` for fast zero-dependency local prototyping.
    - **Stage 3 — Structured Persona Attributes (`LLMStructuredColumnConfig`):** Use Pydantic-validated structured outputs to expand seeds into `skills_and_expertise_list`, `hobbies_and_interests_list`, cultural background, and career context.
    - **Stage 4 — Native-Language Narrative Descriptions (`LLMTextColumnConfig`):** Generate natural, idiomatic prose (`persona`, `professional_persona`, etc.) in the target locale.
 2. **Keep the official core lean (no dimension bloat):** Do not overload an official Nemotron-Personas release with extra "vibed" dimensions. Put experimental/domain dimensions (e.g., political leaning, media diet, local quirks, custom Renaissance Labs recipes) behind `--extensions` as a separate downstream layer.
@@ -61,12 +61,20 @@ python3 scripts/personas_cli.py sample \
 Generates a runnable Python script using `data_designer.config` (`DataDesignerConfigBuilder`, `SamplerColumnConfig`, `LLMStructuredColumnConfig`, `LLMTextColumnConfig`) wired to your seed dataset and model alias:
 
 ```bash
-# Official lean Nemotron-Personas core schema
+# Official lean Nemotron-Personas core schema (seed JSONL)
 python3 scripts/personas_cli.py emit-pipeline \
   --locale sv-SE \
   --seeds seeds_vasteras.jsonl \
   --model-alias gemma4-31b \
   --out pipeline.py
+
+# Official NeMo Data Designer + NVIDIA-NeMo/SDG-PGMs plugin (cascaded Bayesian network)
+python3 scripts/personas_cli.py emit-pipeline \
+  --locale sv-SE \
+  --pgm-class my_generators.SwedishPersonGenerator \
+  --evidence '{"municipality": "Västerås"}' \
+  --model-alias gemma4-31b \
+  --out pipeline_pgm.py
 
 # Include optional custom/experimental extension columns (separate from official core)
 python3 scripts/personas_cli.py emit-pipeline \
@@ -119,5 +127,6 @@ python3 scripts/personas_cli.py rl-export personas.jsonl \
 ## Reference Guides
 
 - [NeMo Data Designer 4-Stage Pipeline & Review Rubric](references/data-designer-pipeline.md)
+- [Probabilistic Graphical Models with NVIDIA-NeMo/SDG-PGMs](references/sdg-pgms.md)
 - [Official Locale Data Sources (SCB, SSB & New Countries)](references/locale-data-sources.md)
 - [Structuring Personas for RL Rollouts](references/rl-rollouts.md)
