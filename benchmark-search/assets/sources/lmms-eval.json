@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/EvolvingLMMs-Lab/lmms-eval",
+  "revision": "05842777298da5a9b2e1aea3a50518e79a420786",
+  "upstream_updated_at": "2026-11-29T15:02:45Z",
+  "archive_sha256": "ef1d6cee558fc6a22aa955b71b66c5d21f33213309f3464cf14f318bbb0413cf",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "lmms-eval",
+  "records": 1661,
+  "retrieved_at": "2026-11-30T21:55:11+00:00",
+  "snapshot_sha256": "10db1cd822757e197960feeec9e9a26191609afc8a9089d0ba6ff4a3ca6d2f5d",
+  "metadata_license": "Apache-2.0",
+  "status": "ok"
+}

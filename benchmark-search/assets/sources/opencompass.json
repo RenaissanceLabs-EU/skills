@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/open-compass/opencompass",
+  "revision": "4f3812d4a1fb7ab80ab1f91e04494881400a165b",
+  "archive_sha256": "a4339167b988dff22a15f403968617a6146241e0f7692b8f4befcd09eb42b4c8",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "opencompass",
+  "records": 1231,
+  "retrieved_at": "2026-11-30T21:46:23+00:00",
+  "snapshot_sha256": "e9ea8052e60adace010f06f276cfa8786274c551e56b5029a4b6212ad576bf1f",
+  "metadata_license": "Apache-2.0",
+  "status": "ok",
+  "upstream_updated_at": "2026-11-24T09:43:42Z"
+}

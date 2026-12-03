@@ -1,13 +1,36 @@
 {
-  "generated": "2026-12-02",
-  "count": 7,
+  "generated": "2026-12-03",
+  "count": 10,
   "skills": [
+    {
+      "name": "benchmark-search",
+      "title": "Benchmark search",
+      "tagline": "Find AI evaluations across registries and benchmark catalogs \u2014 multilingual search, purpose-aware ranking and evaluation planning.",
+      "description": "Find, compare and select AI/ML benchmarks from a local searchable federation of evaluation registries and the Papers with Code archive. Use when choosing how to evaluate a model, finding benchmarks by capability, language or modality, checking available evaluation implementations, or drafting an evaluation suite. Includes offline keyword search, optional multilingual semantic retrieval, typed routing, provenance, SQL and a read-only MCP server. Does not run model evaluations.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT code \u00b7 source data licenses",
+      "scripts": [
+        "scripts/benchmarks.py",
+        "scripts/evaluate_retrieval.py",
+        "scripts/registry_sources.py",
+        "scripts/retrieval_intent.py",
+        "scripts/semantic_index.py"
+      ],
+      "tests": [
+        "tests/retrieval_cases.json",
+        "tests/test_benchmarks.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/benchmark-search",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/benchmark-search/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/benchmark-search/"
+    },
     {
       "name": "dataset-quality",
       "title": "Dataset Quality",
       "tagline": "Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0\u2013100 score.",
       "description": "Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL/verifiable tasks) using multi-signal quality checks \u2014 schema integrity, exact and MinHash LSH near-deduplication, Gopher/FineWeb heuristics, zlib information density, lexical and prompt diversity, PII/secret scanning, post-training diagnostics, and optional train/eval contamination checks \u2014 producing a transparent 0-100 quality score and JSON receipt.",
       "category": "Evaluation & Trust",
+      "license_label": "MIT",
       "scripts": [
         "scripts/dataset_quality.py"
       ],
@@ -24,6 +47,7 @@
       "tagline": "Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.",
       "description": "Audit reinforcement-learning environments and evaluation graders for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward hacking, and (for Lean) vacuous statements and tactic floors. Use before trusting or ingesting an RL environment into a training mix or benchmark, or to generate a verifiable Grader Integrity Receipt JSON.",
       "category": "Evaluation & Trust",
+      "license_label": "MIT",
       "scripts": [
         "scripts/grader_audit.py"
       ],
@@ -40,6 +64,7 @@
       "tagline": "Search metadata for every public dataset on the Hugging Face Hub \u2014 locally, by meaning or SQL.",
       "description": "Find and compare Hugging Face datasets from a local index of metadata for every public dataset on the Hub (about 1.15 million). Use when the user asks which datasets exist for a language, task, domain, license or format, wants training or evaluation data for a model, asks about a dataset's size, columns or license, or wants counts and statistics about what is on the Hub. Searches by meaning, by keyword, and by structured filters, without downloading any dataset.",
       "category": "Data & Hub",
+      "license_label": "MIT",
       "scripts": [
         "scripts/hfmeta.py",
         "scripts/release.py"
@@ -55,6 +80,7 @@
       "tagline": "Search metadata for every public model on the Hugging Face Hub \u2014 base models, quantizations, licenses, no weights downloaded.",
       "description": "Find and compare Hugging Face models from a local index of metadata for every public model on the Hub (millions). Use when the user asks which models exist for a task, language, size or license, wants fine-tunes, quantizations or adapters of a given base model, asks how popular or large a model is, or wants counts and statistics about what is on the Hub. Searches by keyword, by meaning and by structured filters, without downloading any model.",
       "category": "Data & Hub",
+      "license_label": "MIT",
       "scripts": [
         "scripts/hfmodels.py",
         "scripts/release.py"
@@ -70,6 +96,7 @@
       "tagline": "Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.",
       "description": "Find and compare organisations and contributors on the Hugging Face Hub from a local index of accounts. Use when the user asks which labs or organisations publish models or datasets in a language, task or license, who the biggest or most active publishers are, which organisation a user belongs to, who the public members of an organisation are, or wants counts about the Hub's community. Individual users appear as handles and counters only.",
       "category": "Data & Hub",
+      "license_label": "MIT",
       "scripts": [
         "scripts/hfpeople.py",
         "scripts/release.py"
@@ -80,11 +107,29 @@
       "url": "https://skills.renaissancelabs.eu/skill/hf-people-search/"
     },
     {
+      "name": "language-probe",
+      "title": "Language Probe",
+      "tagline": "Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.",
+      "description": "Zero-GPU language-readiness probe for Hugging Face base models. Measures tokenizer efficiency (fertility, bytes/token, parity vs. English on parallel text, word fragmentation, sub-character byte tokens) and optionally fetches only the needed input-embedding rows via HTTP range requests to inspect norm ratios, low-norm occurrence rates, and embedding isotropy without downloading full checkpoints. Includes Spearman correlation with permutation p-values against benchmark scores.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/language_probe.py"
+      ],
+      "tests": [
+        "tests/test_language_probe.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/language-probe",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/language-probe/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/language-probe/"
+    },
+    {
       "name": "lora-subspace",
       "title": "LoRA Subspace Convergence",
       "tagline": "Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.",
       "description": "Analyze weight-delta (LoRA) subspace convergence across independent adapters of the same base model. Discovers cohorts via the local hf-model-search index, downloads only lightweight adapter safetensors, and computes exact low-rank SVD, layer/projection energy localization, effective rank, Frobenius cosine similarity, and Grassmann subspace overlap enriched over random baselines (with within-domain vs. between-domain contrast).",
       "category": "Evaluation & Trust",
+      "license_label": "MIT",
       "scripts": [
         "scripts/lora_subspace.py"
       ],
@@ -96,11 +141,27 @@
       "url": "https://skills.renaissancelabs.eu/skill/lora-subspace/"
     },
     {
+      "name": "nemotron-personas-builder",
+      "title": "Nemotron-Personas Builder (`personas_cli.py`)",
+      "tagline": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
+      "description": "Reproducible workflow and zero-dependency CLI (scripts/personas_cli.py) for building demographically grounded, NeMo Data Designer-compatible synthetic persona datasets (e.g., Swedish SCB or Norwegian SSB Nemotron-Personas), auditing statistical coherence and name realism, running blind native-speaker model vibe-checks, and exporting RL rollout seeds.",
+      "category": "Data & Hub",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/personas_cli.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/nemotron-personas-builder",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/"
+    },
+    {
       "name": "train-at-home",
       "title": "Train at Home (`train-at-home`)",
       "tagline": "Fine-tune open-weight LLMs (1B\u201332B) locally on Apple Silicon Macs (16\u2013128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face.",
       "description": "Fine-tune open-weight LLMs (1B\u201332B) locally on Apple Silicon Macs (16\u2013128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. Uses Hemma v0.1 (Prelude 9B Swedish on a 32 GB M5 MacBook) as its worked example.",
       "category": "Agent Skill",
+      "license_label": "MIT",
       "scripts": [
         "scripts/train_at_home.py"
       ],

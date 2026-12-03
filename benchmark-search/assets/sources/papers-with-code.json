@@ -1,0 +1,33 @@
+{
+  "upstream": "https://huggingface.co/pwc-archive",
+  "archive": true,
+  "inputs": [
+    {
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/main/data/train-00000-of-00004.parquet",
+      "sha256": "2b78d66e8dc616eb87f43bb21ae0dfe9c74ac54e85bda822293fec7f914e918d"
+    },
+    {
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/main/data/train-00001-of-00004.parquet",
+      "sha256": "f2fcd10ea12f23d53a8c47fb80cffa287296c75047caafdba358cb071761c51b"
+    },
+    {
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/main/data/train-00002-of-00004.parquet",
+      "sha256": "159098c3413e9b46411f683ba291d544d8d4122daa1eb3733700ff96a516a0e2"
+    },
+    {
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/main/data/train-00003-of-00004.parquet",
+      "sha256": "c168cbac73ea73c4dac85493db6ee555fba59d8c2060c155f3a7d8b9427a8c53"
+    },
+    {
+      "url": "https://huggingface.co/datasets/pwc-archive/datasets/resolve/main/data/train-00000-of-00001.parquet",
+      "sha256": "fa59d1e5471749a40995b7821084432b2c5e81be20b3d38c4b1aa0c42e7fbc01"
+    }
+  ],
+  "coverage": "All deduplicated task/dataset tables in four archived evaluation-table shards, enriched from 15,008 dataset descriptions. Historical archive, not live coverage or a worldwide census.",
+  "source": "papers-with-code",
+  "records": 11771,
+  "retrieved_at": "2026-11-30T21:45:46+00:00",
+  "snapshot_sha256": "ae0bd1bcb465f634f6193f0d47a852a62db84063c4d0e249066c7a89e02956f2",
+  "metadata_license": "CC-BY-SA-4.0",
+  "status": "ok"
+}

@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/embeddings-benchmark/mteb",
+  "revision": "c581ef08f34c1c3d47bb7d3129905b96f8a506bf",
+  "archive_sha256": "0a39876b34fe3a058487e30bc31330939047ecb79f11ae33463ee225dfbf1562",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "mteb",
+  "records": 2085,
+  "retrieved_at": "2026-11-30T21:45:34+00:00",
+  "snapshot_sha256": "5ded6b5f217c78ab281f8d666800f5c7c36516dfb775d6ed8fbb711a14b16518",
+  "metadata_license": "Apache-2.0",
+  "status": "ok",
+  "upstream_updated_at": "2026-11-30T21:34:01Z"
+}

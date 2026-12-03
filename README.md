@@ -5,13 +5,16 @@ with instructions for the agent, plus any scripts it needs.
 
 | Skill | What it does |
 |---|---|
+| [benchmark-search](benchmark-search/) | Search 35,352 records across evaluation registries, benchmarks.ml/evals.ml and a primary-source supplement, with offline SQLite/BM25, multilingual vectors, evaluation-purpose ranking, generator/detector distinctions, typed routing, suite planning and a read-only MCP server. Preserves configurations, suites and catalog entry types; source metadata retains upstream terms. |
 | [hf-dataset-search](hf-dataset-search/) | Search metadata for every public dataset on the Hugging Face Hub from a local index: by meaning, by keyword and by structured filters, without downloading any dataset. The index is published as [RenaissanceLabsEU/hf-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-metadataset); `hfmeta.py pull` fetches it. |
 | [dataset-quality](dataset-quality/) | Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL tasks) across schema, exact & MinHash LSH dedup, Gopher/FineWeb heuristics, zlib density, diversity, PII/secrets, and train/eval contamination, emitting a 0–100 score and JSON receipt. |
 | [lora-subspace](lora-subspace/) | Analyze weight-delta (LoRA) subspace convergence and layer localization across independent adapters of a base model using exact low-rank SVD, Grassmann principal angles, and random-baseline enrichment (no PyTorch or GPU needed). |
+| [language-probe](language-probe/) | Zero-GPU language-readiness probe for Hugging Face base models: tokenizer fertility, parity vs. English, sub-character fragmentation, and HTTP range-fetched input-embedding norm/isotropy diagnostics, plus Spearman correlation against benchmark scores. |
 | [grader-audit](grader-audit/) | Audit RL environments (Harbor or Lean) for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward floors, and Lean vacuity/cheat resistance, emitting a JSON Grader Integrity Receipt. |
 | [hf-model-search](hf-model-search/) | The same for every public model: filter by task, language, size, license and lineage (fine-tunes, quantizations, adapters of a base model). Published as [RenaissanceLabsEU/hf-models-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-models-metadataset). |
 | [hf-people-search](hf-people-search/) | Organisations and contributors on the Hub: who publishes what, how much, under which licenses, and public organisation memberships. Individuals appear as handles and counters only. The data is kept in a private dataset (`RenaissanceLabsEU/hf-people-metadataset`), so the script builds it locally from the public models and datasets indexes. |
 | [train-at-home](train-at-home/) | Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, `caffeinate`-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. |
+| [nemotron-personas-builder](nemotron-personas-builder/) | Reproducible workflow and zero-dependency CLI (`scripts/personas_cli.py`) for building demographically grounded NeMo Data Designer persona datasets (with Swedish SCB and Norwegian SSB presets), auditing statistical coherence and name realism, generating blind native-speaker model vibe-check packs, and exporting RL rollout user-simulator seeds. |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
@@ -21,7 +24,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality lora-subspace; do
+for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```
@@ -30,4 +33,6 @@ Other agents can use a skill by reading its `SKILL.md`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Code is MIT. See [LICENSE](LICENSE). Bundled benchmark metadata retains upstream
+licenses, including CC-BY-SA-4.0 for the Papers with Code archive; see
+[benchmark-search/assets/NOTICE.md](benchmark-search/assets/NOTICE.md).

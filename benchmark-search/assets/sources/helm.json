@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/stanford-crfm/helm",
+  "revision": "63754d05db6f874e41a395880fb573890a13e791",
+  "archive_sha256": "cbbc30b5a7c888d624855e6b35c1fb9f935bddf5f5680d738191c51f6261e069",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "helm",
+  "records": 310,
+  "retrieved_at": "2026-11-30T21:46:22+00:00",
+  "snapshot_sha256": "f92d6a7df80c0083d774ecdf32f9ae0aaa127c31622e489d532262169a7d0002",
+  "metadata_license": "Apache-2.0",
+  "status": "ok",
+  "upstream_updated_at": "2026-06-05T20:23:33Z"
+}

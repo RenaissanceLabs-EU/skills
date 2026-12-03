@@ -153,12 +153,16 @@ def parse_lora_pairs(tensors: dict, config: dict):
 def low_rank_svd(B, A, scale: float):
     """Exact thin SVD of scale * (B @ A) in O((d_out + d_in) * r^2) without forming B @ A."""
     np = _require_numpy()
-    Qb, Rb = np.linalg.qr(B, mode="reduced")
-    Qa, Ra = np.linalg.qr(A.T, mode="reduced")
-    M = (scale * Rb) @ Ra.T
-    Ut, S, Vt = np.linalg.svd(M, full_matrices=False)
-    U = Qb @ Ut        # (d_out, r)
-    V = Qa @ Vt.T      # (d_in, r)
+    B64 = np.asarray(B, dtype=np.float64)
+    A64 = np.asarray(A, dtype=np.float64)
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        Qb, Rb = np.linalg.qr(B64, mode="reduced")
+        Qa, Ra = np.linalg.qr(A64.T, mode="reduced")
+        M = (scale * Rb) @ Ra.T
+        Ut, S, Vt = np.linalg.svd(M, full_matrices=False)
+        U = (Qb @ Ut).astype(np.float32)        # (d_out, r)
+        V = (Qa @ Vt.T).astype(np.float32)      # (d_in, r)
+        S = S.astype(np.float32)
     # Keep non-trivial singular values
     mask = S > 1e-12
     return U[:, mask], S[mask], V[:, mask]
@@ -207,8 +211,9 @@ def compare_low_rank_modules(m1: dict, m2: dict, top_k: int = 8):
         return None
 
     # Exact Frobenius inner product: tr((U1^T U2) diag(S2) (V2^T V1) diag(S1))
-    UtU = U1.T @ U2  # (r1, r2)
-    VtV = V1.T @ V2  # (r1, r2)
+    with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+        UtU = U1.astype(np.float64).T @ U2.astype(np.float64)  # (r1, r2)
+        VtV = V1.astype(np.float64).T @ V2.astype(np.float64)  # (r1, r2)
     inner = float(np.sum((S1[:, None] * UtU) * (VtV * S2[None, :])))
     denom = m1["stats"]["frob"] * m2["stats"]["frob"]
     frob_cos = inner / denom if denom > 0 else 0.0
@@ -425,10 +430,11 @@ def discover_adapter_dirs(paths, group_map: dict):
     return found
 
 
-def analyze_adapters(adapter_specs, top_k: int = 8):
+def analyze_adapters(adapter_specs, top_k: int = 8, min_frob: float = 0.0):
     """Run full low-rank SVD, localization, and pairwise subspace convergence analysis."""
     np = _require_numpy()
     loaded = []
+    skipped = []
 
     for name, adir, group in adapter_specs:
         cfg_p = os.path.join(adir, "adapter_config.json")
@@ -468,6 +474,11 @@ def analyze_adapters(adapter_specs, top_k: int = 8):
                 eranks.append(st["erank"])
                 sranks.append(st["stable_rank"])
                 top1s.append(st["top1_energy"])
+
+        total_frob = math.sqrt(total_frob2)
+        if min_frob > 0.0 and total_frob < min_frob:
+            skipped.append({"id": name, "group": group, "total_frob_norm": round(total_frob, 4), "reason": f"below --min-frob {min_frob}"})
+            continue
 
         # Normalize layer/proj energy shares
         layer_share = {str(k): round(v / total_frob2, 4) for k, v in sorted(layer_energy.items())} if total_frob2 > 0 else {}
@@ -626,6 +637,7 @@ def analyze_adapters(adapter_specs, top_k: int = 8):
         "top_converging_modules": top_modules[:15],
         "pairs": pair_summaries,
         "adapters": adapters_out,
+        "skipped_adapters": skipped,
     }
 
 
@@ -683,7 +695,7 @@ def cmd_analyze(args):
         sys.stderr.write("No adapter directories containing adapter_model.safetensors found.\n")
         return 1
 
-    rec = analyze_adapters(specs, top_k=args.top_k)
+    rec = analyze_adapters(specs, top_k=args.top_k, min_frob=args.min_frob)
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
@@ -730,6 +742,7 @@ def main(argv=None):
     p_a = sub.add_parser("analyze", help="Analyze LoRA spectral profiles and pairwise subspace convergence.")
     p_a.add_argument("paths", nargs="+", help="One or more adapter directories or parent directories containing adapters.")
     p_a.add_argument("--top-k", type=int, default=8, help="Top-k singular vectors for Grassmann subspace overlap (default: 8).")
+    p_a.add_argument("--min-frob", type=float, default=0.0, help="Skip near-zero/untrained adapters with total Frobenius norm below this value.")
     p_a.add_argument("--group", action="append", help="Optional group label 'name=adapter_id_or_dir' for within-vs-between contrast.")
     p_a.add_argument("--out", default=None, help="Write receipt JSON to this path.")
     p_a.add_argument("--format", choices=["markdown", "json"], default="markdown")

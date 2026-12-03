@@ -1,0 +1,23 @@
+{
+  "upstream": "https://benchmarks.ml/ and https://evals.ml/",
+  "inputs": [
+    {
+      "url": "https://benchmarks.ml/benchmarks.json",
+      "records": 6194,
+      "sha256": "e7cb04d02427f6d38023541678ccaf08f0e4ce140fb65245afc91f41942777ef"
+    },
+    {
+      "url": "https://evals.ml/evals.json",
+      "records": 394,
+      "sha256": "508794e76d1556e99a4da7c66bad567be16340ab7c6da01719db0ae88660e6df"
+    }
+  ],
+  "exact_duplicate_rows_merged": 394,
+  "coverage": "Union of published JSON catalogs. Exact duplicated rows are stored once with both memberships; conflicting rows are retained. Secondary metadata, not primary-source verification. No metadata license was declared in the inspected catalog pages or JSON.",
+  "source": "benchmarks-ml",
+  "records": 6194,
+  "retrieved_at": "2026-11-30T22:20:38+00:00",
+  "snapshot_sha256": "cce006e62c138c0d35083b29a21a700d91b4ba61974c28adbea9144436db183d",
+  "metadata_license": "not-specified",
+  "status": "ok"
+}

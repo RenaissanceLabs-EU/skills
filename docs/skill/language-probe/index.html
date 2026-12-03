@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>language-probe · Renaissance Labs Skills</title>
+<meta name="description" content="Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/language-probe/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="language-probe · Renaissance Labs Skills">
+<meta property="og:description" content="Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/language-probe/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>language-probe</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">language-probe</h1>
+    <p class="lede">Zero-GPU language-readiness probe for Hugging Face base models. Measures tokenizer efficiency (fertility, bytes/token, parity vs. English on parallel text, word fragmentation, sub-character byte tokens) and optionally fetches only the needed input-embedding rows via HTTP range requests to inspect norm ratios, low-norm occurrence rates, and embedding isotropy without downloading full checkpoints. Includes Spearman correlation with permutation p-values against benchmark scores.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/language-probe">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/language-probe/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill language-probe</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/language-probe ~/.claude/skills/language-probe</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/language-probe ~/.codex/skills/language-probe</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/language-probe/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/language_probe.py</code> probes how a model&#x27;s tokenizer and input-embedding table represent different languages — without downloading full model weights or needing a GPU.</p>
+<p>It downloads only <code>tokenizer.json</code> (+ <code>config.json</code>) and, with <code>--embeddings</code>, fetches just the needed rows of <code>embed_tokens.weight</code> (or <code>wte</code>/<code>word_embeddings</code>) using HTTP <code>Range</code> requests against the Hub CDN.</p>
+<p>Run it from this skill&#x27;s folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Probe tokenizer efficiency on the bundled 8-language parallel sample (en, sv, de, fr, fi, ko, zh, ar)
+uv run -q scripts/language_probe.py probe Qwen/Qwen3-8B utter-project/EuroLLM-9B-Instruct --out probe.json
+
+# Also probe input-embedding rows via HTTP range requests (no full checkpoint download)
+uv run -q scripts/language_probe.py probe Qwen/Qwen3-8B utter-project/EuroLLM-9B-Instruct \
+  --embeddings --langs en,sv,fi,ko,ar --out probe_emb.json
+
+# Fetch a larger parallel corpus from FLORES+ (requires HF_TOKEN with dataset access)
+python3 scripts/language_probe.py fetch-flores --langs en,sv,da,nb,fi,de,fr,ko,zh,ar --n 200 --out ./flores200
+
+# Correlate structural probe metrics against your own benchmark scores CSV (columns: model,lang,score)
+python3 scripts/language_probe.py correlate probe_emb.json --scores bench_scores.csv
+
+# Render Markdown from any probe receipt
+python3 scripts/language_probe.py report probe_emb.json</pre></div>
+<h2>What it measures</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Metric</th><th>Scope</th><th>What it tells you</th></tr></thead><tbody><tr><td><code>tokens_per_word</code> / <code>tokens_per_char</code></td><td>Tokenizer</td><td>Fertility — how many tokens are spent per word (space-delimited languages) or per character (<code>zh</code>, <code>ja</code>, <code>th</code>, ...)</td></tr><tr><td><code>bytes_per_token</code></td><td>Tokenizer</td><td>Compression efficiency in UTF-8 bytes per token</td></tr><tr><td><code>parity_vs_en</code></td><td>Tokenizer (parallel)</td><td>Ratio of target-language tokens to English tokens on the exact same parallel sentences (<code>1.0</code> = parity with English; <code>2.0</code> = twice the context cost and latency)</td></tr><tr><td><code>multi_token_word_rate</code> / <code>heavy_fragment_word_rate</code></td><td>Tokenizer</td><td>Share of words split into <code>&gt;= 2</code> or <code>&gt;= 3</code> tokens</td></tr><tr><td><code>sub_char_token_rate</code></td><td>Tokenizer</td><td>Share of tokens that split a single Unicode character into byte pieces (strong signal of poor script coverage)</td></tr><tr><td><code>weighted_norm_ratio</code></td><td>Embeddings (<code>--embeddings</code>)</td><td>Occurrence-weighted L2 norm of the language&#x27;s top tokens divided by the median norm of a random vocabulary baseline</td></tr><tr><td><code>low_norm_occurrence_rate</code></td><td>Embeddings (<code>--embeddings</code>)</td><td>Share of corpus token occurrences whose embedding norm falls below the 2nd percentile of the random baseline (catches undertrained / collapsed token rows)</td></tr><tr><td><code>mean_centered_cos</code></td><td>Embeddings (<code>--embeddings</code>)</td><td>Mean pairwise cosine similarity after subtracting the baseline mean (checks whether a language&#x27;s tokens collapse into a tight cone)</td></tr></tbody></table></div>
+<h2>Reading results honestly</h2>
+<ul>
+<li><strong>Structure != benchmark accuracy:</strong> tokenizer efficiency and embedding norms measure *representation overhead and training coverage*, not reasoning quality or factual knowledge. Always use <code>correlate</code> against real benchmark scores before treating a metric as predictive.</li>
+<li><strong>Bundled sample vs. full parallel corpus:</strong> the bundled corpus in <code>corpus/sample/</code> has 12 everyday parallel sentences per language — great for fast smoke checks and relative ranking, too small for fine-grained tail-token estimates. Use <code>fetch-flores</code> (or your own parallel <code>&lt;lang&gt;.txt</code> directory) for serious studies.</li>
+<li><strong>Tokenizer-only repos:</strong> requires <code>tokenizer.json</code> (fast tokenizer format). Legacy SentencePiece-only repos without <code>tokenizer.json</code> are skipped with <code>status: missing_tokenizer</code>.</li>
+<li><strong>Gated models:</strong> set <code>HF_TOKEN</code> (or log in with <code>huggingface-cli login</code>) after accepting the model&#x27;s license; auth headers are stripped automatically on CDN redirects.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/language-probe</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/language_probe.py</code></li><li><code>tests/test_language_probe.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-03</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

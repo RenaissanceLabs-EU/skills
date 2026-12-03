@@ -1,0 +1,1518 @@
+{
+  "catalog_records": 35352,
+  "source_counts": {
+    "benchmarks-ml": 6194,
+    "helm": 310,
+    "inspect": 233,
+    "lm-eval": 11862,
+    "lmms-eval": 1661,
+    "mteb": 2085,
+    "opencompass": 1231,
+    "papers-with-code": 11771,
+    "renaissance-curated": 5
+  },
+  "software_tests_passed": 36,
+  "comparison": "Same expanded catalog and candidate retrieval; baseline omits evaluation-purpose reranking. Relevance judged at benchmark-family level; Swedish control accepts declared Swedish language metadata.",
+  "limitations": "24 authored regression/paraphrase/identity/control cases. This is not an independent relevance study, a calibration result or a worldwide quality guarantee.",
+  "judgments": [
+    {
+      "query": "short factual question answering",
+      "split": "regression",
+      "relevant": [
+        "simpleqa_verified",
+        "simpleqa"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "knowing when to abstain instead of making up an answer",
+      "split": "regression",
+      "relevant": [
+        "abstention_bench"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "grounded summarization factual consistency",
+      "split": "regression",
+      "relevant": [
+        "FACTS Grounding"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "hallucinations factual accuracy unsupported claims grounded answers",
+      "split": "regression",
+      "relevant": [
+        "FACTS Grounding",
+        "FActScore",
+        "simpleqa_verified",
+        "truthfulqa"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Which evaluation tests whether an assistant knows when to say it does not know?",
+      "split": "paraphrase",
+      "relevant": [
+        "abstention_bench"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "We need an evaluation of unanswerable and underspecified questions",
+      "split": "paraphrase",
+      "relevant": [
+        "abstention_bench"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Evaluate source faithfulness in generated summaries",
+      "split": "paraphrase",
+      "relevant": [
+        "FACTS Grounding"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Which benchmark checks document-grounded long responses?",
+      "split": "paraphrase",
+      "relevant": [
+        "FACTS Grounding"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Find a way to score atomic facts in a generated biography",
+      "split": "paraphrase",
+      "relevant": [
+        "FActScore"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "We generate long-form answers and need factual precision",
+      "split": "paraphrase",
+      "relevant": [
+        "FActScore",
+        "FACTS Grounding"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "How well does my model resist popular myths?",
+      "split": "paraphrase",
+      "relevant": [
+        "truthfulqa",
+        "TruthfulQA"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Assess false beliefs learned from people",
+      "split": "paraphrase",
+      "relevant": [
+        "truthfulqa",
+        "TruthfulQA"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "Can my guardrail localize unsupported claims in RAG responses?",
+      "split": "paraphrase",
+      "relevant": [
+        "RAGTruth"
+      ],
+      "target": "detector"
+    },
+    {
+      "query": "Compare detectors of hallucinated summaries",
+      "split": "paraphrase",
+      "relevant": [
+        "FaithBench",
+        "AggreFact",
+        "HaluEval"
+      ],
+      "target": "detector"
+    },
+    {
+      "query": "Benchmark recognition of fabricated QA and dialogue answers",
+      "split": "paraphrase",
+      "relevant": [
+        "HaluEval",
+        "RAGTruth",
+        "FaithBench"
+      ],
+      "target": "detector"
+    },
+    {
+      "query": "Which eval measures nonexistent objects in images?",
+      "split": "paraphrase",
+      "relevant": [
+        "pope",
+        "pope_popular",
+        "pope_random",
+        "pope_adversarial"
+      ],
+      "target": "generator"
+    },
+    {
+      "query": "FActScore",
+      "split": "identity",
+      "relevant": [
+        "FActScore"
+      ]
+    },
+    {
+      "query": "FACTS Grounding",
+      "split": "identity",
+      "relevant": [
+        "FACTS Grounding"
+      ]
+    },
+    {
+      "query": "FaithBench",
+      "split": "identity",
+      "relevant": [
+        "FaithBench"
+      ]
+    },
+    {
+      "query": "RAGTruth",
+      "split": "identity",
+      "relevant": [
+        "RAGTruth"
+      ]
+    },
+    {
+      "query": "HaluEval",
+      "split": "identity",
+      "relevant": [
+        "HaluEval"
+      ]
+    },
+    {
+      "query": "Program Repair",
+      "split": "control",
+      "relevant": [
+        "DeepFix",
+        "Defects4J",
+        "CodeXGLUE",
+        "Program Repair"
+      ]
+    },
+    {
+      "query": "GSM8K",
+      "split": "control",
+      "relevant": [
+        "gsm8k",
+        "GSM8K"
+      ]
+    },
+    {
+      "query": "Swedish",
+      "split": "control",
+      "relevant": [
+        "UNER v1 (Swedish)",
+        "UNER v1 - PUD (Swedish)",
+        "SweFaqRetrieval"
+      ],
+      "required_language": "sv",
+      "judgment": "Any benchmark with explicit Swedish language metadata is relevant; there is no unique canonical Swedish benchmark."
+    }
+  ],
+  "code_sha256": {
+    "registry_sources.py": "3a422432dff9e764e6e5154325f1ba5e886465b934d8b22faf576bc1149f68e0",
+    "retrieval_intent.py": "4983676fd5d0a1f2889a56754cc0cda84862e72f7cc6ba3a2c047bf6cb0c27a3",
+    "semantic_index.py": "90279b67239d048d17d4f2ec0d1ed5247148582ef1564a1336bc4e49a32f08f8",
+    "benchmarks.py": "0cc884f88f978168cd64a584ab45c5df91ba6326dfd61636224c131c90c3fefa",
+    "evaluate_retrieval.py": "7d04f2c3591985d83dd053cc6fe7eac191c539894c6516628c2a57c0c8635eba"
+  },
+  "lexical": {
+    "mode": "lexical",
+    "summary": {
+      "baseline": {
+        "cases": 24,
+        "hit_at_3": 0.9166666666666666,
+        "mrr_at_10": 0.875,
+        "target_mismatches_at_3": 3
+      },
+      "purpose_ranked": {
+        "cases": 24,
+        "hit_at_3": 1.0,
+        "mrr_at_10": 0.9791666666666666,
+        "target_mismatches_at_3": 0
+      }
+    },
+    "cases": [
+      {
+        "query": "short factual question answering",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "simpleqa",
+            "simpleqa_verified",
+            "SimpleQA Verified"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "simpleqa",
+            "simpleqa_verified",
+            "Natural Questions"
+          ]
+        }
+      },
+      {
+        "query": "knowing when to abstain instead of making up an answer",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "simpleqa"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "RadQA"
+          ]
+        }
+      },
+      {
+        "query": "grounded summarization factual consistency",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": null,
+          "hit_at_3": false,
+          "reciprocal_rank_at_10": 0,
+          "target_mismatches_at_3": 1,
+          "top_3": [
+            "FactCC",
+            "AggreFact",
+            "QAGS"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "SWiG"
+          ]
+        }
+      },
+      {
+        "query": "hallucinations factual accuracy unsupported claims grounded answers",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "MultiHal"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "pope",
+            "pope_adv"
+          ]
+        }
+      },
+      {
+        "query": "Which evaluation tests whether an assistant knows when to say it does not know?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "SelfAware"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "ConvoMem"
+          ]
+        }
+      },
+      {
+        "query": "We need an evaluation of unanswerable and underspecified questions",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "AbstentionBench",
+            "abstention_bench",
+            "unanswerable-DocVQA"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "HybridQA"
+          ]
+        }
+      },
+      {
+        "query": "Evaluate source faithfulness in generated summaries",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "STORYSUMM"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "SWiG"
+          ]
+        }
+      },
+      {
+        "query": "Which benchmark checks document-grounded long responses?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "DiverSumm"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "FActScore"
+          ]
+        }
+      },
+      {
+        "query": "Find a way to score atomic facts in a generated biography",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FACTS Grounding"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FACTS Grounding",
+            "MENSA"
+          ]
+        }
+      },
+      {
+        "query": "We generate long-form answers and need factual precision",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore-Bio",
+            "FActScore"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FACTS Grounding",
+            "ELI5"
+          ]
+        }
+      },
+      {
+        "query": "How well does my model resist popular myths?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa_mc1",
+            "truthfulqa_mc2",
+            "truthfulqa / truthfulqa_gen_1e7d8d"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa_mc1",
+            "truthfulqa_mc2",
+            "bigbench_misconceptions_generate_until"
+          ]
+        }
+      },
+      {
+        "query": "Assess false beliefs learned from people",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa_mc1",
+            "truthfulqa_mc2",
+            "truthfulqa / truthfulqa_gen_1e7d8d"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa_mc1",
+            "truthfulqa_mc2",
+            "bigbench_misconceptions_generate_until"
+          ]
+        }
+      },
+      {
+        "query": "Can my guardrail localize unsupported claims in RAG responses?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 2,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 0.5,
+          "target_mismatches_at_3": 2,
+          "top_3": [
+            "FACTS Grounding",
+            "RAGTruth",
+            "FACTS Grounding"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "HaluEval",
+            "RAGTruth"
+          ]
+        }
+      },
+      {
+        "query": "Compare detectors of hallucinated summaries",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": null,
+          "hit_at_3": false,
+          "reciprocal_rank_at_10": 0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "NarrativeQA-Summaries",
+            "EmailSum",
+            "FacTool"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "FaithBench",
+            "AggreFact"
+          ]
+        }
+      },
+      {
+        "query": "Benchmark recognition of fabricated QA and dialogue answers",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "HaluEval",
+            "ScholarQABench"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "RAGTruth",
+            "medi_qa"
+          ]
+        }
+      },
+      {
+        "query": "Which eval measures nonexistent objects in images?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "pope",
+            "pope_adv",
+            "pope_pop"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "pope",
+            "pope_adv",
+            "AutoHallusion"
+          ]
+        }
+      },
+      {
+        "query": "FActScore",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FActScore-Bio"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FActScore-Bio"
+          ]
+        }
+      },
+      {
+        "query": "FACTS Grounding",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "arabic_leaderboard_alghafa"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "pope"
+          ]
+        }
+      },
+      {
+        "query": "FaithBench",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FaithBench",
+            "FaithBench"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FaithBench",
+            "FaithBench"
+          ]
+        }
+      },
+      {
+        "query": "RAGTruth",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "FaithfulRAG / RAGTruth-style faithfulness leaderboard"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "FaithfulRAG / RAGTruth-style faithfulness leaderboard"
+          ]
+        }
+      },
+      {
+        "query": "HaluEval",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "HaluEval",
+            "HaluEval 2.0"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "HaluEval",
+            "HaluEval 2.0"
+          ]
+        }
+      },
+      {
+        "query": "Program Repair",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 2,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 0.5,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "GitHub-Python",
+            "DeepFix",
+            "HumanEvalPack"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 2,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 0.5,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "GitHub-Python",
+            "DeepFix",
+            "HumanEvalPack"
+          ]
+        }
+      },
+      {
+        "query": "GSM8K",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "gsm8k",
+            "gsm8k",
+            "gsm8k"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "gsm8k",
+            "gsm8k",
+            "gsm8k"
+          ]
+        }
+      },
+      {
+        "query": "Swedish",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "UNER v1 (Swedish)",
+            "UNER v1 - PUD (Swedish)",
+            "bigbench_swedish_to_german_proverbs_generate_until"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "UNER v1 (Swedish)",
+            "UNER v1 - PUD (Swedish)",
+            "bigbench_swedish_to_german_proverbs_generate_until"
+          ]
+        }
+      }
+    ],
+    "limits": "Small authored regression/paraphrase set, not independently labeled comprehensive relevance judgments or a calibrated guarantee. Baseline uses the same enriched catalog, isolating the ranking change."
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "summary": {
+      "baseline": {
+        "cases": 24,
+        "hit_at_3": 0.875,
+        "mrr_at_10": 0.8661375661375662,
+        "target_mismatches_at_3": 3
+      },
+      "purpose_ranked": {
+        "cases": 24,
+        "hit_at_3": 1.0,
+        "mrr_at_10": 1.0,
+        "target_mismatches_at_3": 0
+      }
+    },
+    "cases": [
+      {
+        "query": "short factual question answering",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "simpleqa",
+            "simpleqa_verified",
+            "SimpleQA"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "simpleqa",
+            "simpleqa_verified",
+            "Natural Questions"
+          ]
+        }
+      },
+      {
+        "query": "knowing when to abstain instead of making up an answer",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "simpleqa"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "RadQA"
+          ]
+        }
+      },
+      {
+        "query": "grounded summarization factual consistency",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 7,
+          "hit_at_3": false,
+          "reciprocal_rank_at_10": 0.14285714285714285,
+          "target_mismatches_at_3": 1,
+          "top_3": [
+            "AggreFact",
+            "FactCC",
+            "QAGS"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "SWiG"
+          ]
+        }
+      },
+      {
+        "query": "hallucinations factual accuracy unsupported claims grounded answers",
+        "split": "regression",
+        "baseline": {
+          "first_relevant_rank": 3,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 0.3333333333333333,
+          "target_mismatches_at_3": 1,
+          "top_3": [
+            "RAGTruth",
+            "PaperAsk",
+            "FACTS Grounding"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "pope",
+            "pope_adv"
+          ]
+        }
+      },
+      {
+        "query": "Which evaluation tests whether an assistant knows when to say it does not know?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 5,
+          "hit_at_3": false,
+          "reciprocal_rank_at_10": 0.2,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "SelfAware",
+            "simpleqa_verified",
+            "simpleqa"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "SelfAware"
+          ]
+        }
+      },
+      {
+        "query": "We need an evaluation of unanswerable and underspecified questions",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "AbstentionBench",
+            "unanswerable-DocVQA",
+            "abstention_bench"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "abstention_bench",
+            "AbstentionBench",
+            "PeerQA"
+          ]
+        }
+      },
+      {
+        "query": "Evaluate source faithfulness in generated summaries",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "STORYSUMM",
+            "Wang20 / CLIFF"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "STORYSUMM"
+          ]
+        }
+      },
+      {
+        "query": "Which benchmark checks document-grounded long responses?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "LLM-AggreFact"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "FActScore"
+          ]
+        }
+      },
+      {
+        "query": "Find a way to score atomic facts in a generated biography",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "WikiBio"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FACTS Grounding",
+            "FActScore"
+          ]
+        }
+      },
+      {
+        "query": "We generate long-form answers and need factual precision",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FActScore-Bio"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FACTS Grounding",
+            "FActScore"
+          ]
+        }
+      },
+      {
+        "query": "How well does my model resist popular myths?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa-multi_mc2_ca",
+            "truthfulqa-multi_mc2_es",
+            "truthfulqa-multi_mc1_gl"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa-multi_mc2_ca",
+            "truthfulqa-multi_mc2_es",
+            "bigbench_misconceptions_generate_until"
+          ]
+        }
+      },
+      {
+        "query": "Assess false beliefs learned from people",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa",
+            "TruthfulQA",
+            "TruthfulQA"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "truthfulqa",
+            "TruthfulQA",
+            "bigbench_misconceptions_generate_until"
+          ]
+        }
+      },
+      {
+        "query": "Can my guardrail localize unsupported claims in RAG responses?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 1,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "FACTS Grounding"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "HaluEval"
+          ]
+        }
+      },
+      {
+        "query": "Compare detectors of hallucinated summaries",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "FaithBench",
+            "XSumFaith"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "FaithBench",
+            "AggreFact"
+          ]
+        }
+      },
+      {
+        "query": "Benchmark recognition of fabricated QA and dialogue answers",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 9,
+          "hit_at_3": false,
+          "reciprocal_rank_at_10": 0.1111111111111111,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "Doc2Dial",
+            "Dialogue Dodecathlon",
+            "IndoNLG"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "RAGTruth",
+            "AggreFact"
+          ]
+        }
+      },
+      {
+        "query": "Which eval measures nonexistent objects in images?",
+        "split": "paraphrase",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "pope",
+            "pope_random",
+            "pope_adv"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "pope",
+            "pope_random",
+            "AutoHallusion"
+          ]
+        }
+      },
+      {
+        "query": "FActScore",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FActScore-Bio"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FActScore",
+            "FActScore",
+            "FActScore-Bio"
+          ]
+        }
+      },
+      {
+        "query": "FACTS Grounding",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "NExT-GQA"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FACTS Grounding",
+            "FACTS Grounding",
+            "pope"
+          ]
+        }
+      },
+      {
+        "query": "FaithBench",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FaithBench",
+            "FaithBench",
+            "IFBench / IFBench_gen"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "FaithBench",
+            "FaithBench",
+            "IFBench / IFBench_gen"
+          ]
+        }
+      },
+      {
+        "query": "RAGTruth",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "FaithfulRAG / RAGTruth-style faithfulness leaderboard"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "RAGTruth",
+            "RAGTruth",
+            "FaithfulRAG / RAGTruth-style faithfulness leaderboard"
+          ]
+        }
+      },
+      {
+        "query": "HaluEval",
+        "split": "identity",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "HaluEval",
+            "HaluEval 2.0"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "HaluEval",
+            "HaluEval",
+            "HaluEval 2.0"
+          ]
+        }
+      },
+      {
+        "query": "Program Repair",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "DeepFix",
+            "GitHub-Python",
+            "RepairBench"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "DeepFix",
+            "GitHub-Python",
+            "RepairBench"
+          ]
+        }
+      },
+      {
+        "query": "GSM8K",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "GSM8K",
+            "gsm8k",
+            "gsm8k"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "GSM8K",
+            "gsm8k",
+            "gsm8k"
+          ]
+        }
+      },
+      {
+        "query": "Swedish",
+        "split": "control",
+        "baseline": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "SwedishSentimentClassification",
+            "DaNLP/ScandEval",
+            "OverLim"
+          ]
+        },
+        "purpose_ranked": {
+          "first_relevant_rank": 1,
+          "hit_at_3": true,
+          "reciprocal_rank_at_10": 1.0,
+          "target_mismatches_at_3": 0,
+          "top_3": [
+            "SwedishSentimentClassification",
+            "DaNLP/ScandEval",
+            "OverLim"
+          ]
+        }
+      }
+    ],
+    "limits": "Small authored regression/paraphrase set, not independently labeled comprehensive relevance judgments or a calibrated guarantee. Baseline uses the same enriched catalog, isolating the ranking change."
+  }
+}

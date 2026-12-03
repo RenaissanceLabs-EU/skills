@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/UKGovernmentBEIS/inspect_evals",
+  "revision": "4ac793725d7d39e6407bfe4768b59f5d869c3090",
+  "archive_sha256": "ebc24781c7c1e03d0797f9c572e999004c7e564bb5524997c4d11d661a5b754a",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "inspect",
+  "records": 233,
+  "retrieved_at": "2026-11-30T21:45:32+00:00",
+  "snapshot_sha256": "5a02978941ba9a33c3b567e550b07bf6a1d824dd5e9bfda9f67bb506c0848cae",
+  "metadata_license": "MIT",
+  "status": "ok",
+  "upstream_updated_at": "2026-11-25T05:52:00Z"
+}

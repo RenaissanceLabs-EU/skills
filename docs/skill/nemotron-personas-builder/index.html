@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nemotron-personas-builder · Renaissance Labs Skills</title>
+<meta name="description" content="Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="nemotron-personas-builder · Renaissance Labs Skills">
+<meta property="og:description" content="Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>nemotron-personas-builder</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Data &amp; Hub</p>
+    <h1 style="max-width:22ch;">nemotron-personas-builder</h1>
+    <p class="lede">Reproducible workflow and zero-dependency CLI (scripts/personas_cli.py) for building demographically grounded, NeMo Data Designer-compatible synthetic persona datasets (e.g., Swedish SCB or Norwegian SSB Nemotron-Personas), auditing statistical coherence and name realism, running blind native-speaker model vibe-checks, and exporting RL rollout seeds.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/nemotron-personas-builder">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill nemotron-personas-builder</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/nemotron-personas-builder ~/.claude/skills/nemotron-personas-builder</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/nemotron-personas-builder ~/.codex/skills/nemotron-personas-builder</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Build statistically grounded, privacy-safe synthetic persona datasets aligned with NVIDIA&#x27;s <strong>NeMo Data Designer</strong> 4-stage architecture (<code>Nemotron-Personas</code>), while keeping official core schemas clean and optional experimental dimensions cleanly separated.</p>
+<h2>Core Principles (Lessons Learned)</h2>
+<p>1. <strong>Follow the 4-stage NeMo Data Designer pipeline:</strong></p>
+<ul>
+<li><strong>Stage 1 — OCEAN Big-Five:</strong> Sample psychological traits (<code>openness</code>, <code>conscientiousness</code>, <code>extraversion</code>, <code>agreeableness</code>, <code>neuroticism</code>) to anchor behavioral diversity.</li>
+<li><strong>Stage 2 — Demographically Grounded Sampling:</strong> Sample age, sex, geography (municipality/county), education, employment, occupation, and cohort-appropriate names from official national statistics (e.g. SCB for Sweden, SSB for Norway) via conditional/PGM tables — never let an LLM invent demographics.</li>
+<li>**Stage 3 — Structured Persona Attributes (<code>LLMStructuredColumnConfig</code>):** Use Pydantic-validated structured outputs to expand seeds into <code>skills_and_expertise_list</code>, <code>hobbies_and_interests_list</code>, cultural background, and career context.</li>
+<li>**Stage 4 — Native-Language Narrative Descriptions (<code>LLMTextColumnConfig</code>):** Generate natural, idiomatic prose (<code>persona</code>, <code>professional_persona</code>, etc.) in the target locale.</li>
+</ul>
+<p>2. <strong>Keep the official core lean (no dimension bloat):</strong> Do not overload an official Nemotron-Personas release with extra &quot;vibed&quot; dimensions. Put experimental/domain dimensions (e.g., political leaning, media diet, local quirks, custom Renaissance Labs recipes) behind <code>--extensions</code> as a separate downstream layer. 3. <strong>Choose the generator model by native-speaker vibes, not benchmarks:</strong> Automated evals miss stiff phrasing, anglicisms (&quot;translationese&quot;), and uncanny name/location pairings. Always run a blind native-speaker vibe-check (<code>vibe-pack</code>) on 30–50 identical seeds across candidate models before scaling to 100k+ rows. 4. <strong>Enforce statistical coherence &amp; name realism:</strong> Reviewers scrutinize impossible combinations (e.g., 19-year-old chief physician, retiree listed as full-time apprentice), collapsed name diversity, and wrong name-to-birth-cohort pairings. Always run <code>audit</code> before generating full scale and again before release. 5. <strong>Plan legal &amp; release review early:</strong> Datasets intended for official/partner release (e.g. NVIDIA Legal review) need clean provenance (CC0/open government statistics), zero PII, and pinned data/code revisions well ahead of target events. 6. <strong>Reuse personas for RL rollouts:</strong> Personas + OCEAN traits are high-leverage user-simulator seeds for multi-turn RL rollouts (tool-use, everyday tasks, customer/citizen interactions).</p>
+<h2>CLI Quick Reference (<code>scripts/personas_cli.py</code>)</h2>
+<p>Zero external dependencies (Python 3.9+ stdlib only). Every command supports <code>--json</code> for agent workflows.</p>
+<h3>1. Scaffold a New Locale Project (<code>init</code>)</h3>
+<p>Creates a reproducible workspace (<code>configs/locale.json</code>, <code>data/raw/</code>, <code>data/tables/</code>, <code>pipeline.py</code>, <code>eval/</code>). Built-in starter presets: <code>sv-SE</code> (Sweden / SCB) and <code>nb-NO</code> (Norway / SSB), plus <code>custom</code>.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py init ./no-personas --locale nb-NO
+python3 scripts/personas_cli.py init ./se-personas --locale sv-SE --json</pre></div>
+<h3>2. Sample Statistically Coherent Demographic Seeds (<code>sample</code>)</h3>
+<p>Deterministically samples grounded seed records (Stages 1 &amp; 2) from the locale&#x27;s conditional tables. Supports slicing by municipality/region (e.g. &quot;1,000 realistic citizens in Västerås&quot;):</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py sample \
+  --locale sv-SE \
+  --count 1000 \
+  --municipality Västerås \
+  --seed 42 \
+  --out seeds_vasteras.jsonl</pre></div>
+<p>Or use a customized locale config with full SCB/SSB tables:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py sample \
+  --config ./se-personas/configs/locale.json \
+  --count 5000 \
+  --min-age 18 --max-age 65 \
+  --out seeds_working_age.jsonl</pre></div>
+<h3>3. Emit a NeMo Data Designer Pipeline (<code>emit-pipeline</code>)</h3>
+<p>Generates a runnable Python script using <code>data_designer.config</code> (<code>DataDesignerConfigBuilder</code>, <code>SamplerColumnConfig</code>, <code>LLMStructuredColumnConfig</code>, <code>LLMTextColumnConfig</code>) wired to your seed dataset and model alias:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Official lean Nemotron-Personas core schema
+python3 scripts/personas_cli.py emit-pipeline \
+  --locale sv-SE \
+  --seeds seeds_vasteras.jsonl \
+  --model-alias gemma4-31b \
+  --out pipeline.py
+
+# Include optional custom/experimental extension columns (separate from official core)
+python3 scripts/personas_cli.py emit-pipeline \
+  --locale sv-SE \
+  --seeds seeds_vasteras.jsonl \
+  --extensions civic_life,media_habits \
+  --out pipeline_extended.py</pre></div>
+<h3>4. Audit Statistical Coherence &amp; Name Realism (<code>audit</code>)</h3>
+<p>Checks a seed or generated personas JSONL file for:</p>
+<ul>
+<li><strong>Impossible combinations:</strong> Underage/overage occupation mismatches, degree-for-age impossibilities, <code>not_in_workforce</code> vs. active job title contradictions.</li>
+<li><strong>Name realism &amp; diversity:</strong> Name entropy, top-name concentration, cohort/age-era mismatch, and duplicate full-name collisions.</li>
+<li><strong>Demographic drift:</strong> Total Variation Distance (TVD) vs. locale reference distributions (sex, age bands, education, geography).</li>
+<li><strong>Text hygiene (when narrative columns exist):</strong> Empty fields, English/translationese leakage markers, and PII-like patterns (personnummer/SSN, emails, phone numbers).</li>
+</ul>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py audit personas.jsonl --locale sv-SE
+python3 scripts/personas_cli.py audit personas.jsonl --locale sv-SE --json</pre></div>
+<p><strong>Agent rule:</strong> If <code>status</code> is <code>&quot;fail&quot;</code>, fix the sampling tables, constraints, or prompt before scaling up generation. If <code>status</code> is <code>&quot;warn&quot;</code>, inspect the flagged items with a native speaker.</p>
+<h3>5. Create a Blind Native-Speaker Model Vibe-Check Pack (<code>vibe-pack</code>)</h3>
+<p>Takes outputs from 2+ candidate models generated on the <strong>same seeds</strong> (matched by <code>uuid</code> or row index), anonymizes model names into <code>Model A</code>, <code>Model B</code>, ..., and writes:</p>
+<ul>
+<li>A self-contained interactive HTML reviewer (<code>vibe_review.html</code>) that native speakers can open in a browser and export ratings from.</li>
+<li>A blind Markdown sheet (<code>vibe_review.md</code>) and a secret <code>answer_key.json</code> to unblind results afterward.</li>
+</ul>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py vibe-pack \
+  --models gemma4=out_gemma4.jsonl nemotron=out_nemotron.jsonl \
+  --sample 30 \
+  --out-dir ./vibe_eval</pre></div>
+<h3>6. Export RL Rollout User-Simulator Seeds (<code>rl-export</code>)</h3>
+<p>Converts personas into structured user-simulator prompts (JSONL) combining demographic context, OCEAN communication style, and locale-grounded task scenarios for multi-turn RL rollouts:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/personas_cli.py rl-export personas.jsonl \
+  --locale sv-SE \
+  --domain everyday_civic \
+  --count 500 \
+  --out rl_seeds.jsonl</pre></div>
+<h2>Reference Guides</h2>
+<ul>
+<li>[NeMo Data Designer 4-Stage Pipeline &amp; Review Rubric](references/data-designer-pipeline.md)</li>
+<li>[Official Locale Data Sources (SCB, SSB &amp; New Countries)](references/locale-data-sources.md)</li>
+<li>[Structuring Personas for RL Rollouts](references/rl-rollouts.md)</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/nemotron-personas-builder</code></dd></div>
+      <div><dt>Category</dt><dd>Data &amp; Hub</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/personas_cli.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-03</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

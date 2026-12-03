@@ -20,21 +20,27 @@ TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 CATEGORY = {
+    "benchmark-search": ("Evaluation & Trust", "trust"),
     "hf-dataset-search": ("Data & Hub", "data"),
     "hf-model-search": ("Data & Hub", "data"),
     "hf-people-search": ("Data & Hub", "data"),
     "grader-audit": ("Evaluation & Trust", "trust"),
     "dataset-quality": ("Evaluation & Trust", "trust"),
     "lora-subspace": ("Evaluation & Trust", "trust"),
+    "language-probe": ("Evaluation & Trust", "trust"),
+    "nemotron-personas-builder": ("Data & Hub", "data"),
 }
 
 TAGLINE = {
+    "benchmark-search": "Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning.",
     "hf-dataset-search": "Search metadata for every public dataset on the Hugging Face Hub — locally, by meaning or SQL.",
     "hf-model-search": "Search metadata for every public model on the Hugging Face Hub — base models, quantizations, licenses, no weights downloaded.",
     "hf-people-search": "Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.",
     "grader-audit": "Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems.",
     "dataset-quality": "Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score.",
     "lora-subspace": "Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.",
+    "language-probe": "Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.",
+    "nemotron-personas-builder": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
 }
 
 
@@ -190,6 +196,7 @@ def discover_skills():
                 "description": desc,
                 "category": cat_label,
                 "category_slug": cat_slug,
+                "license_label": "MIT code · source data licenses" if name == "benchmark-search" else "MIT",
                 "quickstart": quickstart,
                 "scripts": scripts,
                 "tests": tests,
@@ -511,7 +518,7 @@ def main():
     cards_html = []
     for s in skills:
         search_txt = " ".join([s["name"], s["title"], s["tagline"], s["description"], s["category"]]).lower()
-        pills = [f'<span class="pill">{e(s["category"])}</span>', '<span class="pill green">MIT</span>']
+        pills = [f'<span class="pill">{e(s["category"])}</span>', f'<span class="pill green">{e(s["license_label"])}</span>']
         if s["scripts"]:
             pills.append(f'<span class="pill">{len(s["scripts"])} script{"s" if len(s["scripts"]) != 1 else ""}</span>')
         if s["tests"]:
@@ -534,19 +541,19 @@ def main():
   <section class="hero">
     <p class="eyebrow">Renaissance Labs &middot; Open Agent Skills</p>
     <h1>Skills for agents that <em>build intelligence</em>.</h1>
-    <p class="lede">Self-contained <code>SKILL.md</code> packages and zero-dependency Python scripts for dataset discovery, model research, and RL grader auditing. Built for frontier and open labs; MIT licensed.</p>
+    <p class="lede">Self-contained <code>SKILL.md</code> packages and Python tools for dataset discovery, model research, benchmark search, and RL grader auditing. Built for frontier and open labs; MIT code with source-specific data licenses.</p>
     {install_widget()}
     <div class="stats">
       <div class="stat"><b>{len(skills)}</b><span>open skills</span></div>
       <div class="stat"><b>0</b><span>core dependencies</span></div>
-      <div class="stat"><b>MIT</b><span>licence</span></div>
+      <div class="stat"><b>MIT</b><span>code licence</span></div>
       <div class="stat"><b>Local</b><span>no data leaves your machine</span></div>
     </div>
   </section>
 
   <section aria-label="Skill directory">
     <div class="controls">
-      <label class="search"><input id="q" type="search" placeholder="Search skills (datasets, models, graders, Lean, Harbor…)" autocomplete="off"></label>
+      <label class="search"><input id="q" type="search" placeholder="Search skills (benchmarks, datasets, models, graders…)" autocomplete="off"></label>
       <div class="chips">{cat_chips}</div>
     </div>
     <div class="grid" id="grid">{"".join(cards_html)}</div>
@@ -563,7 +570,7 @@ def main():
     </ul>
   </section>
 </div>"""
-    shell("/", "Renaissance Labs · Open Agent Skills", "Open-source SKILL.md packages for AI labs: Hugging Face dataset/model/org search and RL grader auditing.", home_body, "home", ver)
+    shell("/", "Renaissance Labs · Open Agent Skills", "Open-source SKILL.md packages for AI labs: benchmark discovery, Hugging Face dataset/model/org search and RL grader auditing.", home_body, "home", ver)
 
     # Individual skill pages
     for s in skills:
@@ -585,7 +592,7 @@ def main():
     <aside class="side"><dl>
       <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/{e(s["folder"])}</code></dd></div>
       <div><dt>Category</dt><dd>{e(s["category"])}</dd></div>
-      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">{e(s["license_label"])}</span></dd></div>
       <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;">{files_html}</ul></dd></div>
       <div><dt>Updated</dt><dd>{TODAY}</dd></div>
     </dl></aside>
@@ -595,12 +602,12 @@ def main():
 
     # Machine-readable catalog + GitHub Pages files
     catalog = [
-        {k: s[k] for k in ("name", "title", "tagline", "description", "category", "scripts", "tests", "github_url", "raw_url")}
+        {k: s[k] for k in ("name", "title", "tagline", "description", "category", "license_label", "scripts", "tests", "github_url", "raw_url")}
         | {"url": SITE + s["url"]}
         for s in skills
     ]
     open(os.path.join(OUT, "skills.json"), "w", encoding="utf-8").write(json.dumps({"generated": TODAY, "count": len(catalog), "skills": catalog}, indent=2) + "\n")
-    llms = ["# Renaissance Labs Skills", "", f"> {len(skills)} open-source agent skills (SKILL.md + standard-library Python) for AI labs. MIT license.", ""]
+    llms = ["# Renaissance Labs Skills", "", f"> {len(skills)} open-source agent skills for AI labs. MIT code; bundled metadata retains upstream licenses.", ""]
     for s in skills:
         llms.append(f"- [{s['name']}]({SITE}{s['url']}): {s['tagline']} (Raw: {s['raw_url']})")
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")

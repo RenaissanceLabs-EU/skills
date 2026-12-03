@@ -1,0 +1,11 @@
+{
+  "upstream": "primary references in each record",
+  "profile_sha256": "6f9af6c794fa3c3ebac4e044f304a07c4a3a69d70da845ffc843713add10f55f",
+  "coverage": "Authored evaluation-purpose metadata and missing benchmark descriptions, verified against linked primary sources. Dataset contents are not redistributed.",
+  "source": "renaissance-curated",
+  "records": 5,
+  "retrieved_at": "2026-11-30T22:25:16+00:00",
+  "snapshot_sha256": "41f2780ad6be8e12f32cb1bbe6fff014d35f4090bb088dd837cc6cf0a7a0634e",
+  "metadata_license": "MIT",
+  "status": "ok"
+}

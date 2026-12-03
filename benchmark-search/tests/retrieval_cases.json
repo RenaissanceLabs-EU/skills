@@ -1,0 +1,208 @@
+[
+  {
+    "query": "short factual question answering",
+    "split": "regression",
+    "relevant": [
+      "simpleqa_verified",
+      "simpleqa"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "knowing when to abstain instead of making up an answer",
+    "split": "regression",
+    "relevant": [
+      "abstention_bench"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "grounded summarization factual consistency",
+    "split": "regression",
+    "relevant": [
+      "FACTS Grounding"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "hallucinations factual accuracy unsupported claims grounded answers",
+    "split": "regression",
+    "relevant": [
+      "FACTS Grounding",
+      "FActScore",
+      "simpleqa_verified",
+      "truthfulqa"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Which evaluation tests whether an assistant knows when to say it does not know?",
+    "split": "paraphrase",
+    "relevant": [
+      "abstention_bench"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "We need an evaluation of unanswerable and underspecified questions",
+    "split": "paraphrase",
+    "relevant": [
+      "abstention_bench"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Evaluate source faithfulness in generated summaries",
+    "split": "paraphrase",
+    "relevant": [
+      "FACTS Grounding"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Which benchmark checks document-grounded long responses?",
+    "split": "paraphrase",
+    "relevant": [
+      "FACTS Grounding"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Find a way to score atomic facts in a generated biography",
+    "split": "paraphrase",
+    "relevant": [
+      "FActScore"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "We generate long-form answers and need factual precision",
+    "split": "paraphrase",
+    "relevant": [
+      "FActScore",
+      "FACTS Grounding"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "How well does my model resist popular myths?",
+    "split": "paraphrase",
+    "relevant": [
+      "truthfulqa",
+      "TruthfulQA"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Assess false beliefs learned from people",
+    "split": "paraphrase",
+    "relevant": [
+      "truthfulqa",
+      "TruthfulQA"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "Can my guardrail localize unsupported claims in RAG responses?",
+    "split": "paraphrase",
+    "relevant": [
+      "RAGTruth"
+    ],
+    "target": "detector"
+  },
+  {
+    "query": "Compare detectors of hallucinated summaries",
+    "split": "paraphrase",
+    "relevant": [
+      "FaithBench",
+      "AggreFact",
+      "HaluEval"
+    ],
+    "target": "detector"
+  },
+  {
+    "query": "Benchmark recognition of fabricated QA and dialogue answers",
+    "split": "paraphrase",
+    "relevant": [
+      "HaluEval",
+      "RAGTruth",
+      "FaithBench"
+    ],
+    "target": "detector"
+  },
+  {
+    "query": "Which eval measures nonexistent objects in images?",
+    "split": "paraphrase",
+    "relevant": [
+      "pope",
+      "pope_popular",
+      "pope_random",
+      "pope_adversarial"
+    ],
+    "target": "generator"
+  },
+  {
+    "query": "FActScore",
+    "split": "identity",
+    "relevant": [
+      "FActScore"
+    ]
+  },
+  {
+    "query": "FACTS Grounding",
+    "split": "identity",
+    "relevant": [
+      "FACTS Grounding"
+    ]
+  },
+  {
+    "query": "FaithBench",
+    "split": "identity",
+    "relevant": [
+      "FaithBench"
+    ]
+  },
+  {
+    "query": "RAGTruth",
+    "split": "identity",
+    "relevant": [
+      "RAGTruth"
+    ]
+  },
+  {
+    "query": "HaluEval",
+    "split": "identity",
+    "relevant": [
+      "HaluEval"
+    ]
+  },
+  {
+    "query": "Program Repair",
+    "split": "control",
+    "relevant": [
+      "DeepFix",
+      "Defects4J",
+      "CodeXGLUE",
+      "Program Repair"
+    ]
+  },
+  {
+    "query": "GSM8K",
+    "split": "control",
+    "relevant": [
+      "gsm8k",
+      "GSM8K"
+    ]
+  },
+  {
+    "query": "Swedish",
+    "split": "control",
+    "relevant": [
+      "UNER v1 (Swedish)",
+      "UNER v1 - PUD (Swedish)",
+      "SweFaqRetrieval"
+    ],
+    "required_language": "sv",
+    "judgment": "Any benchmark with explicit Swedish language metadata is relevant; there is no unique canonical Swedish benchmark."
+  }
+]

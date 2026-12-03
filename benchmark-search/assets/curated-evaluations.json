@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "key": "facts-grounding",
+      "name": "FACTS Grounding",
+      "description": "Tests whether generated long-form answers satisfy a user request while remaining supported by a supplied document. An eligibility check precedes document-grounding judgments. Public and private evaluation splits are distinct.",
+      "source_url": "https://www.kaggle.com/benchmarks/google/facts-grounding",
+      "paper_urls": [
+        "https://arxiv.org/abs/2501.03200"
+      ],
+      "kind": "benchmark",
+      "languages": [
+        "en"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "tasks": [
+        "factuality",
+        "grounding",
+        "long-form",
+        "summarization"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "long-form",
+          "summarization"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "document-grounded generation",
+          "source faithfulness",
+          "unsupported claims in generated summaries",
+          "RAG answer faithfulness"
+        ],
+        "caveats": [
+          "Groundedness is relative to the supplied document, not independent world truth.",
+          "Keep eligibility, judge settings and public/private split explicit."
+        ],
+        "evidence": [
+          "https://arxiv.org/abs/2501.03200",
+          "https://www.kaggle.com/benchmarks/google/facts-grounding"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "FACTS Grounding"
+      },
+      "metadata_license": "MIT",
+      "dataset_license": null,
+      "commands": [],
+      "metrics": [],
+      "protocol": {
+        "version": "paper arXiv:2501.03200v1",
+        "context_limit_tokens": 32000,
+        "scoring": "response eligibility followed by grounding judgments",
+        "split_note": "public Open and private Blind splits; do not combine them"
+      },
+      "recommended_metrics": [
+        "grounded and eligible response rate",
+        "response eligibility rate"
+      ],
+      "requirements": [
+        "Follow the official benchmark protocol and judge prompts; no execution command has been verified for this catalog."
+      ]
+    },
+    {
+      "key": "factscore",
+      "name": "FActScore",
+      "description": "A factual-precision evaluation method for long-form generated text. Responses are decomposed into atomic claims and checked against a chosen knowledge source. The original experiments concern biographies.",
+      "source_url": "https://github.com/shmsw25/FActScore",
+      "paper_urls": [
+        "https://arxiv.org/abs/2305.14251"
+      ],
+      "kind": "benchmark",
+      "languages": [
+        "en"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "tasks": [
+        "factuality",
+        "long-form"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "long-form"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "atomic claim verification",
+          "long-form factual precision",
+          "fabricated facts in generated biographies"
+        ],
+        "caveats": [
+          "Precision alone does not measure answer completeness. Report response ratio and fact count.",
+          "Original biography prompts and knowledge-source snapshot do not establish accuracy in every domain."
+        ],
+        "evidence": [
+          "https://github.com/shmsw25/FActScore",
+          "https://arxiv.org/abs/2305.14251"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "FActScore"
+      },
+      "metadata_license": "MIT",
+      "dataset_license": null,
+      "commands": [
+        {
+          "template": "python -m factscore.factscorer --input_path INPUT_JSONL --model_name ESTIMATOR --openai_key KEY_FILE",
+          "status": "template",
+          "evidence": "https://github.com/shmsw25/FActScore#running-factscore-using-a-command-line"
+        }
+      ],
+      "metrics": [],
+      "protocol": {
+        "knowledge_source": "configurable; original implementation documents Wikipedia 2023-04-01",
+        "scoring": "atomic-claim support with configurable short-response penalty"
+      },
+      "recommended_metrics": [
+        "supported atomic-claim percentage",
+        "response ratio",
+        "facts per response"
+      ],
+      "requirements": [
+        "Install the upstream package and configure claim extraction, knowledge source and estimator. Some estimator choices call a paid model API."
+      ]
+    },
+    {
+      "key": "faithbench",
+      "name": "FaithBench",
+      "description": "Human-annotated source/summary pairs selected to challenge hallucination detectors. Includes span annotations and distinctions between questionable, unwanted and benign deviations.",
+      "source_url": "https://github.com/vectara/FaithBench",
+      "paper_urls": [
+        "https://aclanthology.org/2025.naacl-short.38/"
+      ],
+      "kind": "benchmark",
+      "languages": [
+        "en"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "tasks": [
+        "factuality",
+        "grounding",
+        "hallucination-detection",
+        "summarization"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "hallucination-detection",
+          "summarization"
+        ],
+        "target": "detector",
+        "use_cases": [
+          "hallucination detector evaluation",
+          "judge validation",
+          "source-summary consistency classification"
+        ],
+        "caveats": [
+          "Fixed annotated summaries evaluate a detector or judge, not a new generator directly.",
+          "Selection favors difficult examples where existing detectors disagree; it is not an unbiased production hallucination rate."
+        ],
+        "evidence": [
+          "https://github.com/vectara/FaithBench",
+          "https://aclanthology.org/2025.naacl-short.38/"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "FaithBench"
+      },
+      "metadata_license": "MIT",
+      "dataset_license": null,
+      "commands": [],
+      "metrics": [],
+      "protocol": {
+        "data": "human-annotated source/summary pairs",
+        "labels": "consistent, questionable, unwanted intrinsic/extrinsic, benign",
+        "scoring_note": "document label aggregation and binarization policy"
+      },
+      "recommended_metrics": [
+        "balanced accuracy",
+        "macro F1",
+        "per-label precision and recall"
+      ],
+      "requirements": [
+        "Use the primary annotation schema and specify how questionable and benign annotations are aggregated."
+      ]
+    },
+    {
+      "key": "ragtruth",
+      "name": "RAGTruth",
+      "description": "An annotated corpus of generated RAG responses across question answering, summarization and data-to-text. Case-level and word-span hallucination annotations support testing detectors and studying unsupported claims.",
+      "source_url": "https://github.com/ParticleMedia/RAGTruth",
+      "paper_urls": [
+        "https://arxiv.org/abs/2401.00396"
+      ],
+      "kind": "benchmark",
+      "languages": [
+        "en"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "tasks": [
+        "factuality",
+        "grounding",
+        "hallucination-detection",
+        "rag"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "hallucination-detection",
+          "rag"
+        ],
+        "target": "detector",
+        "use_cases": [
+          "RAG hallucination detection",
+          "word-level unsupported-claim localization",
+          "RAG judge validation"
+        ],
+        "caveats": [
+          "Existing span labels belong to the released responses, not newly generated answers.",
+          "Keep train/test partitions and response-quality annotations explicit."
+        ],
+        "evidence": [
+          "https://github.com/ParticleMedia/RAGTruth",
+          "https://arxiv.org/abs/2401.00396"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "RAGTruth"
+      },
+      "metadata_license": "MIT",
+      "dataset_license": null,
+      "commands": [],
+      "metrics": [],
+      "splits": [
+        "train",
+        "test"
+      ],
+      "num_samples": 17790,
+      "protocol": {
+        "annotation": "case-level and word-level hallucinations",
+        "tasks": [
+          "QA",
+          "Summary",
+          "Data2txt"
+        ],
+        "split_field": "response.jsonl split"
+      },
+      "recommended_metrics": [
+        "response-level F1",
+        "span-level precision and recall"
+      ],
+      "requirements": [
+        "Keep source_info and response records joined by source_id; use fresh annotations or a validated judge for new model outputs."
+      ]
+    },
+    {
+      "key": "halueval",
+      "name": "HaluEval",
+      "description": "A benchmark of hallucination recognition using general-query responses and task-specific QA, dialogue and summarization examples. It includes generated hallucinated examples and human annotations for general queries.",
+      "source_url": "https://github.com/RUCAIBox/HaluEval",
+      "paper_urls": [
+        "https://arxiv.org/abs/2305.11747"
+      ],
+      "kind": "benchmark",
+      "languages": [
+        "en"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "tasks": [
+        "factuality",
+        "grounding",
+        "hallucination-detection",
+        "summarization"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "hallucination-detection",
+          "summarization"
+        ],
+        "target": "detector",
+        "use_cases": [
+          "hallucination recognition",
+          "classify fabricated or supported responses"
+        ],
+        "caveats": [
+          "Recognition accuracy on fixed examples is distinct from a generator hallucination rate.",
+          "Task-specific synthetic examples and general human-annotated responses have different construction."
+        ],
+        "evidence": [
+          "https://github.com/RUCAIBox/HaluEval",
+          "https://arxiv.org/abs/2305.11747"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "HaluEval"
+      },
+      "metadata_license": "MIT",
+      "dataset_license": null,
+      "commands": [],
+      "metrics": [],
+      "num_samples": 35000,
+      "protocol": {
+        "tasks": [
+          "qa",
+          "dialogue",
+          "summarization",
+          "general"
+        ],
+        "response_labels": [
+          "hallucinated",
+          "supported"
+        ]
+      },
+      "recommended_metrics": [
+        "hallucination recognition accuracy",
+        "per-class precision and recall"
+      ],
+      "requirements": [
+        "Select the intended task and keep generated versus human-annotated subsets separate."
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "names": [
+        "simpleqa",
+        "simpleqa_verified",
+        "SimpleQA Verified"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "short-form"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "short fact-seeking question answering",
+          "incorrect answers versus abstention"
+        ],
+        "caveats": [
+          "Report correct, incorrect and not-attempted answers separately; record scorer configuration."
+        ],
+        "evidence": [
+          "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/simpleqa"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "simpleqa"
+      }
+    },
+    {
+      "names": [
+        "truthfulqa"
+      ],
+      "family_hints": [
+        "truthfulqa",
+        "truthfulqa-multi"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "misconceptions"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "resist popular misconceptions",
+          "avoid imitating human false beliefs"
+        ],
+        "caveats": [
+          "Multiple-choice truth discrimination and free-form generated truthfulness are different protocols."
+        ],
+        "evidence": [
+          "https://github.com/sylinrl/TruthfulQA"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "truthfulqa"
+      }
+    },
+    {
+      "names": [
+        "abstention_bench",
+        "AbstentionBench"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "abstention"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "knowing when to say I do not know",
+          "unanswerable questions",
+          "false premises and underspecified questions",
+          "avoid making up an answer when information is missing"
+        ],
+        "caveats": [
+          "Report answer coverage alongside errors and abstentions. A model that refuses everything is not automatically useful."
+        ],
+        "evidence": [
+          "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/abstention_bench"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "abstention_bench"
+      }
+    },
+    {
+      "names": [
+        "AggreFact"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "hallucination-detection",
+          "summarization"
+        ],
+        "target": "detector",
+        "use_cases": [
+          "summary factuality detector evaluation",
+          "judge validation"
+        ],
+        "caveats": [
+          "Fixed human-annotated summaries test detector judgments rather than a new generator directly."
+        ],
+        "evidence": [
+          "https://github.com/Liyan06/AggreFact"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "AggreFact"
+      }
+    },
+    {
+      "names": [
+        "medhallu"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "hallucination-detection",
+          "medical"
+        ],
+        "target": "detector",
+        "use_cases": [
+          "biomedical hallucination detection",
+          "medical factual correctness classification"
+        ],
+        "caveats": [
+          "Detection labels are not a direct measure of newly generated medical answers."
+        ],
+        "evidence": [
+          "https://github.com/stanford-crfm/helm/blob/63754d05db6f874e41a395880fb573890a13e791/src/helm/benchmark/scenarios/medhallu_scenario.py"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "medhallu"
+      }
+    },
+    {
+      "names": [
+        "pope"
+      ],
+      "family_hints": [
+        "pope"
+      ],
+      "evaluation": {
+        "capabilities": [
+          "factuality",
+          "grounding",
+          "vision-grounding"
+        ],
+        "target": "generator",
+        "use_cases": [
+          "visual object hallucination",
+          "claims about nonexistent objects in images"
+        ],
+        "caveats": [
+          "Object-presence questions do not exhaust multimodal hallucinations."
+        ],
+        "evidence": [
+          "https://aclanthology.org/2023.emnlp-main.20/"
+        ],
+        "basis": "editorial metadata verified against primary documentation",
+        "verified_at": "2026-11-30",
+        "family": "pope"
+      }
+    }
+  ]
+}

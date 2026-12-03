@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/EleutherAI/lm-evaluation-harness",
+  "revision": "d6de81643928d653435c431bae19945d41d32520",
+  "upstream_updated_at": "2026-09-14T10:51:05Z",
+  "archive_sha256": "087583ba6459d29d3ef231ba6e1d345dc34c0626d115535f848d24110a8ee9ac",
+  "coverage": "Statically extractable entries from upstream source archive; dynamic registrations may be missing.",
+  "source": "lm-eval",
+  "records": 11862,
+  "retrieved_at": "2026-11-30T21:55:11+00:00",
+  "snapshot_sha256": "9da3d510605a4259a2f0768e5f6377aea890fea559094656a61212b2848c159e",
+  "metadata_license": "MIT",
+  "status": "ok"
+}
