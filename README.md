@@ -8,6 +8,7 @@ with instructions for the agent, plus any scripts it needs.
 | [benchmark-search](benchmark-search/) | Search 35,352 records across evaluation registries, benchmarks.ml/evals.ml and a primary-source supplement, with offline SQLite/BM25, multilingual vectors, evaluation-purpose ranking, generator/detector distinctions, typed routing, suite planning and a read-only MCP server. Preserves configurations, suites and catalog entry types; source metadata retains upstream terms. |
 | [hf-dataset-search](hf-dataset-search/) | Search metadata for every public dataset on the Hugging Face Hub from a local index: by meaning, by keyword and by structured filters, without downloading any dataset. The index is published as [RenaissanceLabsEU/hf-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-metadataset); `hfmeta.py pull` fetches it. |
 | [dataset-quality](dataset-quality/) | Evaluate LLM pre-training and post-training datasets (raw text, SFT/chat/CoT, preference/DPO, and RL tasks) across schema, exact & MinHash LSH dedup, Gopher/FineWeb heuristics, zlib density, diversity, PII/secrets, and train/eval contamination, emitting a 0–100 score and JSON receipt. |
+| [multilingual-dataset-quality](multilingual-dataset-quality/) | Score local or Hugging Face datasets (0–100 + A–F grade + written reason) by combining `dataset-quality`, COMPLIN-inspired per-language orthographic/grammatical rubrics across 27 languages, and OpenEuroLLM `propella-annotations` dimensions. Powers [Open Data Atlas](https://data.renaissancelabs.eu/quality/). |
 | [lora-subspace](lora-subspace/) | Analyze weight-delta (LoRA) subspace convergence and layer localization across independent adapters of a base model using exact low-rank SVD, Grassmann principal angles, and random-baseline enrichment (no PyTorch or GPU needed). |
 | [language-probe](language-probe/) | Zero-GPU language-readiness probe for Hugging Face base models: tokenizer fertility, parity vs. English, sub-character fragmentation, and HTTP range-fetched input-embedding norm/isotropy diagnostics, plus Spearman correlation against benchmark scores. |
 | [grader-audit](grader-audit/) | Audit RL environments (Harbor or Lean) for split leaks, oracle pass rates, grader crashes on malformed inputs, trivial-reply reward floors, and Lean vacuity/cheat resistance, emitting a JSON Grader Integrity Receipt. |
@@ -24,7 +25,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder; do
+for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```

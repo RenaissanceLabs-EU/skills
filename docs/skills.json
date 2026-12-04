@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-03",
-  "count": 10,
+  "generated": "2026-12-04",
+  "count": 11,
   "skills": [
     {
       "name": "benchmark-search",
@@ -139,6 +139,23 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/lora-subspace",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/lora-subspace/"
+    },
+    {
+      "name": "multilingual-dataset-quality",
+      "title": "Multilingual Dataset Quality (ISO 2859-1 Batch QC)",
+      "tagline": "Score local or Hugging Face datasets (0\u2013100 + written reason) with COMPLIN-inspired per-language grammar checks across 27 languages, dataset-quality receipts, and propella-annotations dimensions.",
+      "description": "Pharmaceutical-grade (ISO 2859-1 AQL) batch-sampled quality control and multilingual linguistic rubric checker for LLM datasets (local files or Hugging Face Hub), producing a 0-100 score, A-F grade, GMP disposition (RELEASED/QUARANTINE/REJECTED), and transparent Certificate of Analysis.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/multilingual_quality.py"
+      ],
+      "tests": [
+        "tests/test_multilingual_quality.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/multilingual-dataset-quality",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/multilingual-dataset-quality/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/"
     },
     {
       "name": "nemotron-personas-builder",

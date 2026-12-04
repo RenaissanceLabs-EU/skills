@@ -1,0 +1,404 @@
+{
+  "version": "1.0",
+  "name": "Open Data Atlas Quality Rubric",
+  "references": [
+    {
+      "name": "Renaissance Labs dataset-quality skill",
+      "url": "https://skills.renaissancelabs.eu/skill/dataset-quality/",
+      "role": "Deterministic 0–100 structural, deduplication (exact + MinHash LSH), Gopher/FineWeb heuristics, zlib density, diversity, PII/secret safety, and post-training diagnostics."
+    },
+    {
+      "name": "COMPLIN",
+      "url": "https://github.com/BirgerMoell/complin",
+      "role": "Computational linguistics workbench combining deterministic morphological, orthographic, and readability tools with rubric-guided linguistic verification."
+    },
+    {
+      "name": "OpenEuroLLM propella-annotations",
+      "url": "https://huggingface.co/datasets/openeurollm/propella-annotations",
+      "role": "Multi-dimensional document quality ontology (content integrity, information density, educational value, reasoning indicators, safety/PII, and geographic relevance)."
+    }
+  ],
+  "grades": [
+    { "grade": "A", "min": 90, "label": "Flagship / Training-ready" },
+    { "grade": "B", "min": 80, "label": "High quality" },
+    { "grade": "C", "min": 70, "label": "Usable with filtering" },
+    { "grade": "D", "min": 55, "label": "Sparse / Needs cleaning" },
+    { "grade": "F", "min": 0,  "label": "Low quality / High risk" }
+  ],
+  "dimensions": [
+    {
+      "id": "provenance",
+      "label": "Provenance & Native Authenticity",
+      "weight": 0.25,
+      "description": "Distinguishes native human-written and native-curated data from synthetic generations and machine-translated corpora (which introduce translationese and English cultural bias)."
+    },
+    {
+      "id": "license",
+      "label": "Licence & Openness",
+      "weight": 0.20,
+      "description": "Prioritizes clear, permissive open licences (CC0, MIT, Apache-2.0, CC-BY, ODC-BY) over sharealike, non-commercial, or unspecified terms."
+    },
+    {
+      "id": "linguistic",
+      "label": "Linguistic & Grammatical Quality",
+      "weight": 0.20,
+      "description": "Language-specific orthographic, diacritic, morphological, script-purity, and syntactic naturalness checks inspired by COMPLIN."
+    },
+    {
+      "id": "hygiene",
+      "label": "Hygiene, Dedup & Safety",
+      "weight": 0.15,
+      "description": "Schema integrity, exact & MinHash LSH deduplication, Gopher/FineWeb heuristics, zlib information density, and PII/secret hygiene from the dataset-quality skill."
+    },
+    {
+      "id": "value",
+      "label": "Content & Educational Value",
+      "weight": 0.10,
+      "description": "Information density, educational/reasoning utility, domain specificity, and regional relevance inspired by OpenEuroLLM propella-annotations."
+    },
+    {
+      "id": "verification",
+      "label": "Scale & Community Verification",
+      "weight": 0.10,
+      "description": "Dataset scale, community adoption (downloads/likes), institutional lab provenance, and whether a direct sample audit has been executed."
+    }
+  ],
+  "language_rules": {
+    "sv": {
+      "name": "Swedish",
+      "script": "Latin",
+      "required_diacritics": ["å", "ä", "ö"],
+      "min_diacritic_rate": 0.02,
+      "function_words": ["och", "att", "det", "som", "en", "på", "är", "av", "för", "med", "till", "den", "har", "inte", "ett"],
+      "grammar_checks": [
+        "V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).",
+        "Correct Swedish compound nouns (särskrivning detection — avoid English-style split compounds).",
+        "Intact å/ä/ö diacritics (no ASCII-stripped a/o corruption or UTF-8 mojibake).",
+        "Natural Swedish definite suffix morphology (-en/-et/-na) and en/ett gender agreement."
+      ],
+      "anti_translationese": ["som en ai-språkmodell", "låt oss fördjupa oss i", "i dagens snabba värld"]
+    },
+    "fi": {
+      "name": "Finnish",
+      "script": "Latin",
+      "required_diacritics": ["ä", "ö"],
+      "min_diacritic_rate": 0.025,
+      "function_words": ["ja", "on", "että", "ei", "se", "oli", "kun", "mutta", "niin", "hän", "myös", "tai", "joka", "ovat"],
+      "grammar_checks": [
+        "Vowel harmony (front ä/ö/y vs back a/o/u) preserved across agglutinative case suffixes.",
+        "Natural 15-case inflectional morphology without English prepositional calques.",
+        "Intact ä/ö diacritics and double-consonant/vowel quantity distinctions."
+      ],
+      "anti_translationese": ["tekoälykielimallina", "syvennytään"]
+    },
+    "no": {
+      "name": "Norwegian",
+      "script": "Latin",
+      "required_diacritics": ["æ", "ø", "å"],
+      "min_diacritic_rate": 0.015,
+      "function_words": ["og", "i", "det", "som", "til", "en", "av", "på", "for", "med", "er", "har", "ikke", "et"],
+      "grammar_checks": [
+        "Consistent Bokmål or Nynorsk orthography (avoid unintended Danish/Swedish mixing within documents).",
+        "V2 main-clause word order and intact æ/ø/å diacritics.",
+        "Proper Norwegian compound nouns (no særskriving)."
+      ],
+      "anti_translationese": ["som en ai-språkmodell"]
+    },
+    "da": {
+      "name": "Danish",
+      "script": "Latin",
+      "required_diacritics": ["æ", "ø", "å"],
+      "min_diacritic_rate": 0.015,
+      "function_words": ["og", "i", "at", "det", "er", "en", "til", "som", "på", "for", "med", "af", "den", "ikke"],
+      "grammar_checks": [
+        "Distinction from Norwegian Bokmål (Danish soft consonants b/d/g, af vs av, ikke/et).",
+        "V2 word order, intact æ/ø/å diacritics, and standard Danish compound formation."
+      ],
+      "anti_translationese": ["som en ai-sprogmodel"]
+    },
+    "is": {
+      "name": "Icelandic",
+      "script": "Latin",
+      "required_diacritics": ["þ", "ð", "á", "é", "í", "ó", "ú", "ý", "æ", "ö"],
+      "min_diacritic_rate": 0.04,
+      "function_words": ["og", "í", "að", "er", "sem", "til", "á", "með", "um", "en", "ekki", "við", "það", "fyrir"],
+      "grammar_checks": [
+        "Preservation of Icelandic-specific characters þ/ð and acute vowels (á/é/í/ó/ú/ý/æ/ö).",
+        "Accurate four-case inflection (nominative/accusative/dative/genitive) and grammatical gender.",
+        "Idiomatic Icelandic vocabulary rather than raw English loanword calques."
+      ],
+      "anti_translationese": []
+    },
+    "de": {
+      "name": "German",
+      "script": "Latin",
+      "required_diacritics": ["ä", "ö", "ü", "ß"],
+      "min_diacritic_rate": 0.01,
+      "function_words": ["der", "die", "das", "und", "in", "zu", "den", "von", "mit", "ist", "ein", "eine", "nicht", "auf", "für"],
+      "grammar_checks": [
+        "Consistent German noun capitalization (Großschreibung).",
+        "Verb-second (V2) main clauses and verb-final subordinate clauses (Nebensätze).",
+        "Intact ä/ö/ü/ß orthography and accurate case agreement (Nominativ/Akkusativ/Dativ/Genitiv)."
+      ],
+      "anti_translationese": ["als ki-sprachmodell", "in der sich ständig weiterentwickelnden landschaft"]
+    },
+    "fr": {
+      "name": "French",
+      "script": "Latin",
+      "required_diacritics": ["é", "è", "ê", "à", "ç", "ù", "ô"],
+      "min_diacritic_rate": 0.02,
+      "function_words": ["le", "la", "les", "de", "des", "du", "un", "une", "et", "est", "dans", "pour", "que", "pas", "sur"],
+      "grammar_checks": [
+        "Intact French accents (é/è/ê/à/ç/ô/î/û) — penalize accent-stripped text.",
+        "Gender/number agreement across determiners, nouns, and adjectives.",
+        "Natural French syntax and punctuation conventions without English passive calques."
+      ],
+      "anti_translationese": ["en tant que modèle de langage", "plongeons dans"]
+    },
+    "es": {
+      "name": "Spanish",
+      "script": "Latin",
+      "required_diacritics": ["á", "é", "í", "ó", "ú", "ñ"],
+      "min_diacritic_rate": 0.015,
+      "function_words": ["el", "la", "los", "las", "de", "del", "en", "y", "que", "es", "por", "para", "con", "un", "una"],
+      "grammar_checks": [
+        "Intact Spanish diacritics (á/é/í/ó/ú/ñ) and inverted punctuation (¿/¡) where appropriate.",
+        "Accurate ser/estar, subjunctive mood, and gender/number agreement.",
+        "Regional register awareness (Spain vs Latin American varieties)."
+      ],
+      "anti_translationese": ["como modelo de lenguaje de ia", "en el panorama en constante evolución"]
+    },
+    "pt": {
+      "name": "Portuguese",
+      "script": "Latin",
+      "required_diacritics": ["ã", "õ", "ç", "á", "é", "í", "ó", "ú", "ê", "â"],
+      "min_diacritic_rate": 0.02,
+      "function_words": ["de", "a", "o", "que", "e", "do", "da", "em", "um", "para", "com", "não", "uma", "os", "no"],
+      "grammar_checks": [
+        "Intact Portuguese nasal vowels (ã/õ), cedilla (ç), and acute/circumflex accents.",
+        "Clear distinction between Brazilian (pt-BR) and European (pt-PT) registers where relevant.",
+        "Natural clitic placement and verb conjugation."
+      ],
+      "anti_translationese": ["como um modelo de linguagem"]
+    },
+    "it": {
+      "name": "Italian",
+      "script": "Latin",
+      "required_diacritics": ["à", "è", "é", "ì", "ò", "ù"],
+      "min_diacritic_rate": 0.008,
+      "function_words": ["di", "e", "il", "la", "che", "in", "un", "per", "con", "non", "una", "del", "della", "sono", "al"],
+      "grammar_checks": [
+        "Correct grave/acute final accents (è/é/perché/città/più) and apostrophe elisions (l'acqua, un'altra).",
+        "Natural Italian articulated prepositions (del, nel, sul) and subjunctive usage."
+      ],
+      "anti_translationese": ["come modello linguistico di ia"]
+    },
+    "nl": {
+      "name": "Dutch",
+      "script": "Latin",
+      "required_diacritics": ["ë", "é", "ï", "ö"],
+      "min_diacritic_rate": 0.001,
+      "function_words": ["de", "van", "een", "het", "en", "in", "is", "dat", "op", "te", "voor", "met", "niet", "zijn", "aan"],
+      "grammar_checks": [
+        "V2 main-clause order and verb-final subordinate clauses; correct de/het gender agreement.",
+        "Proper Dutch closed compound nouns (avoid English-style space-splitting).",
+        "Correct trema (ë/ï) and ij/ei orthography."
+      ],
+      "anti_translationese": ["als ai-taalmodel"]
+    },
+    "pl": {
+      "name": "Polish",
+      "script": "Latin",
+      "required_diacritics": ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"],
+      "min_diacritic_rate": 0.03,
+      "function_words": ["w", "i", "na", "z", "do", "nie", "się", "to", "że", "o", "jest", "od", "po", "za", "jak"],
+      "grammar_checks": [
+        "Intact Polish diacritics (ą/ć/ę/ł/ń/ó/ś/ź/ż) — high penalty for ASCII-stripped Polish.",
+        "Accurate 7-case nominal declension and perfective/imperfective verb aspect.",
+        "Natural Polish punctuation (commas before że/który/aby)."
+      ],
+      "anti_translationese": ["jako model językowy ai"]
+    },
+    "cs": {
+      "name": "Czech",
+      "script": "Latin",
+      "required_diacritics": ["á", "č", "ď", "é", "ě", "í", "ň", "ó", "ř", "š", "ť", "ú", "ů", "ý", "ž"],
+      "min_diacritic_rate": 0.04,
+      "function_words": ["v", "a", "na", "se", "je", "z", "do", "že", "to", "o", "s", "pro", "k", "jako", "za"],
+      "grammar_checks": [
+        "Intact Czech háček and čárka diacritics (č/ř/š/ž/ě/ů/á/í/ý) — zero tolerance for ASCII stripping.",
+        "Accurate 7-case inflection and clitic second-position placement (Wackernagel's law)."
+      ],
+      "anti_translationese": ["jako jazykový model"]
+    },
+    "ca": {
+      "name": "Catalan",
+      "script": "Latin",
+      "required_diacritics": ["à", "é", "è", "í", "ï", "ó", "ò", "ú", "ü", "ç", "·"],
+      "min_diacritic_rate": 0.02,
+      "function_words": ["de", "la", "el", "i", "en", "a", "que", "els", "les", "del", "per", "un", "amb", "una", "és"],
+      "grammar_checks": [
+        "Intact Catalan diacritics, cedilla (ç), and ela geminada (l·l) — distinct from Spanish.",
+        "Correct Catalan weak pronouns (pronoms febles) and apostrophe contractions."
+      ],
+      "anti_translationese": []
+    },
+    "uk": {
+      "name": "Ukrainian",
+      "script": "Cyrillic",
+      "required_diacritics": ["і", "ї", "є", "ґ"],
+      "min_diacritic_rate": 0.02,
+      "function_words": ["і", "в", "на", "з", "що", "до", "не", "та", "це", "за", "у", "як", "від", "про", "для"],
+      "grammar_checks": [
+        "Ukrainian Cyrillic purity (і/ї/є/ґ present; no unintended Russian ы/э/ё/ъ contamination).",
+        "Accurate 7-case declension (including vocative) and native Ukrainian lexical choices."
+      ],
+      "anti_translationese": []
+    },
+    "ja": {
+      "name": "Japanese",
+      "script": "CJK",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["の", "に", "は", "を", "た", "が", "で", "て", "と", "し", "れ", "さ", "ある", "いる", "ます"],
+      "grammar_checks": [
+        "Natural Kanji + Hiragana + Katakana mix (avoid broken half-width katakana or Chinese-only text).",
+        "Consistent politeness register (desu/masu vs plain form) within a response.",
+        "Correct particle usage (は/が/を/に/で) without literal English pronoun overuse."
+      ],
+      "anti_translationese": ["ai言語モデルとして"]
+    },
+    "ko": {
+      "name": "Korean",
+      "script": "CJK",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["이", "가", "은", "는", "을", "를", "의", "에", "에서", "로", "으로", "와", "과", "하다", "있다"],
+      "grammar_checks": [
+        "Intact composed Hangul syllables (no decomposed Jamo corruption or encoding artifacts).",
+        "Natural spacing (띄어쓰기), particle attachment, and consistent honorific register (해요체/합쇼체)."
+      ],
+      "anti_translationese": ["ai 언어 모델로서"]
+    },
+    "hi": {
+      "name": "Hindi",
+      "script": "Devanagari",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["के", "का", "की", "में", "है", "और", "को", "से", "पर", "ने", "हैं", "एक", "यह", "कि", "भी"],
+      "grammar_checks": [
+        "Clean Devanagari script (Unicode U+0900–U+097F; avoid unintended Romanized Hinglish in formal Hindi).",
+        "Correct matra/virama composition and postpositional SOV syntax."
+      ],
+      "anti_translationese": []
+    },
+    "tr": {
+      "name": "Turkish",
+      "script": "Latin",
+      "required_diacritics": ["ç", "ğ", "ı", "İ", "ö", "ş", "ü"],
+      "min_diacritic_rate": 0.03,
+      "function_words": ["ve", "bir", "bu", "da", "de", "için", "ile", "olarak", "daha", "en", "çok", "olan", "var", "ne"],
+      "grammar_checks": [
+        "Intact Turkish dotted/dotless i/İ/ı/I and ç/ğ/ö/ş/ü — penalize ASCII-stripped Turkish.",
+        "Front/back & rounded/unrounded vowel harmony across agglutinative suffixes."
+      ],
+      "anti_translationese": ["bir yapay zeka dil modeli olarak"]
+    },
+    "id": {
+      "name": "Indonesian",
+      "script": "Latin",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["yang", "dan", "di", "dari", "untuk", "dengan", "pada", "dalam", "ini", "itu", "tidak", "adalah", "ke", "atau"],
+      "grammar_checks": [
+        "Natural Indonesian affixation (meN-/ber-/di-/-kan/-an) and EYD/PUEBI orthography.",
+        "Distinction from Malay where domain-specific legal/public-sector terminology matters."
+      ],
+      "anti_translationese": ["sebagai model bahasa ai"]
+    },
+    "ar": {
+      "name": "Arabic",
+      "script": "Arabic",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["في", "من", "على", "إلى", "أن", "هذا", "التي", "الذي", "مع", "عن", "لا", "ما", "هو", "هي", "كان"],
+      "grammar_checks": [
+        "Clean Arabic Unicode shaping (no isolated presentation forms U+FB50–U+FEFF or reversed RTL strings).",
+        "Clear separation/labelling of Modern Standard Arabic (MSA) vs regional dialects (Darija, Levantine, Gulf, Egyptian)."
+      ],
+      "anti_translationese": []
+    },
+    "sw": {
+      "name": "Swahili",
+      "script": "Latin",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["na", "ya", "wa", "kwa", "ni", "katika", "la", "za", "au", "kuwa", "hii", "hayo", "kama", "lakini", "pia"],
+      "grammar_checks": [
+        "Accurate Bantu noun-class concord (m-/wa-, ki-/vi-, n-/n-) across adjectives and verbal prefixes.",
+        "Natural East African idiomatic phrasing rather than word-for-word English translation."
+      ],
+      "anti_translationese": []
+    },
+    "am": {
+      "name": "Amharic",
+      "script": "Other",
+      "required_diacritics": [],
+      "min_diacritic_rate": 0.0,
+      "function_words": ["እና", "ነው", "ላይ", "ውስጥ", "ወደ", "ጋር", "ግን", "እንደ", "ሁሉ", "ይህ"],
+      "grammar_checks": [
+        "Clean Ethiopic (Ge'ez) Unicode script (U+1200–U+137F) with Ethiopic punctuation (።/፣).",
+        "Natural SOV word order and Amharic verbal morphology."
+      ],
+      "anti_translationese": []
+    },
+    "ha": {
+      "name": "Hausa",
+      "script": "Latin",
+      "required_diacritics": ["ɓ", "ɗ", "ƙ", "ƴ"],
+      "min_diacritic_rate": 0.002,
+      "function_words": ["da", "a", "na", "ta", "ya", "ne", "ce", "ba", "su", "cikin", "kuma", "amma", "wannan", "daga"],
+      "grammar_checks": [
+        "Preservation of Hausa hooked letters (ɓ/ɗ/ƙ/ƴ) in Boko orthography where applicable.",
+        "Natural Hausa tense-aspect-mood (TAM) markers and grammatical gender agreement."
+      ],
+      "anti_translationese": []
+    },
+    "yo": {
+      "name": "Yoruba",
+      "script": "Latin",
+      "required_diacritics": ["ẹ", "ọ", "ṣ", "á", "à", "é", "è", "í", "ì", "ó", "ò", "ú", "ù"],
+      "min_diacritic_rate": 0.04,
+      "function_words": ["ni", "ti", "sí", "fún", "pẹ̀lú", "àti", "ṣe", "wà", "láti", "kò", "náà", "bí", "jẹ́"],
+      "grammar_checks": [
+        "CRITICAL: Preservation of Yoruba tone marks and underdots (ẹ/ọ/ṣ + acute/grave tones) — diacritic-stripped Yoruba loses lexical meaning.",
+        "Natural serial verb constructions and native orthography."
+      ],
+      "anti_translationese": []
+    },
+    "wo": {
+      "name": "Wolof",
+      "script": "Latin",
+      "required_diacritics": ["é", "ë", "ñ", "ŋ", "ó", "à"],
+      "min_diacritic_rate": 0.005,
+      "function_words": ["ak", "ci", "bi", "yi", "gi", "mi", "di", "ngir", "ndax", "loolu", "ne", "am"],
+      "grammar_checks": [
+        "Standardized Wolof orthography (ë/ñ/ŋ/é/ó) and accurate noun-class determiners (b-/g-/j-/l-/m-/s-/w-).",
+        "Avoid unlabelled French code-switching in monolingual Wolof corpora."
+      ],
+      "anti_translationese": []
+    },
+    "bm": {
+      "name": "Bambara",
+      "script": "Latin",
+      "required_diacritics": ["ɛ", "ɔ", "ɲ", "ŋ"],
+      "min_diacritic_rate": 0.01,
+      "function_words": ["ka", "bɛ", "tɛ", "ye", "la", "na", "ni", "kɔ", "min", "fɛ", "kɛ", "don"],
+      "grammar_checks": [
+        "Preservation of Bambara open vowels and nasals (ɛ/ɔ/ɲ/ŋ) in standard Malian orthography.",
+        "Natural SOV + predicate marker (bɛ/tɛ/ye/ka) syntax."
+      ],
+      "anti_translationese": []
+    }
+  }
+}
