@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-04",
-  "count": 11,
+  "count": 12,
   "skills": [
     {
       "name": "benchmark-search",
@@ -186,6 +186,33 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/train-at-home",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/train-at-home/"
+    },
+    {
+      "name": "tt-text-judge",
+      "title": "TT Text Judge",
+      "tagline": "Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-spr\u00e5ket \u2014 weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.",
+      "description": "Traceable LLM-as-judge evaluator for Swedish text quality against the 30 editorial writing rules of TT-spr\u00e5ket. Computes a deterministic 0-100 score from six weighted dimensions, runs regex preflight hints, drops hallucinated citations, supports 2-5 run ensembles with dispersion reporting, and calibrates against human-scored JSONL datasets (MAE, RMSE, bias, Pearson r).",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/tt_judge.py",
+        "scripts/tt_text_judge/__init__.py",
+        "scripts/tt_text_judge/__main__.py",
+        "scripts/tt_text_judge/cli.py",
+        "scripts/tt_text_judge/judge.py",
+        "scripts/tt_text_judge/preflight.py",
+        "scripts/tt_text_judge/provider.py",
+        "scripts/tt_text_judge/report.py",
+        "scripts/tt_text_judge/rubric.py",
+        "scripts/tt_text_judge/data/rules.json"
+      ],
+      "tests": [
+        "tests/test_judge.py",
+        "tests/test_preflight.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/tt-text-judge",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/tt-text-judge/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/tt-text-judge/"
     }
   ]
 }

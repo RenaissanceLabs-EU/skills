@@ -1,0 +1,256 @@
+{
+  "name": "TT-språket: skrivregler",
+  "version": "2026-09-17",
+  "license_note": "TT-språket states that its material may be used freely when the source is credited. The rules below are concise summaries, not a copy of the site.",
+  "index_url": "https://tt-spraket.tt.se/category/skrivregler/",
+  "dimensions": [
+    {
+      "id": "general_style",
+      "title": "Allmän stil och tydlighet",
+      "weight": 0.28,
+      "source_url": "https://tt-spraket.tt.se/allmanna-skrivregler/"
+    },
+    {
+      "id": "abbreviations",
+      "title": "Förkortningar",
+      "weight": 0.12,
+      "source_url": "https://tt-spraket.tt.se/forkortningar/"
+    },
+    {
+      "id": "compounds",
+      "title": "Sammanskrivning och särskrivning",
+      "weight": 0.13,
+      "source_url": "https://tt-spraket.tt.se/sammanskrivning-och-sarskrivning/"
+    },
+    {
+      "id": "inflection",
+      "title": "Böjning och genitiv",
+      "weight": 0.12,
+      "source_url": "https://tt-spraket.tt.se/bojningar/"
+    },
+    {
+      "id": "numbers",
+      "title": "Siffror, datum och tid",
+      "weight": 0.18,
+      "source_url": "https://tt-spraket.tt.se/siffror/"
+    },
+    {
+      "id": "punctuation",
+      "title": "Skiljetecken",
+      "weight": 0.17,
+      "source_url": "https://tt-spraket.tt.se/skiljetecken/"
+    }
+  ],
+  "rules": [
+    {
+      "id": "GEN_001",
+      "dimension": "general_style",
+      "summary": "I en nyhetsartikel ska ingress och inledning bära de viktigaste uppgifterna och väcka intresse.",
+      "applicability": "Bedöm endast när texttypen är en nyhetsartikel eller när en ingress uttryckligen finns.",
+      "examples": []
+    },
+    {
+      "id": "GEN_002",
+      "dimension": "general_style",
+      "summary": "Undvik långa, krångliga meningar, men gör inte rytmen stötig med en rad extremt korta meningar.",
+      "applicability": "Alla löpande texter.",
+      "examples": []
+    },
+    {
+      "id": "GEN_003",
+      "dimension": "general_style",
+      "summary": "Välj ett kort och direkt ord framför ett längre när betydelsen är densamma.",
+      "applicability": "När alternativen verkligen är betydelsemässigt likvärdiga.",
+      "examples": ["ge hellre än avge", "resa hellre än avresa", "läge hellre än belägenhet"]
+    },
+    {
+      "id": "GEN_004",
+      "dimension": "general_style",
+      "summary": "Använd slang mycket restriktivt i redaktionell text. I direkta citat skrivs svordomar normalt ut och den skriftliga källans form respekteras.",
+      "applicability": "Redaktionell text; markera inte återgivna citat som skribentens egen stil.",
+      "examples": []
+    },
+    {
+      "id": "GEN_005",
+      "dimension": "general_style",
+      "summary": "Behåll infinitivmärket 'att' i konstruktioner med 'kommer att'.",
+      "applicability": "När framtidskonstruktionen kräver infinitivmärke.",
+      "examples": ["kommer att öka"]
+    },
+    {
+      "id": "GEN_006",
+      "dimension": "general_style",
+      "summary": "Undvik värdeladdade ord som smugglar in ett ställningstagande; välj neutrala beskrivningar när värderingen inte är belagd eller citerad.",
+      "applicability": "Saklig och redaktionell text; direkta citat och tydligt motiverade värderingar undantas.",
+      "examples": ["skatteomläggning hellre än skattereform när förbättring inte är belagd", "polisen använde tårgas hellre än tvingades använda tårgas när tvånget inte är belagt"]
+    },
+    {
+      "id": "GEN_007",
+      "dimension": "general_style",
+      "summary": "Var sparsam med slitet bildspråk, schabloner och modeuttryck som kan skymma betydelsen.",
+      "applicability": "Saklig och redaktionell text.",
+      "examples": ["boven i dramat", "komma in i bilden", "lägga locket på", "starta upp"]
+    },
+    {
+      "id": "ABBR_001",
+      "dimension": "abbreviations",
+      "summary": "Skriv i normal löptext helst ut vanliga uttryck i stället för att förkorta dem.",
+      "applicability": "Löptext; tabeller, grafik, enhetsbeteckningar och utrymmesbegränsade format kan motivera förkortning.",
+      "examples": ["bland annat", "cirka", "med flera", "det vill säga", "etcetera", "med mera"]
+    },
+    {
+      "id": "ABBR_002",
+      "dimension": "abbreviations",
+      "summary": "Skriv ut en okänd organisations- eller namnförkortning första gången och undvik kortformer som skapar oklarhet.",
+      "applicability": "När förkortningen inte rimligen är allmänt känd för målgruppen.",
+      "examples": []
+    },
+    {
+      "id": "ABBR_003",
+      "dimension": "abbreviations",
+      "summary": "Förkortningar som uttalas som ord får normalt bara inledande versal, medan bokstavslästa initialförkortningar skrivs med versaler.",
+      "applicability": "Företag, organisationer och liknande; etablerade ordformer och egennamn kan ha särskilda skrivningar.",
+      "examples": ["Nato", "Sida", "SMHI", "TCO"]
+    },
+    {
+      "id": "ABBR_004",
+      "dimension": "abbreviations",
+      "summary": "Böj bokstavslästa initialförkortningar med kolon före ändelsen; ordförkortningar får ändelsen direkt.",
+      "applicability": "Böjda förkortningar och genitiv.",
+      "examples": ["tv:n", "vd:n", "FN:s", "USA:s", "Natos", "Sidas"]
+    },
+    {
+      "id": "ABBR_005",
+      "dimension": "abbreviations",
+      "summary": "TT sätter inte punkt i förkortningar.",
+      "applicability": "TT-redaktionell stil; exakta citat och återgivna officiella namn kan kräva originalform.",
+      "examples": []
+    },
+    {
+      "id": "COMP_001",
+      "dimension": "compounds",
+      "summary": "Följ TT:s etablerade ihop- och särskrivningar av vanliga uttryck.",
+      "applicability": "När ordet eller uttrycket finns bland exemplen eller följer samma tydliga mönster.",
+      "examples": ["alltför", "dessvärre", "gentemot", "ibland", "ingenstans", "tvärtom", "återigen", "överallt", "allt fler", "efter hand", "framför allt", "före detta", "i dag", "i gång", "i stället", "nu för tiden", "till sist", "tills vidare", "var sin", "över huvud taget"]
+    },
+    {
+      "id": "COMP_002",
+      "dimension": "compounds",
+      "summary": "Använd vanligt mellanslag i uttryck som ska särskrivas.",
+      "applicability": "Särskrivna uttryck i löptext.",
+      "examples": []
+    },
+    {
+      "id": "INFL_001",
+      "dimension": "inflection",
+      "summary": "Använd vedertagna svenska böjningsformer för ord som ofta böjs fel.",
+      "applicability": "När en relevant form faktiskt förekommer.",
+      "examples": ["containrar", "eurona", "medierna", "meterna", "museer", "ordförandena", "scenarier", "videor"]
+    },
+    {
+      "id": "INFL_002",
+      "dimension": "inflection",
+      "summary": "Namn som slutar på s, x eller z behöver normalt inget extra genitiv-s; apostrof efter slut-s kan användas för tydlighet, men engelsk apostrof före s ska undvikas i svenska namn.",
+      "applicability": "Svensk genitiv av namn; respektera etablerad originalstavning i utländska namn som McDonald's.",
+      "examples": ["Obelix hund", "Kallas’ regering", "Alices namn"]
+    },
+    {
+      "id": "NUM_001",
+      "dimension": "numbers",
+      "summary": "Efter decimaltal används plural, med både singular och plural möjliga när decimaldelen är 1.",
+      "applicability": "Decimaltal följda av räkningsbara enheter eller substantiv.",
+      "examples": ["1,2 miljarder", "1,5 timmar", "1,1 sekund", "1,1 sekunder"]
+    },
+    {
+      "id": "NUM_002",
+      "dimension": "numbers",
+      "summary": "Vid numrering används siffror och ordet 'nummer' skrivs ut i stället för 'nr'.",
+      "applicability": "Numrering i löptext.",
+      "examples": ["rum nummer 28"]
+    },
+    {
+      "id": "NUM_003",
+      "dimension": "numbers",
+      "summary": "Gruppera stora tal i tresiffriga grupper med fast mellanslag och använd inte punkt som tusentalsavskiljare.",
+      "applicability": "Tal med minst fyra siffror, utom årtal, postnummer och andra identifierare.",
+      "examples": ["1 609 000"]
+    },
+    {
+      "id": "NUM_004",
+      "dimension": "numbers",
+      "summary": "Tal skrivs normalt med bokstäver till och med tolv, men siffror används bland annat vid decimaler, intervall och tillsammans med förkortade måttenheter.",
+      "applicability": "Löptext; ekonomi, tabeller, klockslag, ålderskollisioner och tekniska sammanhang kan motivera siffror.",
+      "examples": ["tolv personer", "2–3 kg", "4,3 kg"]
+    },
+    {
+      "id": "NUM_005",
+      "dimension": "numbers",
+      "summary": "I ekonomitext används siffror och orden miljoner, miljarder, procent och kronor skrivs ut; undvik mkr, mdr, milj, proc och kr.",
+      "applicability": "Ekonomitext och ekonomiska belopp i redaktionell löptext.",
+      "examples": ["3,6 miljoner kronor"]
+    },
+    {
+      "id": "NUM_006",
+      "dimension": "numbers",
+      "summary": "Skriv ordet 'procent' i stället för procenttecknet eller förkortningen 'proc'.",
+      "applicability": "Redaktionell löptext; tabeller och grafik kan ha andra utrymmeskrav.",
+      "examples": ["25 procent"]
+    },
+    {
+      "id": "NUM_007",
+      "dimension": "numbers",
+      "summary": "Skriv datum som 'den 4 augusti 2021' och klockslag med punkt mellan timme och minut.",
+      "applicability": "Svensk redaktionell löptext; maskinläsbara format kan kräva ISO-standard.",
+      "examples": ["den 4 augusti 2021", "klockan 18.30"]
+    },
+    {
+      "id": "PUNC_001",
+      "dimension": "punctuation",
+      "summary": "Använd kommatecken återhållsamt men tydligt, bland annat runt parentetiska inskott och mellan samordnade huvudsatser.",
+      "applicability": "Löptext; bedöm grammatisk funktion, inte bara förekomst.",
+      "examples": []
+    },
+    {
+      "id": "PUNC_002",
+      "dimension": "punctuation",
+      "summary": "Använd frågetecken efter direkta frågor och utropstecken sparsamt.",
+      "applicability": "Löptext och direkt anföring.",
+      "examples": []
+    },
+    {
+      "id": "PUNC_003",
+      "dimension": "punctuation",
+      "summary": "Använd kolon vid direkt anföring, uppräkning, vissa talrelationer, ordningstal och vissa genitivformer.",
+      "applicability": "När konstruktionen kräver kolon.",
+      "examples": ["Skala 1:10 000", "21:a"]
+    },
+    {
+      "id": "PUNC_004",
+      "dimension": "punctuation",
+      "summary": "Semikolon binder normalt två självständiga huvudsatser där den andra utvecklar eller förklarar den första; nästa ord börjar med gemen.",
+      "applicability": "När semikolon används.",
+      "examples": []
+    },
+    {
+      "id": "PUNC_005",
+      "dimension": "punctuation",
+      "summary": "Använd citattecken sparsamt och placera slutpunkt innanför tecknet för en hel citerad mening men utanför för ett kort citat i slutet av en omgivande mening.",
+      "applicability": "Citat och verktitlar i löptext; direkt anföring skrivs i TT-stil helst med pratminus.",
+      "examples": []
+    },
+    {
+      "id": "PUNC_006",
+      "dimension": "punctuation",
+      "summary": "Använd bindestreck i sammansättningar med siffror, förkortningar eller flerordiga uttryck och när tydligheten kräver det.",
+      "applicability": "Sammansättningar; vanliga sammansatta ord skrivs normalt utan bindestreck.",
+      "examples": ["50-årsdag", "covid-19", "Kalle Anka-tidning"]
+    },
+    {
+      "id": "PUNC_007",
+      "dimension": "punctuation",
+      "summary": "Använd tankstreck i intervall och mellan ortnamn, men skriv inte 'mellan 9–17'.",
+      "applicability": "Intervall, sträckor, klockslag och resultat; skilj tankstreck från bindestreck.",
+      "examples": ["30–40 personer", "Stockholm–Göteborg", "öppet 9–17", "mellan 9 och 17"]
+    }
+  ]
+}

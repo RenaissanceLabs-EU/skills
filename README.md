@@ -16,6 +16,7 @@ with instructions for the agent, plus any scripts it needs.
 | [hf-people-search](hf-people-search/) | Organisations and contributors on the Hub: who publishes what, how much, under which licenses, and public organisation memberships. Individuals appear as handles and counters only. The data is kept in a private dataset (`RenaissanceLabsEU/hf-people-metadataset`), so the script builds it locally from the public models and datasets indexes. |
 | [train-at-home](train-at-home/) | Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, `caffeinate`-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. |
 | [nemotron-personas-builder](nemotron-personas-builder/) | Reproducible workflow and zero-dependency CLI (`scripts/personas_cli.py`) for building demographically grounded NeMo Data Designer persona datasets (with Swedish SCB and Norwegian SSB presets), auditing statistical coherence and name realism, generating blind native-speaker model vibe-check packs, and exporting RL rollout user-simulator seeds. |
+| [tt-text-judge](tt-text-judge/) | Traceable LLM-as-judge evaluator for Swedish text quality against the 30 editorial writing rules of [TT-språket](https://tt-spraket.tt.se/category/skrivregler/): deterministic 0–100 score across six weighted dimensions, regex preflight hints, verbatim evidence verification, 2–5 run ensembles, and human calibration (MAE, RMSE, bias, Pearson *r*). |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
@@ -25,7 +26,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder; do
+for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```

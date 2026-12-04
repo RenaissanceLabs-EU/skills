@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tt-text-judge · Renaissance Labs Skills</title>
+<meta name="description" content="Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/tt-text-judge/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="tt-text-judge · Renaissance Labs Skills">
+<meta property="og:description" content="Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/tt-text-judge/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>tt-text-judge</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">tt-text-judge</h1>
+    <p class="lede">Traceable LLM-as-judge evaluator for Swedish text quality against the 30 editorial writing rules of TT-språket. Computes a deterministic 0-100 score from six weighted dimensions, runs regex preflight hints, drops hallucinated citations, supports 2-5 run ensembles with dispersion reporting, and calibrates against human-scored JSONL datasets (MAE, RMSE, bias, Pearson r).</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/tt-text-judge">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/tt-text-judge/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill tt-text-judge</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/tt-text-judge ~/.claude/skills/tt-text-judge</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/tt-text-judge ~/.codex/skills/tt-text-judge</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/tt-text-judge/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/tt_judge.py</code> is a traceable <strong>LLM-as-judge evaluator</strong> for Swedish editorial text based on the writing rules in <a href="https://tt-spraket.tt.se/category/skrivregler/">TT-språket</a> (standalone repository: <a href="https://github.com/BirgerMoell/tt-text-judge">BirgerMoell/tt-text-judge</a>).</p>
+<p>Standard library only (Python 3.9+, zero third-party dependencies). Requires <code>OPENAI_API_KEY</code> (or a compatible OpenAI Responses API endpoint via <code>--endpoint</code> / <code>TT_JUDGE_ENDPOINT</code>). API calls use <code>store: false</code>.</p>
+<p>Run it from this skill&#x27;s folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Score a Swedish text file and emit a Markdown report
+python3 scripts/tt_judge.py score artikel.txt
+
+# Score stdin with a 3-run ensemble (reports dispersion and per-issue run support)
+printf &#x27;%s&#x27; &#x27;Andelen ökade med 25%.&#x27; | python3 scripts/tt_judge.py score --runs 3
+
+# Score inline text and emit machine-readable JSON
+python3 scripts/tt_judge.py score --text &#x27;Mötet börjar 18:30 och ca. 25% deltar.&#x27; --runs 3 --json -o bedomning.json
+
+# Calibrate the judge against human 0-100 scores (reports MAE, RMSE, mean bias, Pearson r)
+python3 scripts/tt_judge.py calibrate examples/calibration.example.jsonl --runs 3 -o calibration.json
+
+# Run unit tests offline (no API key required)
+PYTHONPATH=scripts python3 -m unittest discover -s tests -v</pre></div>
+<p>Default model is <code>gpt-5.6-luna</code> (Responses API with Structured Outputs). Override with <code>--model</code> or <code>TT_JUDGE_MODEL</code>.</p>
+<h2>Scoring rubric (6 weighted dimensions, 30 rules)</h2>
+<p>The model never assigns the overall score directly. It scores each dimension on an anchored <strong>0–4</strong> scale, and the script deterministically computes the <strong>0–100</strong> total from versioned weights:</p>
+<div class="twrap"><table class="t"><thead><tr><th>Dimension</th><th>Weight</th><th>Scope</th></tr></thead><tbody><tr><td>Allmän stil och tydlighet</td><td>28 %</td><td>Clarity, active voice, conciseness, editorial tone</td></tr><tr><td>Siffror, datum och tid</td><td>18 %</td><td>Numbers, percentages (<code>25 %</code>), thousands separators, dates, clock times (<code>18.30</code>)</td></tr><tr><td>Skiljetecken</td><td>17 %</td><td>Commas, dashes, quotation marks, colons, sentence punctuation</td></tr><tr><td>Sammanskrivning och särskrivning</td><td>13 %</td><td>Swedish compound words vs. split compounds</td></tr><tr><td>Förkortningar</td><td>12 %</td><td>Standard TT abbreviations without unnecessary periods (<code>ca</code>, <code>bl a</code>)</td></tr><tr><td>Böjning och genitiv</td><td>12 %</td><td>Tricky Swedish inflections, agreement, and genitive forms</td></tr></tbody></table></div>
+<p>The machine-readable rubric with all 30 rules, conditions, examples, and source URLs lives in <code>scripts/tt_text_judge/data/rules.json</code>.</p>
+<h2>Guardrails &amp; traceability</h2>
+<ul>
+<li><strong>Regex preflight as hints only:</strong> deterministic regex checks flag high-signal candidates (<code>25%</code>, <code>1.000</code>, <code>18:30</code>, <code>mellan 9–17</code>, dotted abbreviations, compound candidates) and pass them to the judge as hints — never automatic penalties, reducing false positives in tables, quotes, and technical identifiers.</li>
+<li><strong>Verbatim evidence verification:</strong> every reported issue must cite an exact quote from the input text. Issues whose quote does not appear verbatim in the input are automatically dropped.</li>
+<li>**Multi-run ensembles (<code>--runs 2</code> to <code>5</code>):** runs independent judgments and reports score standard deviation alongside how many runs supported each flagged issue.</li>
+<li>**Human calibration (<code>calibrate</code>):** evaluates a JSONL file (<code>id</code>, <code>text</code>, <code>human_score</code> in 0–100) and outputs MAE, RMSE, mean bias (<code>judge - human</code>), Pearson correlation, and per-item errors. For production use, calibrate on at least 100 representative texts with two independent human raters.</li>
+</ul>
+<h2>Agent instructions</h2>
+<p>When asked to evaluate Swedish text quality or calibrate a Swedish writing judge: 1. <strong>Score with multi-run ensembles</strong> (<code>--runs 3</code>) for anything beyond a quick smoke test so dispersion and issue support are visible. 2. <strong>Use the JSON output</strong> (<code>--json</code>) when aggregating across models or datasets, and inspect dropped/low-support issues before acting on them. 3. <strong>Respect genre boundaries:</strong> TT-språket measures Swedish news/editorial style — not factual accuracy, legal compliance, or plain-language agency guidelines (*Myndigheternas skrivregler* / *klarspråk*). For non-editorial domains, fork <code>scripts/tt_text_judge/data/rules.json</code> with domain-appropriate rules and weights. 4. <strong>Always calibrate before trusting scores:</strong> run <code>calibrate</code> against human ratings before using scores as a benchmark or reward signal.</p>
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://tt-spraket.tt.se/allmanna-skrivregler/">TT-språket: Allmänna skrivregler</a></li>
+<li><a href="https://tt-spraket.tt.se/forkortningar/">TT-språket: Förkortningar</a></li>
+<li><a href="https://tt-spraket.tt.se/sammanskrivning-och-sarskrivning/">TT-språket: Sammanskrivning och särskrivning</a></li>
+<li><a href="https://tt-spraket.tt.se/bojningar/">TT-språket: Knepiga böjningar</a></li>
+<li><a href="https://tt-spraket.tt.se/siffror/">TT-språket: Siffror</a></li>
+<li><a href="https://tt-spraket.tt.se/skiljetecken/">TT-språket: Skiljetecken</a></li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/tt-text-judge</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/tt_judge.py</code></li><li><code>scripts/tt_text_judge/__init__.py</code></li><li><code>scripts/tt_text_judge/__main__.py</code></li><li><code>scripts/tt_text_judge/cli.py</code></li><li><code>scripts/tt_text_judge/judge.py</code></li><li><code>scripts/tt_text_judge/preflight.py</code></li><li><code>scripts/tt_text_judge/provider.py</code></li><li><code>scripts/tt_text_judge/report.py</code></li><li><code>scripts/tt_text_judge/rubric.py</code></li><li><code>scripts/tt_text_judge/data/rules.json</code></li><li><code>tests/test_judge.py</code></li><li><code>tests/test_preflight.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-04</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

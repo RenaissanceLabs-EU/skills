@@ -1,6 +1,6 @@
 # Renaissance Labs Skills
 
-> 11 open-source agent skills for AI labs. MIT code; bundled metadata retains upstream licenses.
+> 12 open-source agent skills for AI labs. MIT code; bundled metadata retains upstream licenses.
 
 - [benchmark-search](https://skills.renaissancelabs.eu/skill/benchmark-search/): Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/benchmark-search/SKILL.md)
 - [dataset-quality](https://skills.renaissancelabs.eu/skill/dataset-quality/): Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md)
@@ -13,3 +13,4 @@
 - [multilingual-dataset-quality](https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/): Score local or Hugging Face datasets (0–100 + written reason) with COMPLIN-inspired per-language grammar checks across 27 languages, dataset-quality receipts, and propella-annotations dimensions. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/multilingual-dataset-quality/SKILL.md)
 - [nemotron-personas-builder](https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/): Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales). (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md)
 - [train-at-home](https://skills.renaissancelabs.eu/skill/train-at-home/): Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, caffeinate-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/train-at-home/SKILL.md)
+- [tt-text-judge](https://skills.renaissancelabs.eu/skill/tt-text-judge/): Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/tt-text-judge/SKILL.md)

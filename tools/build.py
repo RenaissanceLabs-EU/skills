@@ -29,6 +29,7 @@ CATEGORY = {
     "multilingual-dataset-quality": ("Evaluation & Trust", "trust"),
     "lora-subspace": ("Evaluation & Trust", "trust"),
     "language-probe": ("Evaluation & Trust", "trust"),
+    "tt-text-judge": ("Evaluation & Trust", "trust"),
     "nemotron-personas-builder": ("Data & Hub", "data"),
 }
 
@@ -42,6 +43,7 @@ TAGLINE = {
     "multilingual-dataset-quality": "Score local or Hugging Face datasets (0–100 + written reason) with COMPLIN-inspired per-language grammar checks across 27 languages, dataset-quality receipts, and propella-annotations dimensions.",
     "lora-subspace": "Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.",
     "language-probe": "Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.",
+    "tt-text-judge": "Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.",
     "nemotron-personas-builder": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
 }
 
