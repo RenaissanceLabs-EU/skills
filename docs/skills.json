@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-04",
-  "count": 12,
+  "count": 13,
   "skills": [
     {
       "name": "benchmark-search",
@@ -139,6 +139,23 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/lora-subspace",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/lora-subspace/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/lora-subspace/"
+    },
+    {
+      "name": "metabench",
+      "title": "metabench",
+      "tagline": "Deterministic, YAML-driven CLI evaluation runner (`metabench <artifact> <suite.yaml>`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.",
+      "description": "Deterministic, YAML-driven CLI evaluation runner (`metabench <artifact> <suite.yaml>`) that executes reproducible multi-benchmark suites across lm-eval, Inspect, EuroEval, SVEA-Eval, or custom shell commands, emitting SHA-256 fingerprinted JSON receipts, threshold gates, and before/after diffs.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/metabench.py"
+      ],
+      "tests": [
+        "tests/test_metabench.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/metabench",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/metabench/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/metabench/"
     },
     {
       "name": "multilingual-dataset-quality",

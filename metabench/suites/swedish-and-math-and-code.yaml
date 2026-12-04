@@ -1,0 +1,55 @@
+name: Swedish, Math & Code Deterministic Suite
+version: 1.0
+seed: 42
+
+defaults:
+  temperature: 0
+  limit: 200
+  timeout_s: 1800
+
+benchmarks:
+  - id: svea-eval
+    capability: swedish
+    weight: 1.5
+    runner: svea
+    metric: overall_score
+    command: svea-eval --model {artifact} --seed {seed} --limit {limit} --out {out_dir}/results.json
+    metric_json_file: results.json
+    metric_json_path: overall_score
+    pass_threshold: 0.65
+
+  - id: euroeval-sv
+    capability: swedish
+    weight: 1.5
+    runner: euroeval
+    metric: mean_score
+    command: euroeval --model {artifact} --language sv --cache-dir {out_dir}
+    metric_regex: "Swedish\\s+overall[:\\s]+([0-9.]+)"
+    pass_threshold: 0.60
+
+  - id: swedish-medical-benchmark
+    capability: medical
+    weight: 1.0
+    runner: lm_eval
+    metric: acc
+    command: lm_eval --model hf --model_args pretrained={artifact} --tasks swedish_medical_benchmark --seed {seed} --limit {limit} --output_path {out_dir}
+    metric_regex: "acc[^0-9]+([0-9.]+)"
+    pass_threshold: 0.60
+
+  - id: gsm8k-math
+    capability: math
+    weight: 1.0
+    runner: lm_eval
+    metric: exact_match
+    command: lm_eval --model hf --model_args pretrained={artifact} --tasks gsm8k --seed {seed} --limit {limit} --output_path {out_dir}
+    metric_regex: "exact_match[^0-9]+([0-9.]+)"
+    pass_threshold: 0.70
+
+  - id: humaneval-code
+    capability: code
+    weight: 1.0
+    runner: inspect
+    metric: pass@1
+    command: inspect eval inspect_evals/humaneval --model {artifact} --limit {limit} --log-dir {out_dir}
+    metric_regex: "accuracy[:\\s]+([0-9.]+)"
+    pass_threshold: 0.65

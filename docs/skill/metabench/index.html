@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metabench · Renaissance Labs Skills</title>
+<meta name="description" content="Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/metabench/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="metabench · Renaissance Labs Skills">
+<meta property="og:description" content="Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/metabench/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>metabench</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">metabench</h1>
+    <p class="lede">Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) that executes reproducible multi-benchmark suites across lm-eval, Inspect, EuroEval, SVEA-Eval, or custom shell commands, emitting SHA-256 fingerprinted JSON receipts, threshold gates, and before/after diffs.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/metabench">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/metabench/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill metabench</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/metabench ~/.claude/skills/metabench</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/metabench ~/.codex/skills/metabench</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/metabench/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p><code>scripts/metabench.py</code> is a lightweight, deterministic evaluation runner driven by plain YAML suite files. Instead of reinventing individual harnesses, it orchestrates existing CLI runners (<code>lm_eval</code>, <code>inspect</code>, <code>euroeval</code>, <code>svea-eval</code>, or any Python/shell command) with a pinned seed, extracts scalar metrics deterministically, checks pass thresholds, and writes a reproducible JSON receipt fingerprinted with the suite&#x27;s SHA-256 hash.</p>
+<p>Standard library only (Python 3.9+, zero required dependencies — uses <code>PyYAML</code> if present, otherwise its built-in YAML parser).</p>
+<h2>Quick start</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Direct shorthand: metabench &lt;artifact&gt; &lt;suite.yaml&gt;
+python3 scripts/metabench.py mlx-community/Qwen2.5-7B-Instruct suites/swedish-and-math-and-code.yaml --dry-run
+
+# Execute a suite and write a reproducible JSON receipt
+python3 scripts/metabench.py run openai/gpt-4o-mini suites/swedish-and-math-and-code.yaml --out runs/candidate.json
+
+# Run only a subset of capabilities or benchmark IDs
+python3 scripts/metabench.py run ./checkpoints/my-model suites/swedish-and-math-and-code.yaml --only swedish,code --limit 100
+
+# Validate a YAML suite &amp; check which runner binaries are installed
+python3 scripts/metabench.py validate suites/swedish-and-math-and-code.yaml
+
+# Compare two model runs (per-benchmark Δ and weighted aggregate Δ)
+python3 scripts/metabench.py compare runs/baseline.json runs/candidate.json
+
+# List bundled suites
+python3 scripts/metabench.py list-suites</pre></div>
+<h2>YAML suite format</h2>
+<p>A suite file declares global determinism defaults (<code>seed</code>, <code>temperature: 0</code>, <code>limit</code>) and a list of benchmarks:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="yaml">name: Swedish, Math &amp; Code Deterministic Suite
+version: 1.0
+seed: 42
+
+defaults:
+  temperature: 0
+  limit: 200
+  timeout_s: 1800
+
+benchmarks:
+  - id: svea-eval
+    capability: swedish
+    weight: 1.5
+    runner: svea
+    metric: overall_score
+    command: svea-eval --model {artifact} --seed {seed} --limit {limit} --out {out_dir}/results.json
+    metric_json_file: results.json
+    metric_json_path: overall_score
+    pass_threshold: 0.65</pre></div>
+<h3>Template placeholders</h3>
+<p>Every <code>command</code> supports deterministic substitution for <code>{artifact}</code>, <code>{seed}</code>, <code>{limit}</code>, <code>{temperature}</code>, and <code>{out_dir}</code>. <code>METABENCH_SEED</code>, <code>PYTHONHASHSEED</code>, and <code>METABENCH_ARTIFACT</code> are also injected into every subprocess environment.</p>
+<h3>Deterministic metric extraction</h3>
+<p>Each benchmark extracts its scalar score via: 1. **<code>metric_json_file</code> + <code>metric_json_path</code>** (dot-path into a JSON output file in <code>{out_dir}</code>), 2. **<code>metric_json_path</code><strong> on JSON printed to stdout, or 3. </strong><code>metric_regex</code>** (first capture group parsed as float from stdout/stderr).</p>
+<h2>Bundled suites</h2>
+<ul>
+<li><code>suites/swedish-and-math-and-code.yaml</code> — <code>svea-eval</code>, <code>euroeval-sv</code>, <code>swedish-medical-benchmark</code>, <code>gsm8k-math</code>, <code>humaneval-code</code>.</li>
+<li><code>suites/european-sovereign.yaml</code> — <code>global-mmlu-eu</code>, <code>ifeval-instruction</code>, <code>simpleqa-factuality</code>.</li>
+</ul>
+<p>Pair with <strong><a href="https://evals.renaissancelabs.eu/">Open Evals Atlas</a></strong> and the [<code>benchmark-search</code>](https://skills.renaissancelabs.eu/skill/benchmark-search/) skill to discover benchmarks and assemble custom YAML suites.</p></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/metabench</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/metabench.py</code></li><li><code>tests/test_metabench.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-04</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

@@ -21,6 +21,7 @@ e = lambda s: html.escape(str(s or ""), quote=True)
 
 CATEGORY = {
     "benchmark-search": ("Evaluation & Trust", "trust"),
+    "metabench": ("Evaluation & Trust", "trust"),
     "hf-dataset-search": ("Data & Hub", "data"),
     "hf-model-search": ("Data & Hub", "data"),
     "hf-people-search": ("Data & Hub", "data"),
@@ -35,6 +36,7 @@ CATEGORY = {
 
 TAGLINE = {
     "benchmark-search": "Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning.",
+    "metabench": "Deterministic, YAML-driven CLI evaluation runner (`metabench <artifact> <suite.yaml>`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.",
     "hf-dataset-search": "Search metadata for every public dataset on the Hugging Face Hub — locally, by meaning or SQL.",
     "hf-model-search": "Search metadata for every public model on the Hugging Face Hub — base models, quantizations, licenses, no weights downloaded.",
     "hf-people-search": "Map organisations and publishers on the Hugging Face Hub and join them to their models and datasets.",
