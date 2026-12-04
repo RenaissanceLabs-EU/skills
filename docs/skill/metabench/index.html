@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>metabench · Renaissance Labs Skills</title>
-<meta name="description" content="Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.">
+<meta name="description" content="Lean runner and native result-file reader for lm-eval and EuroEval: one Hugging Face model ID, a JSON benchmark list, and one table with harness versions (fails loud, zero regexes).">
 <link rel="canonical" href="https://skills.renaissancelabs.eu/skill/metabench/">
 <meta property="og:site_name" content="Renaissance Labs · Skills">
 <meta property="og:title" content="metabench · Renaissance Labs Skills">
-<meta property="og:description" content="Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) with pinned seeds, threshold gates, SHA-256 receipts, and before/after diffs.">
+<meta property="og:description" content="Lean runner and native result-file reader for lm-eval and EuroEval: one Hugging Face model ID, a JSON benchmark list, and one table with harness versions (fails loud, zero regexes).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skills.renaissancelabs.eu/skill/metabench/">
 <link rel="icon" href="/assets/favicon.png">
@@ -36,7 +36,7 @@
   <header class="hero" style="padding-top:16px;padding-bottom:18px;">
     <p class="eyebrow">Evaluation &amp; Trust</p>
     <h1 style="max-width:22ch;">metabench</h1>
-    <p class="lede">Deterministic, YAML-driven CLI evaluation runner (`metabench &lt;artifact&gt; &lt;suite.yaml&gt;`) that executes reproducible multi-benchmark suites across lm-eval, Inspect, EuroEval, SVEA-Eval, or custom shell commands, emitting SHA-256 fingerprinted JSON receipts, threshold gates, and before/after diffs.</p>
+    <p class="lede">Lean, deterministic evaluation runner and native result-file reader for lm-eval (general) and EuroEval (Swedish/European). Takes one Hugging Face model ID and a plain JSON list of benchmarks, runs both harnesses, and builds one table directly from their own result files with harness versions beside it.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/metabench">View on GitHub</a>
       <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/metabench/SKILL.md">Raw SKILL.md</a>
@@ -57,57 +57,47 @@ ln -s ~/.renaissance-skills/metabench ~/.codex/skills/metabench</pre></div></div
   <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/metabench/SKILL.md</pre></div></div>
 </div>
   <div class="detail-grid">
-    <article class="prose"><p><code>scripts/metabench.py</code> is a lightweight, deterministic evaluation runner driven by plain YAML suite files. Instead of reinventing individual harnesses, it orchestrates existing CLI runners (<code>lm_eval</code>, <code>inspect</code>, <code>euroeval</code>, <code>svea-eval</code>, or any Python/shell command) with a pinned seed, extracts scalar metrics deterministically, checks pass thresholds, and writes a reproducible JSON receipt fingerprinted with the suite&#x27;s SHA-256 hash.</p>
-<p>Standard library only (Python 3.9+, zero required dependencies — uses <code>PyYAML</code> if present, otherwise its built-in YAML parser).</p>
-<h2>Quick start</h2>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Direct shorthand: metabench &lt;artifact&gt; &lt;suite.yaml&gt;
-python3 scripts/metabench.py mlx-community/Qwen2.5-7B-Instruct suites/swedish-and-math-and-code.yaml --dry-run
+    <article class="prose"><p>Own less. <code>lm-eval</code> (general) and <code>EuroEval</code> (Swedish &amp; European) are maintained by others, and thin wrappers break when they try to reinvent parsers, weights, or regexes.</p>
+<p><code>scripts/metabench.py</code> does exactly three things (Python 3.9+ stdlib only):</p>
+<p>1. <strong>A plain JSON list of benchmarks</strong> (<code>suites/*.json</code>) — no home-made YAML parser. 2. <strong>A runner</strong> that invokes <code>lm_eval</code> and <code>euroeval</code> on the <strong>same Hugging Face model ID</strong> (or local HF checkpoint), failing loudly (non-zero exit code) if any benchmark fails. 3. <strong>A native result-file reader</strong> that builds <strong>one table</strong> directly from <code>lm-eval</code>&#x27;s own <code>results_*.json</code> and <code>EuroEval</code>&#x27;s own <code>euroeval_benchmark_results.jsonl</code>, with the exact installed harness versions written beside every row — no log regexes, no weights, no thresholds, no fake aggregate score.</p>
+<h2>Usage</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Preview the exact native commands without executing
+python3 scripts/metabench.py Qwen/Qwen2.5-7B-Instruct suites/swedish-and-math-and-code.json --dry-run
 
-# Execute a suite and write a reproducible JSON receipt
-python3 scripts/metabench.py run openai/gpt-4o-mini suites/swedish-and-math-and-code.yaml --out runs/candidate.json
+# Run the suite (exits non-zero if any benchmark fails)
+python3 scripts/metabench.py Qwen/Qwen2.5-7B-Instruct suites/swedish-and-math-and-code.json --out-dir runs/qwen25-7b
 
-# Run only a subset of capabilities or benchmark IDs
-python3 scripts/metabench.py run ./checkpoints/my-model suites/swedish-and-math-and-code.yaml --only swedish,code --limit 100
+# Rebuild the unified table from an existing run directory (or hand-run harness folders)
+python3 scripts/metabench.py table runs/qwen25-7b
 
-# Validate a YAML suite &amp; check which runner binaries are installed
-python3 scripts/metabench.py validate suites/swedish-and-math-and-code.yaml
-
-# Compare two model runs (per-benchmark Δ and weighted aggregate Δ)
-python3 scripts/metabench.py compare runs/baseline.json runs/candidate.json
+# Compare two run directories per-task and per-metric
+python3 scripts/metabench.py compare runs/baseline runs/candidate
 
 # List bundled suites
 python3 scripts/metabench.py list-suites</pre></div>
-<h2>YAML suite format</h2>
-<p>A suite file declares global determinism defaults (<code>seed</code>, <code>temperature: 0</code>, <code>limit</code>) and a list of benchmarks:</p>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="yaml">name: Swedish, Math &amp; Code Deterministic Suite
-version: 1.0
-seed: 42
-
-defaults:
-  temperature: 0
-  limit: 200
-  timeout_s: 1800
-
-benchmarks:
-  - id: svea-eval
-    capability: swedish
-    weight: 1.5
-    runner: svea
-    metric: overall_score
-    command: svea-eval --model {artifact} --seed {seed} --limit {limit} --out {out_dir}/results.json
-    metric_json_file: results.json
-    metric_json_path: overall_score
-    pass_threshold: 0.65</pre></div>
-<h3>Template placeholders</h3>
-<p>Every <code>command</code> supports deterministic substitution for <code>{artifact}</code>, <code>{seed}</code>, <code>{limit}</code>, <code>{temperature}</code>, and <code>{out_dir}</code>. <code>METABENCH_SEED</code>, <code>PYTHONHASHSEED</code>, and <code>METABENCH_ARTIFACT</code> are also injected into every subprocess environment.</p>
-<h3>Deterministic metric extraction</h3>
-<p>Each benchmark extracts its scalar score via: 1. **<code>metric_json_file</code> + <code>metric_json_path</code>** (dot-path into a JSON output file in <code>{out_dir}</code>), 2. **<code>metric_json_path</code><strong> on JSON printed to stdout, or 3. </strong><code>metric_regex</code>** (first capture group parsed as float from stdout/stderr).</p>
+<h2>Suite format (plain JSON)</h2>
+<p>Every benchmark in a suite names its harness (<code>lm_eval</code> or <code>euroeval</code>) and its real upstream task/language — verified against <code>lm-eval</code> and <code>EuroEval</code>:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="json">{
+  &quot;name&quot;: &quot;Swedish, Math &amp; Code (lm-eval + EuroEval)&quot;,
+  &quot;seed&quot;: 42,
+  &quot;benchmarks&quot;: [
+    { &quot;harness&quot;: &quot;euroeval&quot;, &quot;language&quot;: &quot;sv&quot; },
+    { &quot;harness&quot;: &quot;lm_eval&quot;, &quot;task&quot;: &quot;gsm8k&quot; },
+    { &quot;harness&quot;: &quot;lm_eval&quot;, &quot;task&quot;: &quot;humaneval&quot;, &quot;confirm_run_unsafe_code&quot;: true }
+  ]
+}</pre></div>
 <h2>Bundled suites</h2>
 <ul>
-<li><code>suites/swedish-and-math-and-code.yaml</code> — <code>svea-eval</code>, <code>euroeval-sv</code>, <code>swedish-medical-benchmark</code>, <code>gsm8k-math</code>, <code>humaneval-code</code>.</li>
-<li><code>suites/european-sovereign.yaml</code> — <code>global-mmlu-eu</code>, <code>ifeval-instruction</code>, <code>simpleqa-factuality</code>.</li>
+<li><code>suites/swedish-and-math-and-code.json</code> — <code>euroeval</code> (<code>sv</code>), <code>lm_eval</code> (<code>gsm8k</code>, <code>humaneval</code>).</li>
+<li><code>suites/european-core.json</code> — <code>euroeval</code> (<code>sv</code>), <code>lm_eval</code> (<code>global_mmlu_full_sv</code>, <code>global_mmlu_de</code>, <code>global_mmlu_fr</code>, <code>ifeval</code>).</li>
 </ul>
-<p>Pair with <strong><a href="https://evals.renaissancelabs.eu/">Open Evals Atlas</a></strong> and the [<code>benchmark-search</code>](https://skills.renaissancelabs.eu/skill/benchmark-search/) skill to discover benchmarks and assemble custom YAML suites.</p></article>
+<h2>Design rules</h2>
+<ul>
+<li><strong>One model identifier:</strong> Both <code>lm_eval --model hf --model_args pretrained=&lt;model&gt;</code> and <code>euroeval --model &lt;model&gt;</code> take a standard Hugging Face model ID.</li>
+<li><strong>Native result files only:</strong> Reads <code>results_*.json</code> (<code>lm-eval</code>) and <code>euroeval_benchmark_results.jsonl</code> (<code>EuroEval</code>) directly so multi-language or multi-metric runs report <strong>every</strong> task and metric with its standard error (<code>± SE</code>) and exact harness version.</li>
+<li><strong>Never hide failures:</strong> Any non-zero harness exit or missing result file appears as <code>FAILED</code> in the table and causes <code>metabench run</code> and <code>metabench table</code> to exit with code <code>1</code>.</li>
+<li><strong>Adding another harness later:</strong> SVEA (<code>svea run --backend ... --output ...</code>) or Inspect (<code>inspect eval ...</code>) is one small command builder + native JSON reader function when needed.</li>
+</ul></article>
     <aside class="side"><dl>
       <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/metabench</code></dd></div>
       <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>

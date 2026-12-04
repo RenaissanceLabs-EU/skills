@@ -1,0 +1,26 @@
+{
+  "name": "European Core (EuroEval + lm-eval)",
+  "seed": 42,
+  "benchmarks": [
+    {
+      "harness": "euroeval",
+      "language": "sv"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "global_mmlu_full_sv"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "global_mmlu_de"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "global_mmlu_fr"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "ifeval"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Swedish, Math & Code (lm-eval + EuroEval)",
+  "seed": 42,
+  "benchmarks": [
+    {
+      "harness": "euroeval",
+      "language": "sv"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "gsm8k"
+    },
+    {
+      "harness": "lm_eval",
+      "task": "humaneval",
+      "confirm_run_unsafe_code": true
+    }
+  ]
+}
