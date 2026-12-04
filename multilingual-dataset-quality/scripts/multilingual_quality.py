@@ -21,6 +21,7 @@ Usage:
 """
 import argparse
 import collections
+import concurrent.futures
 import csv
 import datetime
 import gzip
@@ -34,7 +35,9 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
@@ -224,12 +227,40 @@ def sample_local_batch(path, seed=42, max_cap=1250):
     return sampled, lot_size, plan, f"seeded_reservoir(seed={seed})"
 
 
-def fetch_hf_batch(dataset_id, seed=42, max_rows=100, timeout=12):
-    """Fetch a seeded multi-offset random batch from Hugging Face Datasets Server."""
+def _fetch_hf_window(dataset_id, cfg, spl, offset, length, timeout=12):
+    q_r = urllib.parse.urlencode({
+        "dataset": dataset_id,
+        "config": cfg,
+        "split": spl,
+        "offset": offset,
+        "length": length,
+    })
+    url = f"https://datasets-server.huggingface.co/rows?{q_r}"
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "MultilingualDatasetQuality/2.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                rdata = json.loads(resp.read().decode("utf-8"))
+            return [r.get("row", {}) for r in (rdata.get("rows") or [])]
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:
+                time.sleep(0.8 * (attempt + 1))
+                continue
+            return []
+        except Exception:
+            if attempt < 1:
+                time.sleep(0.4)
+                continue
+            return []
+    return []
+
+
+def fetch_hf_batch(dataset_id, seed=42, max_rows=1250, timeout=12):
+    """Fetch the full ISO 2859-1 General Level II target sample size via parallel stratified random windows."""
     q = urllib.parse.urlencode({"dataset": dataset_id})
     req = urllib.request.Request(
         f"https://datasets-server.huggingface.co/splits?{q}",
-        headers={"User-Agent": "MultilingualDatasetQuality/1.0"},
+        headers={"User-Agent": "MultilingualDatasetQuality/2.0"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         splits_data = json.loads(resp.read().decode("utf-8"))
@@ -239,13 +270,13 @@ def fetch_hf_batch(dataset_id, seed=42, max_rows=100, timeout=12):
     chosen = next((s for s in splits if s.get("split") == "train"), splits[0])
     cfg, spl = chosen["config"], chosen["split"]
 
-    # Try /size to discover exact lot size N for ISO 2859-1
+    # Discover exact lot size N for ISO 2859-1
     lot_size = 0
     try:
         q_sz = urllib.parse.urlencode({"dataset": dataset_id})
         req_sz = urllib.request.Request(
             f"https://datasets-server.huggingface.co/size?{q_sz}",
-            headers={"User-Agent": "MultilingualDatasetQuality/1.0"},
+            headers={"User-Agent": "MultilingualDatasetQuality/2.0"},
         )
         with urllib.request.urlopen(req_sz, timeout=timeout) as resp_sz:
             sz_data = json.loads(resp_sz.read().decode("utf-8"))
@@ -259,36 +290,41 @@ def fetch_hf_batch(dataset_id, seed=42, max_rows=100, timeout=12):
     rng = random.Random(seed)
     rows = []
     method = f"hf_first_rows(seed={seed})"
-    if lot_size > 100:
+
+    if lot_size > 0:
         plan = iso2859_plan(lot_size)
-        want = min(max_rows, plan["target_sample_size"])
-        # Sample 3 stratified random windows (beginning, middle, tail) via /rows
-        chunk = max(10, want // 3)
-        offsets = sorted({
-            rng.randint(0, max(0, lot_size // 3 - chunk)),
-            rng.randint(lot_size // 3, max(lot_size // 3, (2 * lot_size) // 3 - chunk)),
-            rng.randint((2 * lot_size) // 3, max((2 * lot_size) // 3, lot_size - chunk)),
-        })
-        for off in offsets:
-            try:
-                q_r = urllib.parse.urlencode({"dataset": dataset_id, "config": cfg, "split": spl, "offset": off, "length": chunk})
-                req_r = urllib.request.Request(
-                    f"https://datasets-server.huggingface.co/rows?{q_r}",
-                    headers={"User-Agent": "MultilingualDatasetQuality/1.0"},
-                )
-                with urllib.request.urlopen(req_r, timeout=timeout) as resp_r:
-                    rdata = json.loads(resp_r.read().decode("utf-8"))
-                rows.extend([r.get("row", {}) for r in (rdata.get("rows") or [])])
-            except Exception:
-                continue
+        want = min(max_rows, plan["target_sample_size"], lot_size)
+        # Split full lot into stratified equal-width strata and draw a random 100-row window from each
+        win_size = 100
+        num_windows = max(1, math.ceil(want / win_size))
+        windows = []
+        if lot_size <= want:
+            for off in range(0, lot_size, win_size):
+                windows.append((off, min(win_size, lot_size - off)))
+        else:
+            stratum = lot_size / num_windows
+            remaining = want
+            for i in range(num_windows):
+                length = min(win_size, remaining)
+                lo = int(i * stratum)
+                hi = max(lo, int((i + 1) * stratum) - length)
+                off = rng.randint(lo, hi) if hi > lo else lo
+                windows.append((off, length))
+                remaining -= length
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, len(windows))) as pool:
+            futs = [pool.submit(_fetch_hf_window, dataset_id, cfg, spl, off, ln, timeout) for off, ln in windows]
+            for fut in futs:
+                rows.extend(fut.result())
+
         if rows:
-            method = f"hf_stratified_random_windows(seed={seed}, windows={len(offsets)})"
+            method = f"hf_iso2859_stratified_random(seed={seed}, strata={len(windows)}, rows={len(rows)})"
 
     if not rows:
         q2 = urllib.parse.urlencode({"dataset": dataset_id, "config": cfg, "split": spl})
         req2 = urllib.request.Request(
             f"https://datasets-server.huggingface.co/first-rows?{q2}",
-            headers={"User-Agent": "MultilingualDatasetQuality/1.0"},
+            headers={"User-Agent": "MultilingualDatasetQuality/2.0"},
         )
         with urllib.request.urlopen(req2, timeout=timeout) as resp2:
             rows_data = json.loads(resp2.read().decode("utf-8"))
@@ -839,7 +875,7 @@ def main():
         if not args.path and not args.hf:
             ap.error("Provide either a local file path or --hf <dataset_id>")
         if args.hf:
-            rows, lot_size, plan, split_used, method = fetch_hf_batch(args.hf, seed=args.seed, max_rows=min(args.max_rows, 150))
+            rows, lot_size, plan, split_used, method = fetch_hf_batch(args.hf, seed=args.seed, max_rows=args.max_rows)
             src = args.hf
         else:
             rows, lot_size, plan, method = sample_local_batch(args.path, seed=args.seed, max_cap=args.max_rows)
