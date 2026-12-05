@@ -1,0 +1,4 @@
+interface:
+  display_name: "AstridEval"
+  short_description: "Run and resume Swedish model benchmarks safely"
+  default_prompt: "Use $astrideval to evaluate the requested models and report all category scores with exact model identities and coverage."

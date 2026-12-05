@@ -20,6 +20,7 @@ TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 CATEGORY = {
+    "astrideval": ("Evaluation & Trust", "trust"),
     "benchmark-search": ("Evaluation & Trust", "trust"),
     "metabench": ("Evaluation & Trust", "trust"),
     "hf-dataset-search": ("Data & Hub", "data"),
@@ -35,6 +36,7 @@ CATEGORY = {
 }
 
 TAGLINE = {
+    "astrideval": "Run and safely resume Swedish model evaluations with the native AstridEval runner, then compare every category with traceable scores and coverage.",
     "benchmark-search": "Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning.",
     "metabench": "Lean runner and native result-file reader for lm-eval and EuroEval: one Hugging Face model ID, a JSON benchmark list, and one table with harness versions (fails loud, zero regexes).",
     "hf-dataset-search": "Search metadata for every public dataset on the Hugging Face Hub — locally, by meaning or SQL.",
