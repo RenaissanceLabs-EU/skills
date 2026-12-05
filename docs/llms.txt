@@ -1,7 +1,8 @@
 # Renaissance Labs Skills
 
-> 13 open-source agent skills for AI labs. MIT code; bundled metadata retains upstream licenses.
+> 14 open-source agent skills for AI labs. MIT code; bundled metadata retains upstream licenses.
 
+- [astrideval](https://skills.renaissancelabs.eu/skill/astrideval/): Run and safely resume Swedish model evaluations with the native AstridEval runner, then compare every category with traceable scores and coverage. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/astrideval/SKILL.md)
 - [benchmark-search](https://skills.renaissancelabs.eu/skill/benchmark-search/): Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/benchmark-search/SKILL.md)
 - [dataset-quality](https://skills.renaissancelabs.eu/skill/dataset-quality/): Evaluate LLM pre-training and post-training datasets with multi-signal quality checks and a transparent 0–100 score. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md)
 - [grader-audit](https://skills.renaissancelabs.eu/skill/grader-audit/): Audit Harbor and Lean RL environments for split leaks, grader crashes, trivial-reply reward hacking, and vacuous theorems. (Raw: https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/grader-audit/SKILL.md)

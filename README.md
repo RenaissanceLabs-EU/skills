@@ -5,6 +5,7 @@ with instructions for the agent, plus any scripts it needs.
 
 | Skill | What it does |
 |---|---|
+| [astrideval](astrideval/) | Run and safely resume AstridEval smoke/full campaigns through the native runner; audit saved evidence and export every category with source-checked family weighting, coverage and optional lower-bound scores. |
 | [benchmark-search](benchmark-search/) | Search 35,352 records across evaluation registries, benchmarks.ml/evals.ml and a primary-source supplement, with offline SQLite/BM25, multilingual vectors, evaluation-purpose ranking, generator/detector distinctions, typed routing, suite planning and a read-only MCP server. Preserves configurations, suites and catalog entry types; source metadata retains upstream terms. |
 | [metabench](metabench/) | Lean runner and native result-file reader for `lm-eval` (general) and `EuroEval` (Swedish/European): takes one Hugging Face model ID and a plain JSON benchmark list, runs both harnesses, and builds one table directly from their own result files with harness versions beside it. |
 | [hf-dataset-search](hf-dataset-search/) | Search metadata for every public dataset on the Hugging Face Hub from a local index: by meaning, by keyword and by structured filters, without downloading any dataset. The index is published as [RenaissanceLabsEU/hf-metadataset](https://huggingface.co/datasets/RenaissanceLabsEU/hf-metadataset); `hfmeta.py pull` fetches it. |
@@ -27,7 +28,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge; do
+for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```

@@ -1,7 +1,24 @@
 {
-  "generated": "2026-12-04",
-  "count": 13,
+  "generated": "2026-12-05",
+  "count": 14,
   "skills": [
+    {
+      "name": "astrideval",
+      "title": "AstridEval",
+      "tagline": "Run and safely resume Swedish model evaluations with the native AstridEval runner, then compare every category with traceable scores and coverage.",
+      "description": "Run, monitor, safely resume and compare AstridEval evaluations of language models on Swedish tasks. Use for AstridEval smoke or full campaigns, saved-run audits and category result tables, including OpenAI-compatible hosted endpoints. This skill uses the upstream runner and grading rules.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/results.py"
+      ],
+      "tests": [
+        "tests/test_results.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/astrideval",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/astrideval/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/astrideval/"
+    },
     {
       "name": "benchmark-search",
       "title": "Benchmark search",
