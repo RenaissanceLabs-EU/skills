@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sv-open-data · Renaissance Labs Skills</title>
+<meta name="description" content="Fetch live Swedish municipal &amp; national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/sv-open-data/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="sv-open-data · Renaissance Labs Skills">
+<meta property="og:description" content="Fetch live Swedish municipal &amp; national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/sv-open-data/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>sv-open-data</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Data &amp; Hub</p>
+    <h1 style="max-width:22ch;">sv-open-data</h1>
+    <p class="lede">Fetch official Swedish municipal, regional, and national statistics from Kolada API v3 and SCB PxWebAPI 2.0, and automatically generate 100% Python-verified Swedish SFT, GRPO/RLVR, and grounded table-RAG datasets with provenance and QC reports.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/sv-open-data">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-open-data/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill sv-open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/sv-open-data ~/.claude/skills/sv-open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/sv-open-data ~/.codex/skills/sv-open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-open-data/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Discover official Swedish statistical indicators, pull live data with local disk caching and rate-limiting, and compile <strong>zero-hallucination</strong> Swedish datasets for SFT, verifiable RLVR (<code>ranking</code>, <code>diff</code>, <code>lookup</code>, <code>abstain</code>), grounded table-RAG, or uncontaminated 2025–2026 evals. Zero external dependencies (Python 3.9+ stdlib only).</p>
+<h2>Data Sources, Licensing &amp; Attribution</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Source</th><th>Endpoint</th><th>Auth</th><th>License &amp; Attribution</th><th>Rate / Size Limits</th></tr></thead><tbody><tr><td><strong>Kolada API v3</strong></td><td><code>https://api.kolada.se/v3/</code></td><td>None</td><td>Free for commercial &amp; non-commercial use. **Must cite <code>&quot;Källa: Kolada&quot;</code>** on unmodified data (do not cite Kolada for altered/derived values without noting processing). API v2 is retired — always use <code>/v3/</code>.</td><td>Polite spacing (<code>0.15s</code> default)</td></tr><tr><td><strong>SCB PxWebAPI 2.0</strong></td><td><code>https://statistikdatabasen.scb.se/api/v2/</code></td><td>None</td><td><strong>CC0 1.0 Universal (Public Domain)</strong>. Recommended citation: <code>&quot;Källa: SCB&quot;</code>.</td><td>Max <strong>30 calls / 10s</strong> per IP (<code>0.4s</code> spacing built in); max <strong>150,000 cells</strong> per query.</td></tr></tbody></table></div>
+<p>Both sources contain aggregated official Swedish statistics with <strong>zero PII</strong>.</p>
+<h2>Workflow</h2>
+<h3>1. Discover Kolada KPIs &amp; Municipalities</h3>
+<p>Search ~6,000 municipal/regional KPIs and all 290 Swedish municipalities (<code>K</code>) or 21 regions (<code>L</code>):</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/kolada_client.py search-kpi &quot;behöriga till yrkesprogram&quot; --limit 10
+python3 scripts/kolada_client.py municipalities --type K --filter &quot;Uppsala&quot;
+python3 scripts/kolada_client.py data --kpi N01951 --municipality 0180,1480 --year 2022,2023,2024</pre></div>
+<h3>2. Discover SCB Tables &amp; Dimension Codes</h3>
+<p>Search SCB tables and inspect exact variable codes before fetching:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/scb_client.py search &quot;folkmängd kommun&quot; --limit 10
+python3 scripts/scb_client.py meta TAB638
+python3 scripts/scb_client.py fetch TAB638 \
+  --select &#x27;{&quot;Region&quot;:[&quot;0180&quot;,&quot;1480&quot;],&quot;Civilstand&quot;:[&quot;OG&quot;],&quot;Alder&quot;:[&quot;tot&quot;],&quot;Kon&quot;:[&quot;1&quot;,&quot;2&quot;],&quot;ContentsCode&quot;:[&quot;BE0101N1&quot;],&quot;Tid&quot;:[&quot;2023&quot;,&quot;2024&quot;]}&#x27;</pre></div>
+<h3>3. Generate Verified Swedish Datasets (<code>sft</code>, <code>rlvr</code>, or <code>rag</code>)</h3>
+<p>Every arithmetic calculation, ranking, difference, and missing-data abstention is computed in Python at the exact display precision shown in the Markdown table:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Verifiable RLVR dataset from both Kolada v3 and SCB v2
+python3 scripts/build_dataset.py \
+  --source both \
+  --format rlvr \
+  --n 50 \
+  --out data/sv_open_data_rlvr.jsonl
+
+# Clean Swedish SFT table-QA &amp; klarspråk dataset from custom Kolada KPIs
+python3 scripts/build_dataset.py \
+  --source kolada \
+  --format sft \
+  --kpis N01951,N00945,N15428,N00708 \
+  --years 2021,2022,2023,2024 \
+  --n 100 \
+  --out data/kolada_sft.jsonl</pre></div>
+<h3>4. Validate Output &amp; QC Report</h3>
+<p><code>scripts/build_dataset.py</code> writes a sibling <code>&lt;out&gt;.qc.json</code> audit file. Always verify: 1. <code>&quot;qc_pass&quot;: true</code> and <code>&quot;empty_rows&quot;: 0</code>. 2. <code>&quot;by_source&quot;</code> confirms <code>&quot;Källa: Kolada&quot;</code> and/or <code>&quot;Källa: SCB (CC0)&quot;</code> attribution on every row. 3. Spot-check 2–3 rows in the output JSONL for clean Swedish formatting (space thousands separator, comma decimals, accurate units, and natural klarspråk).</p>
+<h2>Caching &amp; Offline Reuse</h2>
+<p>Responses are cached on disk under <code>~/.cache/sv-open-data/</code> (override with <code>SV_OPEN_DATA_CACHE=/path/to/cache</code> to pre-fetch before offline training jobs).</p></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/sv-open-data</code></dd></div>
+      <div><dt>Category</dt><dd>Data &amp; Hub</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/build_dataset.py</code></li><li><code>scripts/kolada_client.py</code></li><li><code>scripts/scb_client.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-07</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

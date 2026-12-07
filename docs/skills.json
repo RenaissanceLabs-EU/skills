@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05",
-  "count": 14,
+  "generated": "2026-12-07",
+  "count": 15,
   "skills": [
     {
       "name": "astrideval",
@@ -205,6 +205,23 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/nemotron-personas-builder",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/"
+    },
+    {
+      "name": "sv-open-data",
+      "title": "Swedish Open Data Dataset Builder (`Kolada v3` + `SCB PxWebAPI 2.0`)",
+      "tagline": "Fetch live Swedish municipal & national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.",
+      "description": "Fetch official Swedish municipal, regional, and national statistics from Kolada API v3 and SCB PxWebAPI 2.0, and automatically generate 100% Python-verified Swedish SFT, GRPO/RLVR, and grounded table-RAG datasets with provenance and QC reports.",
+      "category": "Data & Hub",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/build_dataset.py",
+        "scripts/kolada_client.py",
+        "scripts/scb_client.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/sv-open-data",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-open-data/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/sv-open-data/"
     },
     {
       "name": "train-at-home",

@@ -19,6 +19,7 @@ with instructions for the agent, plus any scripts it needs.
 | [train-at-home](train-at-home/) | Fine-tune open-weight LLMs (1B–32B) locally on Apple Silicon Macs (16–128 GB unified memory) using 4-bit MLX QLoRA, assistant-only loss masking, fast before/after micro-evals, `caffeinate`-protected overnight runs, and clean LoRA + fused weight export to Hugging Face. |
 | [nemotron-personas-builder](nemotron-personas-builder/) | Reproducible workflow and zero-dependency CLI (`scripts/personas_cli.py`) for building demographically grounded NeMo Data Designer persona datasets (with Swedish SCB and Norwegian SSB presets), auditing statistical coherence and name realism, generating blind native-speaker model vibe-check packs, and exporting RL rollout user-simulator seeds. |
 | [tt-text-judge](tt-text-judge/) | Traceable LLM-as-judge evaluator for Swedish text quality against the 30 editorial writing rules of [TT-språket](https://tt-spraket.tt.se/category/skrivregler/): deterministic 0–100 score across six weighted dimensions, regex preflight hints, verbatim evidence verification, 2–5 run ensembles, and human calibration (MAE, RMSE, bias, Pearson *r*). |
+| [sv-open-data](sv-open-data/) | Zero-dependency clients for Kolada API v3 (290 Swedish municipalities, 21 regions, ~6,000 KPIs) and SCB PxWebAPI 2.0 (CC0) plus a dataset builder that generates 100% Python-verified Swedish SFT, GRPO/RLVR, and grounded table-RAG datasets with provenance and QC reports. |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
@@ -28,7 +29,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge; do
+for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge sv-open-data; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```
