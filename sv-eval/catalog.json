@@ -2,6 +2,36 @@
   "schema_version": "1.0",
   "name": "sv-eval",
   "description": "Unified catalog of Swedish LLM evaluation benchmarks spanning NLU, grammar, facts, scholastic exams, clinical medicine, public-sector law, grounded RAG/statistics, editorial style, and safety.",
+  "presets": {
+    "flagship": {
+      "label": "NAISS Flagship Zero-Overlap Suite (~2.8-4.5 GPU-h / model on 1x H200)",
+      "benchmarks": [
+        "euroeval-sv",
+        "astrideval",
+        "swedish-medical-benchmark",
+        "swedish-decision-bench",
+        "sv-open-data-eval",
+        "tt-text-judge"
+      ]
+    },
+    "core": {
+      "label": "Core Swedish Leaderboard Suite (~2.3-3.5 GPU-h / model)",
+      "benchmarks": [
+        "euroeval-sv",
+        "astrideval",
+        "sv-open-data-eval"
+      ]
+    },
+    "medical_public": {
+      "label": "Swedish High-Stakes Domain Suite (Medical + Public Sector + Stats, ~0.5 GPU-h)",
+      "benchmarks": [
+        "swedish-medical-benchmark",
+        "euromedeval-sv",
+        "swedish-decision-bench",
+        "sv-open-data-eval"
+      ]
+    }
+  },
   "pillars": [
     {
       "id": "grammar_blimp",

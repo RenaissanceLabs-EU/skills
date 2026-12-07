@@ -84,14 +84,17 @@ python3 scripts/sv_eval.py quick \
 python3 scripts/sv_eval.py quick --mock-oracle</pre></div>
 <h3>3. Orchestrate Native Upstream Harnesses (<code>quick</code> or <code>full</code> Mode)</h3>
 <p>Dispatches directly to installed upstream harnesses (<code>euroeval</code>, <code>astrideval</code>, <code>lm_eval</code>, <code>smlb</code>, <code>tt-text-judge</code>, <code>sv-open-data</code>) without re-implementing their scoring logic:</p>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Preview exact commands &amp; check which CLIs are installed (dry-run default)
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Preview the zero-overlap Flagship suite (6 orthogonal benchmarks covering all 10 pillars, ~2.8-4.5 GPU-h on 1x H200)
+python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --preset flagship --mode full
+
+# Preview all 15 benchmarks in quick mode (dry-run default)
 python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --mode quick --all
 
-# Execute all installed harnesses in full mode
+# Execute the Flagship preset natively for all installed harnesses
 python3 scripts/sv_eval.py run \
   --model naiss-se/hemma-gemma-4-12b-v0.5 \
+  --preset flagship \
   --mode full \
-  --benchmarks euroeval-sv,astrideval,sv-open-data-eval \
   --execute</pre></div>
 <h3>4. Compare Models Side-by-Side</h3>
 <div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py compare reports/base_quick.json reports/hemma_quick.json</pre></div></article>

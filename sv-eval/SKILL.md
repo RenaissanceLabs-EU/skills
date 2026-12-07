@@ -56,14 +56,17 @@ python3 scripts/sv_eval.py quick --mock-oracle
 Dispatches directly to installed upstream harnesses (`euroeval`, `astrideval`, `lm_eval`, `smlb`, `tt-text-judge`, `sv-open-data`) without re-implementing their scoring logic:
 
 ```bash
-# Preview exact commands & check which CLIs are installed (dry-run default)
+# Preview the zero-overlap Flagship suite (6 orthogonal benchmarks covering all 10 pillars, ~2.8-4.5 GPU-h on 1x H200)
+python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --preset flagship --mode full
+
+# Preview all 15 benchmarks in quick mode (dry-run default)
 python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --mode quick --all
 
-# Execute all installed harnesses in full mode
+# Execute the Flagship preset natively for all installed harnesses
 python3 scripts/sv_eval.py run \
   --model naiss-se/hemma-gemma-4-12b-v0.5 \
+  --preset flagship \
   --mode full \
-  --benchmarks euroeval-sv,astrideval,sv-open-data-eval \
   --execute
 ```
 

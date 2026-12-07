@@ -22,6 +22,11 @@ class TestSvEval(unittest.TestCase):
             self.assertIn(b["pillar"], pillar_ids)
             self.assertTrue(b["native_cmd"])
             self.assertTrue(b["quick_cmd"])
+        bench_ids = {b["id"] for b in cat["benchmarks"]}
+        self.assertIn("flagship", cat.get("presets", {}))
+        for pname, pinfo in cat["presets"].items():
+            for bid in pinfo["benchmarks"]:
+                self.assertIn(bid, bench_ids, f"Preset {pname} references unknown benchmark {bid}")
 
     def test_quick_suite_oracle_100pct(self):
         suite = sv_eval.load_json(sv_eval.QUICK_SUITE_PATH)

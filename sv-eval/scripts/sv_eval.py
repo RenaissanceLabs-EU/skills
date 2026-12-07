@@ -370,6 +370,13 @@ def cmd_run(args: argparse.Namespace) -> None:
 
     if args.all:
         selected = list(cat["benchmarks"])
+    elif args.preset:
+        presets = cat.get("presets", {})
+        if args.preset not in presets:
+            raise SystemExit(f"Unknown preset '{args.preset}'. Available: {sorted(presets.keys())}")
+        ids = presets[args.preset]["benchmarks"]
+        selected = [bmap[x] for x in ids]
+        print(f"Preset: {args.preset} — {presets[args.preset]['label']}")
     else:
         ids = [x.strip() for x in args.benchmarks.split(",") if x.strip()]
         missing = [x for x in ids if x not in bmap]
@@ -465,6 +472,7 @@ def main() -> None:
     p_run.add_argument("--model", required=True, help="HF model ID or endpoint model name")
     p_run.add_argument("--mode", choices=["quick", "full"], default="quick")
     p_run.add_argument("--benchmarks", default="euroeval-sv,astrideval,svbench-v2,swedish-medical-benchmark,sv-open-data-eval")
+    p_run.add_argument("--preset", default="", choices=["", "flagship", "core", "medical_public"], help="Named benchmark preset (e.g. flagship = 6 zero-overlap benchmarks)")
     p_run.add_argument("--all", action="store_true", help="Include all 15 benchmarks in catalog")
     p_run.add_argument("--execute", action="store_true", help="Actually execute installed native CLIs (default is dry-run)")
     p_run.add_argument("--out", default="", help="Save campaign plan JSON")
