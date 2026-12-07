@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "count": 15,
+  "count": 16,
   "skills": [
     {
       "name": "astrideval",
@@ -205,6 +205,23 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/nemotron-personas-builder",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/"
+    },
+    {
+      "name": "sv-eval",
+      "title": "`sv-eval` \u2014 Unified Swedish LLM Evaluation Suite",
+      "tagline": "One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (<60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.",
+      "description": "One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars, includes a native zero-dependency 30-probe Quick Mode (<60s) for instant sanity checks on any OpenAI-compatible endpoint, and orchestrates native full or quick runs of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, TT-Text-Judge, and sv-open-data.",
+      "category": "Evaluation & Trust",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/sv_eval.py"
+      ],
+      "tests": [
+        "tests/test_sv_eval.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/sv-eval",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-eval/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/sv-eval/"
     },
     {
       "name": "sv-open-data",

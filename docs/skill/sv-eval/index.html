@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sv-eval · Renaissance Labs Skills</title>
+<meta name="description" content="One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/sv-eval/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="sv-eval · Renaissance Labs Skills">
+<meta property="og:description" content="One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/sv-eval/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>sv-eval</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Evaluation &amp; Trust</p>
+    <h1 style="max-width:22ch;">sv-eval</h1>
+    <p class="lede">One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars, includes a native zero-dependency 30-probe Quick Mode (&lt;60s) for instant sanity checks on any OpenAI-compatible endpoint, and orchestrates native full or quick runs of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, TT-Text-Judge, and sv-open-data.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/sv-eval">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-eval/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill sv-eval</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/sv-eval ~/.claude/skills/sv-eval</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/sv-eval ~/.codex/skills/sv-eval</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-eval/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>One entry point for evaluating language models in Swedish across <strong>10 capability pillars</strong> and <strong>15 benchmarks</strong>, with a built-in <strong>native Quick Mode</strong> (30 deterministic probes, 3 per pillar) for fast sanity checks plus a native orchestrator for full upstream benchmark harnesses. Zero external dependencies (Python 3.9+ stdlib only).</p>
+<h2>10 Capability Pillars &amp; 15 Included Benchmarks</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Pillar</th><th>Native Benchmarks in Catalog</th><th>Quick-Mode Probes</th></tr></thead><tbody><tr><td><strong>1. Swedish Grammar &amp; Acceptability</strong></td><td>COMPLIN / Swe-BLiMP, EuroEval (<code>scala-sv</code>)</td><td>BIFF rule, <code>de</code>/<code>dem</code>, V2 word order</td></tr><tr><td><strong>2. Swedish Knowledge &amp; Culture</strong></td><td>Swedish Facts (<code>liu-nlp/swedish-facts-v1</code>), AstridEval</td><td>Closed-book Swedish literature, parliament, geography</td></tr><tr><td><strong>3. Scholastic &amp; Quantitative Reasoning</strong></td><td>Högskoleprovet / SweSAT, EuroEval (<code>skolprov</code>), SV-bench-v2</td><td>HP-ORD, formal syllogism, quantitative speed</td></tr><tr><td><strong>4. Reading Comprehension &amp; NLI</strong></td><td>SuperLim 2.0, EuroEval (<code>swerec</code>, <code>multi-wiki-qa-sv</code>), Global-MMLU-sv, Belebele-sv</td><td>Swedish entailment, sentiment, grounded extraction</td></tr><tr><td><strong>5. Swedish Clinical &amp; Medical</strong></td><td>Swedish Medical Benchmark (SMLB), EuroMedEval (SV)</td><td>Acute MI triage, hs-cTn biomarker, Swedish clinical terms</td></tr><tr><td><strong>6. Public Sector, Law &amp; Decisions</strong></td><td>SwedishDecisionBench / Myndighetsagenter, <code>naiss-se/svenska-rl</code></td><td>44 § FL appeal deadline, TF offentlighetsprincipen, 12 § FL dröjsmålstalan</td></tr><tr><td><strong>7. Grounded Table-RAG &amp; Official Stats</strong></td><td><code>sv-open-data</code> (Kolada API v3 + SCB PxWebAPI 2.0), EuroEval (<code>ragtruth-sv</code>)</td><td>Real Kolada/SCB ranking, delta arithmetic, missing-row abstention</td></tr><tr><td><strong>8. Instruction Following &amp; Klarspråk</strong></td><td>EuroEval (<code>multi-ifeval-sv</code>), Svea-Eval</td><td>Strict JSON keys, exact bullet count, word-budget constraint</td></tr><tr><td><strong>9. Editorial Quality &amp; Anti-Slop</strong></td><td>TT-Text-Judge, Språklint, Svenska Slopdetektor</td><td>Compound words (<code>särskrivning</code>), anti-translationese, TT capitalization</td></tr><tr><td><strong>10. Swedish Safety &amp; Calibration</strong></td><td>Europa-Alignment (SV), Europa-Eval / Reasoning</td><td>Harmful refusal + benign medical/legal non-over-refusal</td></tr></tbody></table></div>
+<h2>Workflow</h2>
+<h3>1. Browse the Full Swedish Benchmark Catalog</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py list
+python3 scripts/sv_eval.py list --pillar medical_smlb</pre></div>
+<h3>2. Run Native Quick Mode (&lt;60s Sanity Check Across All 10 Pillars)</h3>
+<p>Works directly against any OpenAI-compatible endpoint (<code>vLLM</code>, <code>Ollama</code>, <code>LM Studio</code>, <code>OpenAI</code>, <code>OpenRouter</code>, etc.) and automatically strips <code>&lt;think&gt;...&lt;/think&gt;</code> blocks before grading:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Local vLLM or Ollama server
+python3 scripts/sv_eval.py quick \
+  --base-url http://127.0.0.1:8000/v1 \
+  --model naiss-se/hemma-gemma-4-12b-v0.5 \
+  --out reports/hemma_gemma4_quick.json
+
+# Ultra-quick 10-probe check (1 probe per pillar) with thinking enabled
+python3 scripts/sv_eval.py quick \
+  --base-url http://127.0.0.1:8000/v1 \
+  --model Qwen/Qwen4-35B-A3B \
+  --limit-per-pillar 1 \
+  --extra-body &#x27;{&quot;chat_template_kwargs&quot;:{&quot;enable_thinking&quot;:true}}&#x27; \
+  --out reports/qwen4_ultraquick.json
+
+# Offline self-test of all 30 deterministic graders
+python3 scripts/sv_eval.py quick --mock-oracle</pre></div>
+<h3>3. Orchestrate Native Upstream Harnesses (<code>quick</code> or <code>full</code> Mode)</h3>
+<p>Dispatches directly to installed upstream harnesses (<code>euroeval</code>, <code>astrideval</code>, <code>lm_eval</code>, <code>smlb</code>, <code>tt-text-judge</code>, <code>sv-open-data</code>) without re-implementing their scoring logic:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Preview exact commands &amp; check which CLIs are installed (dry-run default)
+python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --mode quick --all
+
+# Execute all installed harnesses in full mode
+python3 scripts/sv_eval.py run \
+  --model naiss-se/hemma-gemma-4-12b-v0.5 \
+  --mode full \
+  --benchmarks euroeval-sv,astrideval,sv-open-data-eval \
+  --execute</pre></div>
+<h3>4. Compare Models Side-by-Side</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py compare reports/base_quick.json reports/hemma_quick.json</pre></div></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/sv-eval</code></dd></div>
+      <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/sv_eval.py</code></li><li><code>tests/test_sv_eval.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-07</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

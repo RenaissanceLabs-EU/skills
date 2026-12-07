@@ -34,6 +34,7 @@ CATEGORY = {
     "tt-text-judge": ("Evaluation & Trust", "trust"),
     "nemotron-personas-builder": ("Data & Hub", "data"),
     "sv-open-data": ("Data & Hub", "data"),
+    "sv-eval": ("Evaluation & Trust", "trust"),
 }
 
 TAGLINE = {
@@ -51,6 +52,7 @@ TAGLINE = {
     "tt-text-judge": "Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.",
     "nemotron-personas-builder": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
     "sv-open-data": "Fetch live Swedish municipal & national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.",
+    "sv-eval": "One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (<60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.",
 }
 
 
