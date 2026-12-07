@@ -1,0 +1,5 @@
+{
+  "_note": "Pronunciation fixes, per language. Replaces whole words in what is SPOKEN, never in the caption. Check the result with tools/qa_stt.py.",
+  "en": { "AI": "A I", "LLM": "L L M" },
+  "sv": { "AI": "A I" }
+}

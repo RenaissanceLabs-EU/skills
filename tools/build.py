@@ -35,6 +35,7 @@ CATEGORY = {
     "nemotron-personas-builder": ("Data & Hub", "data"),
     "sv-open-data": ("Data & Hub", "data"),
     "sv-eval": ("Evaluation & Trust", "trust"),
+    "explainer-video": ("Media & Teaching", "media"),
 }
 
 TAGLINE = {
@@ -50,6 +51,7 @@ TAGLINE = {
     "lora-subspace": "Measure weight-delta subspace convergence and layer localization across independent LoRA adapters of a base model.",
     "language-probe": "Zero-GPU tokenizer fertility, parity, and range-fetched embedding-row probe across languages for any Hugging Face model.",
     "tt-text-judge": "Traceable LLM-as-judge evaluator for Swedish text against the 30 writing rules of TT-språket — weighted rubric, verbatim evidence checks, multi-run ensembles, and human calibration.",
+    "explainer-video": "Make narrated explainer videos in code, in English or Swedish: a script, a voice that writes sentence timings, Remotion scenes cued from them, and a captioned 1080p mp4.",
     "nemotron-personas-builder": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
     "sv-open-data": "Fetch live Swedish municipal & national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.",
     "sv-eval": "One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (<60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.",

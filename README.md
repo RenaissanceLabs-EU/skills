@@ -21,6 +21,7 @@ with instructions for the agent, plus any scripts it needs.
 | [tt-text-judge](tt-text-judge/) | Traceable LLM-as-judge evaluator for Swedish text quality against the 30 editorial writing rules of [TT-språket](https://tt-spraket.tt.se/category/skrivregler/): deterministic 0–100 score across six weighted dimensions, regex preflight hints, verbatim evidence verification, 2–5 run ensembles, and human calibration (MAE, RMSE, bias, Pearson *r*). |
 | [sv-open-data](sv-open-data/) | Zero-dependency clients for Kolada API v3 (290 Swedish municipalities, 21 regions, ~6,000 KPIs) and SCB PxWebAPI 2.0 (CC0) plus a dataset builder that generates 100% Python-verified Swedish SFT, GRPO/RLVR, and grounded table-RAG datasets with provenance and QC reports. |
 | [sv-eval](sv-eval/) | One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars (EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, SweSAT/HP, COMPLIN/Swe-BLiMP, SwedishDecisionBench, TT-Text-Judge, Europa-Alignment, `sv-open-data`), with a built-in zero-dependency 30-probe Quick Mode (<60s) and native full/quick harness orchestration. |
+| [explainer-video](explainer-video/) | Narrated explainer videos made entirely in code, in English or Swedish: `script.json` holds the narration, a voice (local Kokoro or Supertonic, macOS `say`, or ElevenLabs) reads it and writes the start and end of every sentence, and React/SVG scenes in Remotion are cued from those timings. Ships a tested starter project, review stills, a speech-recognition check of the voice, a memory-guarded render, `.srt` captions and chapters. |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
@@ -30,7 +31,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge sv-open-data sv-eval; do
+for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge sv-open-data sv-eval metabench explainer-video; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```

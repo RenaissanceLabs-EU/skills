@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-07",
-  "count": 16,
+  "count": 17,
   "skills": [
     {
       "name": "astrideval",
@@ -57,6 +57,21 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/dataset-quality",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/dataset-quality/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/dataset-quality/"
+    },
+    {
+      "name": "explainer-video",
+      "title": "Explainer video (`explainer-video`)",
+      "tagline": "Make narrated explainer videos in code, in English or Swedish: a script, a voice that writes sentence timings, Remotion scenes cued from them, and a captioned 1080p mp4.",
+      "description": "Make narrated explainer videos entirely in code, in English or Swedish. One script.json holds the narration; a voice (local Kokoro or Supertonic, macOS say, or ElevenLabs) reads it and writes the exact start and end of every sentence; React/SVG scenes in Remotion are cued from those timings and rendered to a captioned 1080p mp4 with .srt and chapters. Use when asked for an explainer, lesson, essay film or teaching video with voice-over and animated visuals, or to change the narration, voice or pictures of one made this way.",
+      "category": "Media & Teaching",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/new_video.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/explainer-video",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/explainer-video/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/explainer-video/"
     },
     {
       "name": "grader-audit",

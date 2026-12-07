@@ -1,0 +1,7 @@
+node_modules/
+out/
+audio/
+public/audio/
+.env
+__pycache__/
+.DS_Store

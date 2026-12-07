@@ -1,0 +1,24 @@
+{
+  "id": "demo",
+  "title": "How this video was made",
+  "lang": "en",
+  "public": false,
+  "sources": [],
+  "scenes": [
+    { "id": "hook", "chapter": "A video from a text file", "say": [
+      "This video was never filmed. Nobody recorded a screen, and nobody opened a video editor.",
+      "Every frame is drawn by code, and the code follows the voice."
+    ]},
+    { "id": "pipeline", "chapter": "How it works", "say": [
+      "It starts with a script. One text file, with every line the narrator will say.",
+      "A voice reads each line, and the exact start and end of every sentence is written down.",
+      "The pictures read those timings. So when the voice says a word, the picture for it is already on its way in.",
+      "Then every frame is rendered, and the sound is mixed in."
+    ]},
+    { "id": "close", "chapter": "Change a line, render again", "hold": 3, "say": [
+      "Change one sentence, build the voice again, and the whole film moves to fit.",
+      { "text": "", "pause": 1.5 },
+      "That is the whole method."
+    ]}
+  ]
+}

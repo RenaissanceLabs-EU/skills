@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>explainer-video · Renaissance Labs Skills</title>
+<meta name="description" content="Make narrated explainer videos in code, in English or Swedish: a script, a voice that writes sentence timings, Remotion scenes cued from them, and a captioned 1080p mp4.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/explainer-video/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="explainer-video · Renaissance Labs Skills">
+<meta property="og:description" content="Make narrated explainer videos in code, in English or Swedish: a script, a voice that writes sentence timings, Remotion scenes cued from them, and a captioned 1080p mp4.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/explainer-video/">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>explainer-video</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Media &amp; Teaching</p>
+    <h1 style="max-width:22ch;">explainer-video</h1>
+    <p class="lede">Make narrated explainer videos entirely in code, in English or Swedish. One script.json holds the narration; a voice (local Kokoro or Supertonic, macOS say, or ElevenLabs) reads it and writes the exact start and end of every sentence; React/SVG scenes in Remotion are cued from those timings and rendered to a captioned 1080p mp4 with .srt and chapters. Use when asked for an explainer, lesson, essay film or teaching video with voice-over and animated visuals, or to change the narration, voice or pictures of one made this way.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/explainer-video">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/explainer-video/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill explainer-video</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/explainer-video ~/.claude/skills/explainer-video</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/explainer-video ~/.codex/skills/explainer-video</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/explainer-video/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>How Renaissance Labs makes its films: about thirty so far, from 4 to 18 minutes, on how language models are trained, on psychology, and Swedish school lessons. Nothing is filmed and no video editor is opened. The narration is a text file, a voice reads it, and every picture is a React component that knows when each sentence starts. Change a sentence, build the voice again, and the film moves to fit.</p>
+<h2>Quickstart</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/new_video.py ~/videos/my-film --id my-film --title &quot;My film&quot; --keep-demo
+cd ~/videos/my-film &amp;&amp; npm install
+python3 tools/build.py                    # draft timings from word count, no audio yet
+node tools/stills.mjs                     # one PNG per narration line in out/stills/
+python3 tools/build.py --provider say     # draft voice (macOS), real timings
+python3 tools/render.py                   # out/my-film.mp4, behind a memory guard</pre></div>
+<p><code>--keep-demo</code> keeps a three-scene, 50-second film about this method as a worked example. Without it you get a starter script whose scenes show as plain text until you draw them. Add <code>--lang sv</code> for Swedish.</p>
+<p>Requirements: Node 18+, Python 3.9+, ffmpeg. The Python tools use the standard library only. The first still or render downloads Remotion&#x27;s headless Chrome (about 85 MB). Local voices need a <a href="https://github.com/BirgerMoell/voice-agent">voice-agent</a> environment, see Voice.</p>
+<h2>How it fits together</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="text">script.json ──► tools/build.py (voice) ──► public/audio/&lt;scene&gt;.wav + src/generated/timings.json
+                                                        │
+src/scenes.tsx (one React component per scene) ◄────────┘  cued by narration line
+        │
+        ├─► tools/stills.mjs ──► out/stills/*.png     look before rendering
+        └─► tools/render.py  ──► out/&lt;id&gt;.mp4, plus out/&lt;id&gt;.srt and out/&lt;id&gt;.chapters.txt</pre></div>
+<div class="twrap"><table class="t"><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>script.json</code></td><td>The source: scenes in order, each with the lines the narrator says</td></tr><tr><td><code>lexicon.json</code></td><td>Pronunciation fixes per language (spoken text only, captions unchanged)</td></tr><tr><td><code>tools/build.py</code></td><td>Voice, per-line cache, timings, captions, chapters</td></tr><tr><td><code>src/kit.tsx</code></td><td>Timing hooks and building blocks: <code>useScene</code>, <code>Reveal</code>, <code>Phase</code>, <code>Words</code>, <code>Stage</code></td></tr><tr><td><code>src/scenes.tsx</code></td><td>The pictures. One component per scene id</td></tr><tr><td><code>src/Background.tsx</code></td><td>One slow-changing background for the whole film</td></tr><tr><td><code>tools/stills.mjs</code>, <code>tools/sheet.py</code></td><td>Review stills and a contact sheet per scene</td></tr><tr><td><code>tools/qa_stt.py</code></td><td>Speech recognition listens to the voice and compares with the script</td></tr><tr><td><code>tools/pad.py</code></td><td>Optional quiet ambient pad under the narration</td></tr><tr><td><code>tools/render.py</code></td><td>Render with a memory guard</td></tr></tbody></table></div>
+<h2>Workflow</h2>
+<h3>1. Research first, in <code>research/DOSSIER.md</code></h3>
+<p>Before any narration, write down what the film will claim and where each claim comes from. Split it in two lists, as every earlier film does:</p>
+<ul>
+<li><strong>Verified</strong>: findings checked against the source (paper abstract, documentation, model card), with author and year, and how strongly the film may state them (&quot;tended to&quot;, &quot;in one study&quot;).</li>
+<li><strong>Framing, not findings</strong>: the film&#x27;s own metaphors, illustrations and encouragement.</li>
+</ul>
+<p>A number that is not in the dossier does not go in the narration. A chart that is not drawn from data is labelled &quot;schematic&quot; or &quot;illustrative&quot; on screen.</p>
+<h3>2. Write the script for the ear</h3>
+<p><code>script.json</code>:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="json">{
+  &quot;id&quot;: &quot;my-film&quot;, &quot;title&quot;: &quot;My film&quot;, &quot;lang&quot;: &quot;en&quot;, &quot;public&quot;: false,
+  &quot;scenes&quot;: [
+    { &quot;id&quot;: &quot;hook&quot;, &quot;chapter&quot;: &quot;11:47 pm&quot;, &quot;say&quot;: [
+      &quot;It is eleven forty seven at night. You are scrolling, half asleep.&quot;,
+      { &quot;text&quot;: &quot;Envy is precise.&quot;, &quot;say&quot;: &quot;Envy is pre-cise.&quot;, &quot;pause&quot;: 0.6 },
+      { &quot;text&quot;: &quot;&quot;, &quot;pause&quot;: 3 }
+    ], &quot;hold&quot;: 4 }
+  ]
+}</pre></div>
+<ul>
+<li>A line is a string, or an object with <code>text</code> (also the caption), optional <code>say</code> (what is spoken instead), <code>pause</code> (extra seconds after it) and <code>lang</code> (a line in another language).</li>
+<li>An empty <code>text</code> with <code>pause</code> is a silent beat: think time, or room for a picture to land.</li>
+<li><code>chapter</code> starts a chapter at that scene. <code>hold</code> keeps the last picture for extra seconds.</li>
+<li><code>public</code> must be <code>true</code> before any hosted voice is allowed to see the text.</li>
+<li>Scene ids are lowercase with hyphens. They name the audio file and the component.</li>
+</ul>
+<p>Writing rules that the films follow:</p>
+<ul>
+<li><strong>Open on a moment, not a greeting.</strong> A time, a place, something the viewer has felt. No &quot;in this video we will&quot;.</li>
+<li><strong>One idea per scene, 5 to 12 scenes.</strong> A scene is 20 to 60 seconds. Most films are 6 to 13 minutes.</li>
+<li><strong>Short sentences, one fact each.</strong> Each line is one breath, usually under 200 characters, because each line is also one caption and one cue for the picture.</li>
+<li><strong>Write numbers the way they are said</strong> (&quot;eleven forty seven&quot;, &quot;nine billion&quot;), and put the digits on screen.</li>
+<li><strong>Practical before academic.</strong> Say what the viewer can do with it. One study, named plainly, is worth more than five cited in passing.</li>
+<li><strong>End on something to do or to remember</strong>, then a short sources scene.</li>
+<li>Swedish films are written in Swedish from the start, not translated line by line.</li>
+</ul>
+<h3>3. Draft timings, then draw the scenes</h3>
+<p><code>python3 tools/build.py</code> with no provider estimates line lengths from word count, so pictures can be built before any voice exists. Then write one component per scene in <code>src/scenes.tsx</code> and register it in <code>SCENES</code>. A scene that is not registered yet renders as plain text, so the film is always watchable from start to end.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="tsx">const IdeaInner: React.FC = () =&gt; {
+  const { p, frac, text } = useScene();
+  return (
+    &lt;&gt;
+      &lt;Phase from={0} to={1}&gt;                        {/* on screen during lines 0 and 1 */}
+        &lt;Stage&gt;
+          &lt;Words text={text(0)} line={0} size={76} /&gt;
+          &lt;Reveal line={1} off={12}&gt;&lt;Kicker&gt;appears 12 frames into line 1&lt;/Kicker&gt;&lt;/Reveal&gt;
+        &lt;/Stage&gt;
+      &lt;/Phase&gt;
+      &lt;Phase from={2} to={2}&gt;
+        &lt;svg width={W} height={900}&gt;&lt;circle cx={960} cy={450} r={200 * p(2, 30)} fill={C.gold} /&gt;&lt;/svg&gt;
+      &lt;/Phase&gt;
+    &lt;/&gt;
+  );
+};
+export const SCENES = { idea: withScene(&quot;idea&quot;, IdeaInner) };</pre></div>
+<div class="twrap"><table class="t"><thead><tr><th>From <code>useScene()</code></th><th>Meaning</th></tr></thead><tbody><tr><td><code>p(i, d, off)</code></td><td>0 to 1, eased, starting <code>off</code> frames after line <code>i</code> begins and lasting <code>d</code> frames</td></tr><tr><td><code>frac(i)</code></td><td>0 to 1, linear, across line <code>i</code>: cue something on a word with <code>frac(2) &gt; 0.6</code></td></tr><tr><td><code>at(i)</code></td><td>frames since line <code>i</code> began</td></tr><tr><td><code>active</code></td><td>index of the line being spoken</td></tr><tr><td><code>text(i)</code></td><td>the narration text of line <code>i</code>, for on-screen words that should match the voice</td></tr></tbody></table></div>
+<p>Rules for pictures, each learned from a film that broke it:</p>
+<ul>
+<li><strong>Hooks need the scene wrapper.</strong> Call <code>useScene()</code> only inside <code>withScene(id, Inner)</code>; outside it there is no timing context.</li>
+<li><strong>Cue by line, never by absolute frame.</strong> A new voice changes every length; line cues survive.</li>
+<li><strong>A reveal offset must be shorter than its line.</strong> <code>off</code> is in frames at 30 fps. If the line lasts 60 frames and <code>off</code> is 90, the element never shows. Line lengths are in <code>timings.json</code>.</li>
+<li><strong>Keep content above y = 900</strong> (<code>SAFE_BOTTOM</code>, <code>Stage</code> does it for you). Captions own the band below.</li>
+<li><strong>Show less than the voice says.</strong> A few large words, a diagram that builds, one number. Text under about 30 px is unreadable on a phone.</li>
+<li><strong>One background for the whole film</strong> that changes slowly from first frame to last (night to dawn, an ember growing warmer). It is what makes ten scenes feel like one piece.</li>
+<li>**No <code>Math.random()</code>.** Use <code>rng(seed)</code> from the kit, or frames differ between render workers.</li>
+<li><strong>Draw with SVG and CSS.</strong> No stock footage, no downloaded images, no logos you do not own.</li>
+</ul>
+<p>Pronunciation goes in the script, not the picture: <code>say</code> for one line, <code>lexicon.json</code> for a name or acronym that recurs.</p>
+<h3>4. Look at every scene</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">node tools/stills.mjs                # all scenes; add scene ids to redo only those
+python3 tools/sheet.py hook          # out/stills/sheet-hook.png: the scene at a glance
+npm run studio                       # live preview with sound; compositions Film and s-&lt;scene&gt;</pre></div>
+<p>Open the stills and actually look: text overflow, something under the caption band, an element that never appeared, a scene that is empty for ten seconds. <code>--both</code> adds a still early in each line to show what is on screen as the line begins.</p>
+<h3>5. Build the real voice, then listen with a machine</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 tools/build.py --provider kokoro           # see Voice
+$VOICE_PY tools/qa_stt.py                          # SAID / HEARD per line, lines under 80 % flagged
+python3 tools/build.py --provider kokoro --only hook close    # after editing those scenes</pre></div>
+<p>Timings are rewritten from the real audio, so run the stills again for any scene with tight cues. A low score from <code>qa_stt.py</code> means &quot;listen to this line&quot;, not &quot;this line is wrong&quot;: the recogniser also trips on names and numbers. Fix with <code>say</code> or the lexicon. Supertonic differs from run to run, so <code>--only &lt;scene&gt; --force</code> simply tries again.</p>
+<p>Optional: <code>$VOICE_PY tools/pad.py</code>, then build again with the same provider, puts a very quiet ambient chord under the whole film (volume 0.1). Delete <code>public/audio/pad.wav</code> to remove it.</p>
+<h3>6. Render and hand over</h3>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 tools/render.py                    # out/&lt;id&gt;.mp4
+python3 tools/render.py --scene hook       # one scene as its own clip</pre></div>
+<p>Hand over the mp4, <code>out/&lt;id&gt;.srt</code> (captions are also burned in), <code>out/&lt;id&gt;.chapters.txt</code>, and <code>research/YOUTUBE_DESCRIPTION.md</code>: two or three title options, a short description, the chapter list, and the sources from the dossier. Chapters come from the narration timing; say so, and check them against the final render before publishing.</p>
+<h2>Voice</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Provider</th><th>Language</th><th>What it is</th><th>Use for</th></tr></thead><tbody><tr><td><code>estimate</code></td><td>any</td><td>No audio; lengths from word count</td><td>Building scenes. Default</td></tr><tr><td><code>say</code></td><td>en, sv</td><td>macOS built-in voices (Samantha, Alva)</td><td>Drafts and reviews. Nothing to install</td></tr><tr><td><code>kokoro</code></td><td>en</td><td>Local Kokoro, voice <code>af_heart</code>, speed 0.95</td><td>Final English narration. Used for nearly all English films</td></tr><tr><td><code>supertonic</code></td><td>sv, en</td><td>Local Supertonic, voices F1 to F5 and M1 to M5</td><td>Swedish without a hosted service. Understandable, not natural</td></tr><tr><td><code>eleven</code></td><td>sv, en</td><td>ElevenLabs <code>eleven_multilingual_v2</code></td><td>Final Swedish narration. Costs credits per character</td></tr></tbody></table></div>
+<p>Local voices run through <code>$VOICE_PY</code>, the Python of a <a href="https://github.com/BirgerMoell/voice-agent">voice-agent</a> environment:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">git clone https://github.com/BirgerMoell/voice-agent &amp;&amp; cd voice-agent
+python3.12 -m venv .venv &amp;&amp; .venv/bin/pip install -e .          # brings Kokoro, Supertonic and Parakeet
+.venv/bin/pip install soundfile numpy spacy &amp;&amp; .venv/bin/python -m spacy download en_core_web_sm
+export VOICE_PY=$PWD/.venv/bin/python</pre></div>
+<p>ElevenLabs reads <code>ELEVENLABS_API_KEY</code> and <code>ELEVEN_VOICE_ID</code> from a git-ignored <code>.env</code> in the project. A Swedish lesson of five to six minutes is about 2,300 to 3,300 characters.</p>
+<p>What we learned about Swedish:</p>
+<ul>
+<li>ElevenLabs with a native Swedish voice scored 94 to 99 % word match in speech recognition. Send the whole line in one request; the model handles a switch to English mid-sentence better than when single words are sent separately. English words inside Swedish sentences are still sometimes pronounced the Swedish way: listen to those lines.</li>
+<li>Supertonic stumbles on some words (*täljare* needed a lexicon entry). Run <code>qa_stt.py</code> every time.</li>
+<li>No machine voice has been checked by a person until a person has listened. Before a Swedish film is published, a native speaker listens to all of it.</li>
+<li>A human recording fits the same pipeline: the cache in <code>audio/</code> is one wav per line.</li>
+</ul>
+<p>Every provider&#x27;s output is trimmed of leading and trailing silence and levelled with ffmpeg (<code>loudnorm</code>), so pauses come only from the script: 0.9 s before a scene&#x27;s first line, 0.85 s after a sentence, 0.4 s after a clause, 0.8 s at the end, plus any <code>pause</code> and <code>hold</code>.</p>
+<h2>Rules</h2>
+<p><strong>Memory.</strong> An unguarded render once froze the laptop it ran on. Use <code>tools/render.py</code>, not <code>npx remotion render</code>:</p>
+<ul>
+<li>It refuses to start under 25 % free memory or while another render runs.</li>
+<li>Concurrency is 4 by default; up to 6 is allowed, more needs <code>--force</code> and the user&#x27;s say-so.</li>
+<li>A watchdog checks every 10 seconds and kills the render under 12 % free (<code>out/render_guard.log</code>).</li>
+<li>One render at a time, in the background for anything over a couple of minutes. Kokoro, Supertonic and <code>qa_stt.py</code> each load a model: check free memory first and never run them during a render.</li>
+</ul>
+<p><strong>Data.</strong> Text sent to <code>eleven</code> leaves the machine, so <code>build.py</code> refuses it unless <code>script.json</code> has <code>&quot;public&quot;: true</code>. Never commit <code>.env</code>. Audio, <code>out/</code> and <code>node_modules/</code> stay out of git (the template&#x27;s <code>.gitignore</code> does this); the repository holds source only.</p>
+<p><strong>Honesty.</strong> Keep the counterweights the dossier found: replication caveats, modest effect sizes, &quot;this is not therapy&quot;. A film about people&#x27;s inner lives is reviewed by someone qualified before it is published.</p>
+<p><strong>Publishing.</strong> Rendering is local. Uploading anywhere is the user&#x27;s decision; ask first.</p>
+<h2>Lesson series instead of one film</h2>
+<p>For a series with a fixed look (school lessons, course modules), the same timing idea is driven by data instead of hand-written scenes. That is how the Swedish curriculum lessons were made:</p>
+<ul>
+<li>Each lesson is a JSON file. A scene names a <code>visual</code> type (<code>title</code>, <code>cards</code>, <code>compare</code>, <code>table</code>, <code>quiz</code>, <code>checklist</code>, <code>equation</code> ...) and its fields; every line has a <code>step</code>, and each element of the visual appears when its step is reached. A new visual type is one React component plus one registry entry.</li>
+<li>Each segment renders as its own one-minute clip as well as part of the whole lesson, in 16:9 and 9:16. Sizes are relative to the short side, and vertical captions sit above the bottom 20 % that phone apps cover.</li>
+<li>Every clip has the same shape: a title card that says how long it is, a &quot;your turn&quot; question with silent think time and no score, a friendly ending. For students under pressure, predictable and calm matters more than clever.</li>
+</ul>
+<p>This template does not ship that variant. Build it on the same <code>build.py</code> timings when a series needs it; do not bend one-off films into a fixed set of visual types.</p>
+<h2>Before saying it is done</h2>
+<ul>
+<li>Every claim in the narration is in <code>research/DOSSIER.md</code> with its source, or listed as framing.</li>
+<li><code>npm run typecheck</code> passes and stills for every scene were looked at after the last change.</li>
+<li>The final render used a real voice (its summary shows <code>&quot;audio&quot;: true</code>), and <code>qa_stt.py</code> was run on it; flagged lines were listened to or fixed.</li>
+<li>One frame from the mp4 was checked: <code>ffmpeg -ss 30 -i out/&lt;id&gt;.mp4 -frames:v 1 out/frame.png</code>.</li>
+<li>The report says which voice was used, what a person has and has not reviewed, and where the files are.</li>
+</ul>
+<h2>Status</h2>
+<p>Checked on macOS (Apple Silicon, Node 18.20, Python 3.9.6) on 2026-12-07: <code>new_video.py</code> with and without <code>--keep-demo</code>, typecheck, stills and contact sheets, <code>build.py</code> with <code>estimate</code>, <code>say</code> (English and Swedish), <code>kokoro</code> (English) and <code>supertonic</code> (Swedish), <code>pad.py</code>, <code>qa_stt.py</code>, and a full render of the demo (50.8 s of 1080p video with sound in 31 s at concurrency 4). Not run: the <code>eleven</code> provider in this template (only its refusal without <code>&quot;public&quot;: true</code>; the request code follows the Swedish lessons&#x27; builder), Linux, and Windows. Fonts are system fonts (Iowan Old Style, San Francisco), so a render on another system will look different until you choose fonts available there. There is no 9:16 output.</p></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/explainer-video</code></dd></div>
+      <div><dt>Category</dt><dd>Media &amp; Teaching</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/new_video.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-07</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>
