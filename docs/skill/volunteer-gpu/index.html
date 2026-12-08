@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>volunteer-gpu · Renaissance Labs Skills</title>
-<meta name="description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI benchmarks and open science, with a complete active recipe for Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker, hard GPU-hour budget caps, and an isolation audit CLI.">
+<meta name="description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
 <link rel="canonical" href="https://skills.renaissancelabs.eu/skill/volunteer-gpu/">
 <meta property="og:site_name" content="Renaissance Labs · Skills">
 <meta property="og:title" content="volunteer-gpu · Renaissance Labs Skills">
-<meta property="og:description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI benchmarks and open science, with a complete active recipe for Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker, hard GPU-hour budget caps, and an isolation audit CLI.">
+<meta property="og:description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skills.renaissancelabs.eu/skill/volunteer-gpu/">
 <link rel="icon" href="/assets/favicon.png">
@@ -36,7 +36,7 @@
   <header class="hero" style="padding-top:16px;padding-bottom:18px;">
     <p class="eyebrow">Compute &amp; Community</p>
     <h1 style="max-width:22ch;">volunteer-gpu</h1>
-    <p class="lede">Donate idle GPU compute (workstations, cloud VMs, or SLURM/Apptainer HPC clusters) to open AI benchmarks and open science. Includes a complete, battle-tested active path for the EuroEval Volunteer Worker (Docker and rootless Apptainer + SLURM with hard GPU-hour budget caps and strict container isolation), a catalog of open-science GPU volunteer initiatives (Folding@home, BOINC, AI Horde, Petals, and open benchmark PR donations), and a zero-dependency helper CLI for humans and agents.</p>
+    <p class="lede">Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/volunteer-gpu">View on GitHub</a>
       <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/volunteer-gpu/SKILL.md">Raw SKILL.md</a>
@@ -57,9 +57,9 @@ ln -s ~/.renaissance-skills/volunteer-gpu ~/.codex/skills/volunteer-gpu</pre></d
   <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/volunteer-gpu/SKILL.md</pre></div></div>
 </div>
   <div class="detail-grid">
-    <article class="prose"><p>Donate idle GPU hours — from a single lab workstation or cloud VM to a national SLURM HPC cluster — to open AI evaluation and open science, with <strong>hard budget caps</strong>, <strong>strict container isolation</strong>, and <strong>clear step-by-step paths for both humans and coding agents</strong>.</p>
+    <article class="prose"><p>Donate idle GPU hours — from a single lab workstation or cloud VM to a national SLURM HPC cluster — to open AI evaluation, with <strong>hard budget caps</strong>, <strong>strict container isolation</strong>, and <strong>clear step-by-step paths for both humans and coding agents</strong>.</p>
 <h2>Quickstart</h2>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># 1. List available volunteer GPU initiatives and active recipes
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># 1. List active volunteer GPU paths
 python3 scripts/volunteer_gpu.py list
 
 # 2. Plan a hard-capped GPU-hour donation and inspect local GPU/container tools
@@ -79,8 +79,8 @@ python3 scripts/volunteer_gpu.py init-euroeval \
 
 # 5. Audit any volunteer worker script for isolation &amp; budget-cap hygiene
 python3 scripts/volunteer_gpu.py verify-isolation --script ./euroeval-worker/slurm_euroeval_volunteer_worker.sh</pre></div>
-<h2>Catalog of Volunteer GPU Initiatives</h2>
-<div class="twrap"><table class="t"><thead><tr><th>Initiative</th><th>Domain</th><th>Status in This Skill</th><th>Supported Hardware</th><th>Typical Runtime</th><th>Entry Point</th></tr></thead><tbody><tr><td><strong><a href="https://euroeval.com">EuroEval Volunteer Worker</a></strong></td><td>Open European LLM evaluation (20+ languages)</td><td><strong>Active Recipe (Docker + SLURM/Apptainer)</strong></td><td>NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090)</td><td>Docker or Apptainer/Singularity</td><td><code>ghcr.io/euroeval/euroeval-worker:latest</code></td></tr><tr><td><strong><a href="https://foldingathome.org">Folding@home</a></strong></td><td>Protein folding &amp; biomedical simulation</td><td>External Guide</td><td>NVIDIA, AMD, Apple Silicon, CPU</td><td>Native <code>fah-client</code> or Docker</td><td><code>foldingathome.org/start-folding/</code></td></tr><tr><td><strong><a href="https://boinc.berkeley.edu">BOINC</a></strong> (Einstein@Home, GPUGRID, MilkyWay@home, PrimeGrid)</td><td>Astrophysics, molecular dynamics, math</td><td>External Guide</td><td>NVIDIA, AMD, OpenCL, CPU</td><td>Native <code>boinc-client</code> or Docker</td><td><code>boinc.berkeley.edu</code></td></tr><tr><td><strong><a href="https://aihorde.net">AI Horde</a></strong></td><td>Open-weight image &amp; LLM inference for community tools</td><td>External Guide</td><td>NVIDIA / ROCm (8–80 GB VRAM)</td><td>Docker / <code>horde-worker-reGen</code></td><td><code>aihorde.net</code></td></tr><tr><td><strong><a href="https://petals.dev">Petals</a></strong></td><td>Distributed open-weight LLM swarm hosting</td><td>External Guide</td><td>NVIDIA GPU (≥16 GB VRAM)</td><td>Python / Docker (<code>petals</code>)</td><td><code>petals.dev</code></td></tr><tr><td><strong>Open Benchmark PR Donations</strong> (<a href="https://github.com/embeddings-benchmark/results">MTEB</a>, <a href="https://github.com/EuroEval/EuroEval">EuroEval</a>)</td><td>Run official suites locally and submit verified JSONL/JSON PRs</td><td>Workflow Guide</td><td>Any CUDA / ROCm / Apple Silicon GPU</td><td><code>mteb</code>, <code>euroeval</code>, <code>sv-eval</code></td><td>Official benchmark GitHub repos</td></tr></tbody></table></div>
+<h2>Active Paths</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Initiative</th><th>Domain</th><th>Supported Hardware</th><th>Runtimes</th><th>Entry Point</th></tr></thead><tbody><tr><td><strong><a href="https://euroeval.com">EuroEval Volunteer Worker</a></strong></td><td>Open European LLM evaluation (20+ languages)</td><td>NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090)</td><td>Docker or Apptainer/Singularity + SLURM</td><td><code>ghcr.io/euroeval/euroeval-worker:latest</code></td></tr></tbody></table></div>
 <h2>Active Path 1: EuroEval Volunteer Worker</h2>
 <p><a href="https://euroeval.com">EuroEval</a> — created and maintained by <strong>Dan Saattrup Nielsen</strong> — is the flagship open evaluation benchmark and leaderboard for European language models across 20+ languages. Maintaining fair, reproducible, open evaluations across dozens of languages and newly released models takes substantial GPU compute; Dan built the community <code>euroeval-worker</code> infrastructure so researchers, labs, and HPC centers can donate idle GPU hours to help clear the evaluation queue. Each volunteer worker leases one benchmark task at a time from the EuroEval broker, runs it locally in an isolated container, and uploads only the evaluation metrics.</p>
 <h3>Agent vs. Human Responsibilities</h3>
@@ -149,7 +149,7 @@ docker run --rm -it \
   --server https://api.euroeval.com/api/worker \
   --state-dir /cache --once
 
-# 2. Run headless with GPU access (add timeout or stop container when your budget is reached)
+# 2. Run headless with GPU access (stop the container when your budget is reached)
 docker run -d --name euroeval-volunteer --gpus all \
   --restart unless-stopped \
   -v &quot;$PWD/euroeval-cache:/cache&quot; \
@@ -176,16 +176,7 @@ docker run -d --name euroeval-volunteer --gpus all \
 <li><strong>Job &amp; GPU isolation (SLURM cgroups):</strong> The container runs as your unprivileged user inside SLURM&#x27;s cgroup/GPU allocation (<code>CUDA_VISIBLE_DEVICES</code>). It cannot inspect, signal, or access GPUs belonging to other cluster jobs.</li>
 <li>**Hard budget cap (<code>--time</code> + chained waves):** SLURM enforces walltime termination, guaranteeing donated compute never exceeds your chosen GPU-hour cap.</li>
 </ul>
-<p>Run <code>python3 scripts/volunteer_gpu.py verify-isolation --script &lt;your_script&gt;</code> before submitting to verify all isolation and cap checks pass.</p>
-<h2>Other Volunteer GPU Paths (Quick Reference)</h2>
-<h3>Folding@home (Biomedical &amp; Protein Dynamics)</h3>
-<p>Best for consumer GPUs, Apple Silicon, or idle workstations with intermittent uptime. Runs via <code>fah-client</code> or Docker (<code>ghcr.io/foldingathome/fah-client</code>) with configurable power/GPU limits (<code>low</code> / <code>medium</code> / <code>full</code>) and team attribution.</p>
-<h3>BOINC (Astronomy, Physics &amp; Math)</h3>
-<p>Best for long-running background donations where you want to split compute across multiple open-science projects (e.g., Einstein@Home, GPUGRID, MilkyWay@home, PrimeGrid) using percentage resource shares and schedule windows.</p>
-<h3>AI Horde &amp; Petals (Open-Weight Community Inference)</h3>
-<p>Best for researchers with 16–80 GB GPUs who want to serve open-weight LLMs or diffusion models to community tools and open benchmarks without managing their own public API gateway.</p>
-<h3>Direct Open-Benchmark PR Donations (MTEB / EuroEval)</h3>
-<p>When a benchmark has no volunteer worker daemon (such as <a href="https://github.com/embeddings-benchmark/results">MTEB</a>), you can still donate GPU hours by running the official harness on newly released open-weight models and opening a verified results PR with sanitized metadata and harness versions.</p></article>
+<p>Run <code>python3 scripts/volunteer_gpu.py verify-isolation --script &lt;your_script&gt;</code> before submitting to verify all isolation and cap checks pass.</p></article>
     <aside class="side"><dl>
       <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/volunteer-gpu</code></dd></div>
       <div><dt>Category</dt><dd>Compute &amp; Community</dd></div>
