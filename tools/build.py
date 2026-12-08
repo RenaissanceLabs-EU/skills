@@ -436,8 +436,23 @@ JS = """(function () {
 MOON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>'
 
 
-def shell(path, title, desc, body, current="home", ver="1"):
+def shell(path, title, desc, body, current="home", ver="1", og_image=None, og_alt=None):
     url = SITE + path
+    img_tags = ""
+    if og_image:
+        img_url = og_image if og_image.startswith("http") else (SITE + og_image)
+        alt_txt = og_alt or title
+        img_tags = f"""
+<meta property="og:image" content="{e(img_url)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(alt_txt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(img_url)}">
+<meta name="twitter:image:alt" content="{e(alt_txt)}">"""
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -451,6 +466,7 @@ def shell(path, title, desc, body, current="home", ver="1"):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">{img_tags}
 <link rel="icon" href="/assets/favicon.png">
 <script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="/styles.css?v={ver}">
@@ -518,13 +534,34 @@ def install_widget(skill_folder=None):
 
 def main():
     skills = discover_skills()
+    # Preserve existing brand assets before rebuilding OUT
+    preserved_assets = {}
+    for asset in ("mark.png", "favicon.png"):
+        existing = os.path.join(OUT, "assets", asset)
+        if os.path.isfile(existing):
+            preserved_assets[asset] = open(existing, "rb").read()
+
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    # Copy Renaissance Labs mark + favicon if available locally
+    # Copy Renaissance Labs mark + favicon from sibling repo or preserved bytes
     for asset in ("mark.png", "favicon.png"):
         src = os.path.join(os.path.dirname(ROOT), "renaissancelabs.eu", "assets", asset)
+        dst = os.path.join(OUT, "assets", asset)
         if os.path.isfile(src):
-            shutil.copy(src, os.path.join(OUT, "assets", asset))
+            shutil.copy(src, dst)
+        elif asset in preserved_assets:
+            open(dst, "wb").write(preserved_assets[asset])
+
+    # Generate 1200x630 Open Graph social preview PNGs (if Pillow is available)
+    og_paths = {}
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import og_cards
+        mark_file = os.path.join(OUT, "assets", "mark.png")
+        og_paths = og_cards.generate_all(skills, OUT, mark_file if os.path.isfile(mark_file) else None)
+    except Exception as exc:
+        print(f"Note: skipped OG card generation ({exc})")
 
     open(os.path.join(OUT, "styles.css"), "w", encoding="utf-8").write(CSS)
     open(os.path.join(OUT, "app.js"), "w", encoding="utf-8").write(JS)
@@ -586,7 +623,16 @@ def main():
     </ul>
   </section>
 </div>"""
-    shell("/", "Renaissance Labs · Open Agent Skills", "Open-source SKILL.md packages for AI labs: benchmark discovery, Hugging Face dataset/model/org search and RL grader auditing.", home_body, "home", ver)
+    shell(
+        "/",
+        "Renaissance Labs · Open Agent Skills",
+        "Open-source SKILL.md packages for AI labs: benchmark discovery, Hugging Face dataset/model/org search, Swedish open data, volunteer GPU compute, and RL grader auditing.",
+        home_body,
+        "home",
+        ver,
+        og_image=og_paths.get("home"),
+        og_alt="Renaissance Labs · Open Agent Skills directory",
+    )
 
     # Individual skill pages
     for s in skills:
@@ -614,7 +660,16 @@ def main():
     </dl></aside>
   </div>
 </div>"""
-        shell(s["url"], f"{s['name']} · Renaissance Labs Skills", s["tagline"], body, "detail", ver)
+        shell(
+            s["url"],
+            f"{s['name']} · Renaissance Labs Skills",
+            s["tagline"],
+            body,
+            "detail",
+            ver,
+            og_image=og_paths.get(s["name"]),
+            og_alt=f"{s['name']} — {s['tagline']}",
+        )
 
     # Machine-readable catalog + GitHub Pages files
     catalog = [
