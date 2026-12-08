@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-data · Renaissance Labs Skills</title>
+<meta name="description" content="Fetch live official national &amp; municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/open-data/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="open-data · Renaissance Labs Skills">
+<meta property="og:description" content="Fetch live official national &amp; municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/open-data/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://skills.renaissancelabs.eu/assets/og/open-data.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="open-data — Fetch live official national &amp; municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="open-data · Renaissance Labs Skills">
+<meta name="twitter:description" content="Fetch live official national &amp; municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.">
+<meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/open-data.png">
+<meta name="twitter:image:alt" content="open-data — Fetch live official national &amp; municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>open-data</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Data &amp; Hub</p>
+    <h1 style="max-width:22ch;">open-data</h1>
+    <p class="lede">Fetch official national and municipal statistics from open government APIs across multiple countries (launching with Sweden via Kolada API v3 + SCB PxWebAPI 2.0, Denmark via Danmarks Statistik StatBank API v1, and Norway via SSB PxWebAPI 2.0 — designed to scale to all languages) and automatically generate 100% Python-verified SFT, GRPO/RLVR, and grounded Table-RAG datasets with provenance and QC reports. Zero external dependencies.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/open-data">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/open-data/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/open-data ~/.claude/skills/open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/open-data ~/.codex/skills/open-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/open-data/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Turn official, openly licensed government statistics into <strong>100% Python-verified SFT, GRPO/RLVR, and grounded Table-RAG datasets</strong> — starting with the Nordics (<strong>Sweden, Denmark, and Norway</strong>) and structured as a modular adapter registry ready to extend to any country and language.</p>
+<h2>Quickstart</h2>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># 1. List all supported countries, APIs, and licenses
+python3 scripts/open_data.py countries
+
+# 2. Search official tables in Sweden, Denmark, or Norway (zero API key required)
+python3 scripts/open_data.py search --country se --query befolkning --limit 5
+python3 scripts/open_data.py search --country dk --query befolkning --limit 5
+python3 scripts/open_data.py search --country no --query befolkning --limit 5
+
+# 3. Inspect a table&#x27;s dimensions and sample codes
+python3 scripts/open_data.py schema --country dk --table FOLK1A
+python3 scripts/open_data.py schema --country no --table 07459
+python3 scripts/open_data.py schema --country se --table TAB638
+
+# 4. Fetch live verified rows as clean JSONL
+python3 scripts/open_data.py fetch-demo --country dk --out ./dk_sample.jsonl
+python3 scripts/open_data.py fetch-demo --country no --out ./no_sample.jsonl
+python3 scripts/open_data.py fetch-demo --country se --out ./se_sample.jsonl
+
+# 5. Generate 100% Python-verified RLVR + grounded Table-RAG tasks across countries
+python3 scripts/open_data.py build-rlvr \
+  --countries se,dk,no \
+  --out ./nordic_open_data_rlvr.jsonl \
+  --qc-out ./nordic_open_data_rlvr.qc.json</pre></div>
+<h2>Supported Countries &amp; Official APIs</h2>
+<div class="twrap"><table class="t"><thead><tr><th>Country</th><th>Code</th><th>Language(s)</th><th>Official API(s)</th><th>Auth</th><th>Coverage</th><th>License</th></tr></thead><tbody><tr><td><strong>Sweden</strong></td><td><code>se</code></td><td><code>sv</code></td><td><a href="https://api.kolada.se/v3/">Kolada API v3</a> + <a href="https://statistikdatabasen.scb.se/api/v2/">SCB PxWebAPI 2.0</a></td><td>None</td><td>290 municipalities, 21 regions, ~6,000 KPIs + 3,000+ national tables</td><td>CC0 1.0</td></tr><tr><td><strong>Denmark</strong></td><td><code>dk</code></td><td><code>da</code></td><td><a href="https://api.statbank.dk/v1/">Danmarks Statistik StatBank API v1</a></td><td>None</td><td>98 municipalities (*kommuner*), 5 regions, 2,300+ live tables</td><td>Open Government / CC0</td></tr><tr><td><strong>Norway</strong></td><td><code>no</code></td><td><code>nb</code>, <code>nn</code></td><td><a href="https://data.ssb.no/api/pxwebapi/v2/">SSB PxWebAPI 2.0</a></td><td>None</td><td>357 municipalities (*kommuner*), 15 counties, 5,000+ tables</td><td>NLOD / CC-BY 4.0</td></tr></tbody></table></div>
+<h3>Adding New Countries / Languages</h3>
+<p><code>scripts/open_data.py</code> uses a lightweight <code>CountryAdapter</code> interface (<code>search</code>, <code>schema</code>, <code>fetch_demo_rows</code>) with zero external dependencies (Python standard library <code>urllib</code> + <code>json</code> + <code>csv</code> only). Any country running <strong>PxWeb / PxWebAPI 2.0</strong> (Finland <code>stat.fi</code>, Iceland <code>hagstofa.is</code>, Estonia, Latvia, Lithuania, Switzerland, Ireland) or a REST/SDMX statistics endpoint (Eurostat, INSEE, Destatis, INE, CBS, ONS) can be added as a single self-contained adapter class without touching the RLVR generator or verifier.</p>
+<h2>Verifiable RLVR &amp; Grounded Table-RAG Task Families</h2>
+<p>Every generated record in <code>build-rlvr</code> is backed by live official numbers fetched directly from the statistical agency and verified deterministically in Python (<code>oracle_pass_rate = 100%</code>):</p>
+<ul>
+<li>**Exact Table Lookup (<code>lookup</code>):** Retrieve the exact official figure for a given municipality and period from a grounded Markdown table.</li>
+<li>**Cross-Municipality Comparison (<code>compare</code>):** Identify which municipality has the highest/lowest value or compute the exact difference between two municipalities.</li>
+<li>**Year-over-Year Change (<code>yoy_delta</code>):** Compute exact absolute and percentage change across two official periods, grounded in the provided table.</li>
+<li>**Unanswerable / Abstention (<code>abstention</code>):** Ask for a year or metric absent from the provided table so models learn faithful abstention instead of hallucinating numbers.</li>
+</ul>
+<p>Each record emits full provenance (<code>country</code>, <code>language</code>, <code>source_api</code>, <code>table_id</code>, <code>license</code>, <code>fetched_at</code>, <code>ground_truth</code>, <code>verifier_type</code>) plus a companion <code>.qc.json</code> receipt.</p>
+<h2>Provenance &amp; Anti-Contamination Rules</h2>
+<ul>
+<li><strong>Zero benchmark contamination:</strong> Live municipal statistics tables are disjoint from EuroEval, MTEB, and standard LLM eval suites.</li>
+<li><strong>No synthetic hallucinated numbers:</strong> Every ground-truth value and reference answer is computed in Python directly from the agency&#x27;s API response.</li>
+<li><strong>Strict split hygiene:</strong> When building train/val/test RLVR splits, hold out entire tables or indicators across splits to prevent memorization leakage.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/open-data</code></dd></div>
+      <div><dt>Category</dt><dd>Data &amp; Hub</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/open_data.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-09</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

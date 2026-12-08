@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-08",
-  "count": 18,
+  "generated": "2026-12-09",
+  "count": 19,
   "skills": [
     {
       "name": "astrideval",
@@ -220,6 +220,21 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/nemotron-personas-builder",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/nemotron-personas-builder/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/nemotron-personas-builder/"
+    },
+    {
+      "name": "open-data",
+      "title": "Open Data (`open-data`)",
+      "tagline": "Fetch live official national & municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.",
+      "description": "Fetch official national and municipal statistics from open government APIs across multiple countries (launching with Sweden via Kolada API v3 + SCB PxWebAPI 2.0, Denmark via Danmarks Statistik StatBank API v1, and Norway via SSB PxWebAPI 2.0 \u2014 designed to scale to all languages) and automatically generate 100% Python-verified SFT, GRPO/RLVR, and grounded Table-RAG datasets with provenance and QC reports. Zero external dependencies.",
+      "category": "Data & Hub",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/open_data.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/open-data",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/open-data/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/open-data/"
     },
     {
       "name": "sv-eval",
