@@ -32,7 +32,7 @@ CATALOG = [
         "runtimes": ["slurm-apptainer", "docker"],
         "url": "https://euroeval.com",
         "image": EUROEVAL_IMAGE,
-        "notes": "Created and maintained by Dan Saattrup Nielsen. Leases official EuroEval tasks one at a time and uploads only metrics. Requires one-time GitHub App device sign-in.",
+        "notes": "Created and maintained by Dan Saattrup Smart (https://labs.renaissancelabs.eu/people/dan-saattrup-smart/). Leases official EuroEval tasks one at a time and uploads only metrics. Requires one-time GitHub App device sign-in.",
     },
 ]
 

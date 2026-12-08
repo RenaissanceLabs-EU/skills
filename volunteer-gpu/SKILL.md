@@ -1,6 +1,6 @@
 ---
 name: volunteer-gpu
-description: Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Nielsen's EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.
+description: Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Smart's EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.
 ---
 
 # Volunteer GPU (`volunteer-gpu`)
@@ -36,11 +36,11 @@ python3 scripts/volunteer_gpu.py verify-isolation --script ./euroeval-worker/slu
 
 | Initiative | Domain | Supported Hardware | Runtimes | Entry Point |
 | :--- | :--- | :--- | :--- | :--- |
-| **[EuroEval Volunteer Worker](https://euroeval.com)** | Open European LLM evaluation (20+ languages) | NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090) | Docker or Apptainer/Singularity + SLURM | `ghcr.io/euroeval/euroeval-worker:latest` |
+| **[EuroEval Volunteer Worker](https://euroeval.com/)** | Open European LLM evaluation (20+ languages) | NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090) | Docker or Apptainer/Singularity + SLURM | `ghcr.io/euroeval/euroeval-worker:latest` |
 
 ## Active Path 1: EuroEval Volunteer Worker
 
-[EuroEval](https://euroeval.com) — created and maintained by **Dan Saattrup Nielsen** — is the flagship open evaluation benchmark and leaderboard for European language models across 20+ languages. Maintaining fair, reproducible, open evaluations across dozens of languages and newly released models takes substantial GPU compute; Dan built the community `euroeval-worker` infrastructure so researchers, labs, and HPC centers can donate idle GPU hours to help clear the evaluation queue. Each volunteer worker leases one benchmark task at a time from the EuroEval broker, runs it locally in an isolated container, and uploads only the evaluation metrics.
+**[EuroEval](https://euroeval.com/)** ([GitHub](https://github.com/EuroEval/EuroEval)) — created and maintained by **[Dan Saattrup Smart](https://labs.renaissancelabs.eu/people/dan-saattrup-smart/)** — is the flagship open evaluation benchmark and leaderboard for European language models across 20+ languages. Maintaining fair, reproducible, open evaluations across dozens of languages and newly released models takes substantial GPU compute; Dan built the community `euroeval-worker` infrastructure so researchers, labs, and HPC centers can donate idle GPU hours to help clear the evaluation queue. Each volunteer worker leases one benchmark task at a time from the EuroEval broker, runs it locally in an isolated container, and uploads only the evaluation metrics.
 
 ### Agent vs. Human Responsibilities
 

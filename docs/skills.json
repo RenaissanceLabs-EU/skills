@@ -300,8 +300,8 @@
     {
       "name": "volunteer-gpu",
       "title": "Volunteer GPU (`volunteer-gpu`)",
-      "tagline": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Nielsen's EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.",
-      "description": "Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Nielsen's EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.",
+      "tagline": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Smart's EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.",
+      "description": "Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Smart's EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.",
       "category": "Compute & Community",
       "license_label": "MIT",
       "scripts": [

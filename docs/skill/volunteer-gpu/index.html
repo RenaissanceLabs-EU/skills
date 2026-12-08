@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>volunteer-gpu · Renaissance Labs Skills</title>
-<meta name="description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
+<meta name="description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Smart&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
 <link rel="canonical" href="https://skills.renaissancelabs.eu/skill/volunteer-gpu/">
 <meta property="og:site_name" content="Renaissance Labs · Skills">
 <meta property="og:title" content="volunteer-gpu · Renaissance Labs Skills">
-<meta property="og:description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
+<meta property="og:description" content="Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Smart&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skills.renaissancelabs.eu/skill/volunteer-gpu/">
 <link rel="icon" href="/assets/favicon.png">
@@ -36,7 +36,7 @@
   <header class="hero" style="padding-top:16px;padding-bottom:18px;">
     <p class="eyebrow">Compute &amp; Community</p>
     <h1 style="max-width:22ch;">volunteer-gpu</h1>
-    <p class="lede">Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Nielsen&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.</p>
+    <p class="lede">Donate idle GPU compute (Docker workstations, cloud VMs, or rootless Apptainer + SLURM HPC clusters) to open AI evaluation. Currently features a complete, battle-tested active path for Dan Saattrup Smart&#x27;s EuroEval Volunteer Worker with hard GPU-hour budget caps, strict container isolation, and a zero-dependency helper CLI for both humans and coding agents.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/volunteer-gpu">View on GitHub</a>
       <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/volunteer-gpu/SKILL.md">Raw SKILL.md</a>
@@ -80,9 +80,9 @@ python3 scripts/volunteer_gpu.py init-euroeval \
 # 5. Audit any volunteer worker script for isolation &amp; budget-cap hygiene
 python3 scripts/volunteer_gpu.py verify-isolation --script ./euroeval-worker/slurm_euroeval_volunteer_worker.sh</pre></div>
 <h2>Active Paths</h2>
-<div class="twrap"><table class="t"><thead><tr><th>Initiative</th><th>Domain</th><th>Supported Hardware</th><th>Runtimes</th><th>Entry Point</th></tr></thead><tbody><tr><td><strong><a href="https://euroeval.com">EuroEval Volunteer Worker</a></strong></td><td>Open European LLM evaluation (20+ languages)</td><td>NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090)</td><td>Docker or Apptainer/Singularity + SLURM</td><td><code>ghcr.io/euroeval/euroeval-worker:latest</code></td></tr></tbody></table></div>
+<div class="twrap"><table class="t"><thead><tr><th>Initiative</th><th>Domain</th><th>Supported Hardware</th><th>Runtimes</th><th>Entry Point</th></tr></thead><tbody><tr><td><strong><a href="https://euroeval.com/">EuroEval Volunteer Worker</a></strong></td><td>Open European LLM evaluation (20+ languages)</td><td>NVIDIA GPU (24–141 GB VRAM; A100/H100/H200/4090)</td><td>Docker or Apptainer/Singularity + SLURM</td><td><code>ghcr.io/euroeval/euroeval-worker:latest</code></td></tr></tbody></table></div>
 <h2>Active Path 1: EuroEval Volunteer Worker</h2>
-<p><a href="https://euroeval.com">EuroEval</a> — created and maintained by <strong>Dan Saattrup Nielsen</strong> — is the flagship open evaluation benchmark and leaderboard for European language models across 20+ languages. Maintaining fair, reproducible, open evaluations across dozens of languages and newly released models takes substantial GPU compute; Dan built the community <code>euroeval-worker</code> infrastructure so researchers, labs, and HPC centers can donate idle GPU hours to help clear the evaluation queue. Each volunteer worker leases one benchmark task at a time from the EuroEval broker, runs it locally in an isolated container, and uploads only the evaluation metrics.</p>
+<p><strong><a href="https://euroeval.com/">EuroEval</a></strong> (<a href="https://github.com/EuroEval/EuroEval">GitHub</a>) — created and maintained by <strong><a href="https://labs.renaissancelabs.eu/people/dan-saattrup-smart/">Dan Saattrup Smart</a></strong> — is the flagship open evaluation benchmark and leaderboard for European language models across 20+ languages. Maintaining fair, reproducible, open evaluations across dozens of languages and newly released models takes substantial GPU compute; Dan built the community <code>euroeval-worker</code> infrastructure so researchers, labs, and HPC centers can donate idle GPU hours to help clear the evaluation queue. Each volunteer worker leases one benchmark task at a time from the EuroEval broker, runs it locally in an isolated container, and uploads only the evaluation metrics.</p>
 <h3>Agent vs. Human Responsibilities</h3>
 <ul>
 <li><strong>Agent can automate:</strong> pulling/building the container image, generating isolated scripts, running the GPU health check, verifying container isolation flags, submitting budget-capped SLURM waves, and monitoring logs.</li>
