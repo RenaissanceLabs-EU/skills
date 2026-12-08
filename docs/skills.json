@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07",
-  "count": 17,
+  "generated": "2026-12-08",
+  "count": 18,
   "skills": [
     {
       "name": "astrideval",
@@ -296,6 +296,21 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/tt-text-judge",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/tt-text-judge/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/tt-text-judge/"
+    },
+    {
+      "name": "volunteer-gpu",
+      "title": "Volunteer GPU (`volunteer-gpu`)",
+      "tagline": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI benchmarks and open science, with a complete active recipe for Dan Saattrup Nielsen's EuroEval Volunteer Worker, hard GPU-hour budget caps, and an isolation audit CLI.",
+      "description": "Donate idle GPU compute (workstations, cloud VMs, or SLURM/Apptainer HPC clusters) to open AI benchmarks and open science. Includes a complete, battle-tested active path for the EuroEval Volunteer Worker (Docker and rootless Apptainer + SLURM with hard GPU-hour budget caps and strict container isolation), a catalog of open-science GPU volunteer initiatives (Folding@home, BOINC, AI Horde, Petals, and open benchmark PR donations), and a zero-dependency helper CLI for humans and agents.",
+      "category": "Compute & Community",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/volunteer_gpu.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/volunteer-gpu",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/volunteer-gpu/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/volunteer-gpu/"
     }
   ]
 }

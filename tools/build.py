@@ -36,6 +36,7 @@ CATEGORY = {
     "sv-open-data": ("Data & Hub", "data"),
     "sv-eval": ("Evaluation & Trust", "trust"),
     "explainer-video": ("Media & Teaching", "media"),
+    "volunteer-gpu": ("Compute & Community", "compute"),
 }
 
 TAGLINE = {
@@ -55,6 +56,7 @@ TAGLINE = {
     "nemotron-personas-builder": "Build, audit, vibe-check, and export demographically grounded NeMo Data Designer synthetic persona datasets (SCB, SSB, and custom locales).",
     "sv-open-data": "Fetch live Swedish municipal & national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.",
     "sv-eval": "One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (<60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.",
+    "volunteer-gpu": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI benchmarks and open science, with a complete active recipe for Dan Saattrup Nielsen's EuroEval Volunteer Worker, hard GPU-hour budget caps, and an isolation audit CLI.",
 }
 
 
