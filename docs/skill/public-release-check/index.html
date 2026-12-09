@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>public-release-check · Renaissance Labs Skills</title>
+<meta name="description" content="Pre-publication scientific rigor, provenance, and OPSEC audit gate.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/public-release-check/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="public-release-check · Renaissance Labs Skills">
+<meta property="og:description" content="Pre-publication scientific rigor, provenance, and OPSEC audit gate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/public-release-check/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://skills.renaissancelabs.eu/assets/og/public-release-check.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="public-release-check — Pre-publication scientific rigor, provenance, and OPSEC audit gate.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="public-release-check · Renaissance Labs Skills">
+<meta name="twitter:description" content="Pre-publication scientific rigor, provenance, and OPSEC audit gate.">
+<meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/public-release-check.png">
+<meta name="twitter:image:alt" content="public-release-check — Pre-publication scientific rigor, provenance, and OPSEC audit gate.">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>public-release-check</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Agent Skill</p>
+    <h1 style="max-width:22ch;">public-release-check</h1>
+    <p class="lede">Pre-publication scientific rigor, provenance, and OPSEC audit gate. Always trigger before publishing externally — papers, Hugging Face model/dataset cards, slide decks, websites, blog posts, or releases — to ensure every claim about models, checkpoints, benchmarks, compute, and training data is verified, accurately scoped, openly licensed, and free of unverified claims or internal leaks.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/public-release-check">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/public-release-check/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill public-release-check</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/public-release-check ~/.claude/skills/public-release-check</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/public-release-check ~/.codex/skills/public-release-check</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/public-release-check/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>A mandatory pre-publication gate for open-science AI releases (Hugging Face model and dataset cards, technical reports, slide decks, websites, GitHub/GitLab releases, and public posts). Do not publish until all <code>FAIL</code> items are resolved and every quantitative claim traces back to a verified artifact from the exact released checkpoint.</p>
+<h2>Quick Automated Pre-Scan</h2>
+<p>Run the bundled zero-dependency Python linter on any file or directory before publishing:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/audit_release.py &lt;path-or-dir&gt;</pre></div>
+<p>The linter catches mechanical blockers (HPC/OPSEC leaks, license mismatches, unqualified superlatives, missing provenance/acknowledgments). Then complete the <strong>8-Gate Scientific Audit</strong> below — automation alone cannot verify whether a number matches the uploaded checkpoint.</p>
+<p>---</p>
+<h2>The 8-Gate Scientific &amp; Release Audit</h2>
+<h3>Gate 1 — Verified &amp; Accurately Scoped Claims</h3>
+<ul>
+<li>[ ] Every benchmark score, delta, win rate, or throughput (<code>tok/s</code>, speedup) traces directly to a saved evaluation log or artifact from the <strong>exact checkpoint</strong> being released.</li>
+<li>[ ] Every comparative claim (&quot;#1&quot;, &quot;highest&quot;, &quot;SOTA&quot;, &quot;outperforms&quot;) states the <strong>exact scope</strong>: benchmark &amp; version, subset/language, shot setting (<code>0-shot</code> vs <code>few-shot</code>), parameter class, and comparison set.</li>
+<li>[ ] Never extrapolate a small pilot (e.g. 8 prompts) into a general superiority claim; never publish unmeasured kernel or serving speedups.</li>
+</ul>
+<h3>Gate 2 — Internal vs. External Evaluation Transparency</h3>
+<ul>
+<li>[ ] When evaluations were run internally (not yet merged on an upstream leaderboard or tested in blind external/production use), include a clear, visible disclosure (e.g. *&quot;Evaluated internally; not yet independently verified&quot;*).</li>
+<li>[ ] Report <strong>both gains and regressions</strong> honestly; never omit tasks where a post-trained checkpoint dropped relative to its base.</li>
+</ul>
+<h3>Gate 3 — Checkpoint &amp; Serving Parity</h3>
+<ul>
+<li>[ ] The weights uploaded to Hugging Face are the <strong>exact</strong> checkpoint evaluated (same revision/merge).</li>
+<li>[ ] Required runtime files exist in the repo (<code>config.json</code>, <code>generation_config.json</code> with verified <code>eos_token_id</code>, tokenizer/processor configs, and optional drafter weights such as <code>mtp.safetensors</code>).</li>
+<li>[ ] Every documented serving command (<code>vllm serve ...</code>, <code>--reasoning-parser</code>, <code>--tool-call-parser</code>, <code>--speculative-config</code>) was live-tested on the published repo with non-empty, loop-free output.</li>
+</ul>
+<h3>Gate 4 — Ground-Truth Compute &amp; GPU-Hour Accounting</h3>
+<ul>
+<li>[ ] Every GPU-hour claim matches ground-truth scheduler records (<code>sacct</code>: <code>Elapsed × allocated GPUs</code>).</li>
+<li>[ ] Clearly distinguish <strong>post-training</strong> from pretraining from scratch.</li>
+<li>[ ] Specify whether a figure covers a <strong>single training run</strong> or <strong>cumulative</strong> compute across versions and exploratory experiments.</li>
+</ul>
+<h3>Gate 5 — Training Data Provenance, Licenses &amp; Exclusions</h3>
+<ul>
+<li>[ ] Include a <strong>Training Data &amp; Licenses</strong> table on every model and dataset card listing the base model + every training dataset, stage, and exact license (<code>apache-2.0</code>, <code>mit</code>, <code>cc0-1.0</code>, <code>cc-by-4.0</code>, <code>gemma</code>, etc.).</li>
+<li>[ ] Verify the model card YAML <code>license:</code> matches the most restrictive upstream license (e.g. <code>gemma</code> for Gemma-derived weights, never <code>apache-2.0</code>).</li>
+<li>[ ] Verify <strong>no proprietary-API Terms of Service violations</strong> (do not train open-weight releases on outputs from proprietary APIs whose terms prohibit model training).</li>
+<li>[ ] Document explicit exclusions: no copyrighted books, no restricted legal/PII records, and zero evaluation benchmark contamination.</li>
+</ul>
+<h3>Gate 6 — Statistical Rigor for Judge &amp; Preference Evaluations</h3>
+<ul>
+<li>[ ] Pairwise LLM-as-a-judge or human evaluations must report: sample size <code>n</code>, judge model(s) (prefer cross-family judges), position-swap consistency, 95% confidence interval or significance test (<code>p</code>-value), and length control (<code>avg_words</code>).</li>
+<li>[ ] Do not present non-significant differences (<code>p &gt;= 0.05</code> or 95% CI crossing <code>50%</code>) as decisive wins.</li>
+</ul>
+<h3>Gate 7 — Public Security &amp; OPSEC Hygiene</h3>
+<ul>
+<li>[ ] Zero internal HPC usernames, allocation/project IDs, cluster filesystem paths (<code>/proj/...</code>, <code>/scratch/...</code>), compute node hostnames, or internal scheduler job IDs in public papers, cards, slides, or repos.</li>
+</ul>
+<h3>Gate 8 — Funding, Attribution &amp; Editorial Standards</h3>
+<ul>
+<li>[ ] Include required compute &amp; funding acknowledgments (e.g. national supercomputing infrastructure and funding foundations).</li>
+<li>[ ] Verify author names, affiliations, and titles.</li>
+<li>[ ] Remove internal review/venue jargon (*&quot;NeurIPS-style&quot;*, speculative submission timelines) from public documentation.</li>
+</ul>
+<p>---</p>
+<h2>Verdict Format</h2>
+<p>Always output a structured verdict before publishing:</p>
+<p>1. <strong>Verdict:</strong> <code>PASS</code> | <code>PASS WITH NOTES</code> | <code>BLOCKED</code> 2. <strong>Automated Linter Findings:</strong> exact <code>file:line</code> hits (or <code>0 issues</code>) 3. <strong>Manual Gate Verification:</strong> brief check of claims, checkpoints, licenses, and serving commands 4. **Required Fixes (if <code>BLOCKED</code>):** exact edits required before publishing</p></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/public-release-check</code></dd></div>
+      <div><dt>Category</dt><dd>Agent Skill</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/audit_release.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-09</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

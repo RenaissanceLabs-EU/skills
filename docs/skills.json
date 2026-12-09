@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "count": 19,
+  "count": 20,
   "skills": [
     {
       "name": "astrideval",
@@ -235,6 +235,21 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/open-data",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/open-data/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/open-data/"
+    },
+    {
+      "name": "public-release-check",
+      "title": "`public-release-check` \u2014 Pre-Publication Scientific & Release Audit Gate",
+      "tagline": "Pre-publication scientific rigor, provenance, and OPSEC audit gate.",
+      "description": "Pre-publication scientific rigor, provenance, and OPSEC audit gate. Always trigger before publishing externally \u2014 papers, Hugging Face model/dataset cards, slide decks, websites, blog posts, or releases \u2014 to ensure every claim about models, checkpoints, benchmarks, compute, and training data is verified, accurately scoped, openly licensed, and free of unverified claims or internal leaks.",
+      "category": "Agent Skill",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/audit_release.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/public-release-check",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/public-release-check/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/public-release-check/"
     },
     {
       "name": "sv-eval",
