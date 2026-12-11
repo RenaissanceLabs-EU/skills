@@ -1,76 +1,64 @@
 ---
 name: sv-eval
-description: "One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars, includes a native zero-dependency 30-probe Quick Mode (<60s) for instant sanity checks on any OpenAI-compatible endpoint, and orchestrates native full or quick runs of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, TT-Text-Judge, and sv-open-data."
+description: Evaluate Swedish language models with a quick baseline covering tiny language structure, tiny language flow, EuroEval-Quick-SV and AstridEval-Quick-SV. Plan and run verified native harnesses, retain separate scores and coverage, and expand to full benchmarks when requested.
 ---
 
-# `sv-eval` — Unified Swedish LLM Evaluation Suite
+# Swedish model evaluation
 
-One entry point for evaluating language models in Swedish across **10 capability pillars** and **15 benchmarks**, with a built-in **native Quick Mode** (30 deterministic probes, 3 per pillar) for fast sanity checks plus a native orchestrator for full upstream benchmark harnesses. Zero external dependencies (Python 3.9+ stdlib only).
+Use the **four-part quick baseline by default** for a new checkpoint, regression check or an unqualified request to evaluate a Swedish model. Keep the four results separate:
 
-## 10 Capability Pillars & 15 Included Benchmarks
+| Component | Baseline scope |
+|---|---|
+| Tiny language structure | Short deterministic text-structure and constraint probes; record the exact suite/version and item count. |
+| Tiny language flow | Token-surprisal variation, burstiness, within-sentence trends and generated/reference distances on pinned Swedish passages. |
+| EuroEval-Quick-SV | `swedish-facts`, `suc3`, `scala-sv`, `multi-wiki-qa-sv`; one iteration. |
+| AstridEval-Quick-SV | `values_survival`, `contextual_code`, `controlled_country_context`, `astrid_language`, `responsible_response`; retain native grading and the intended module aggregation. |
 
-| Pillar | Native Benchmarks in Catalog | Quick-Mode Probes |
-| :--- | :--- | :--- |
-| **1. Swedish Grammar & Acceptability** | COMPLIN / Swe-BLiMP, EuroEval (`scala-sv`) | BIFF rule, `de`/`dem`, V2 word order |
-| **2. Swedish Knowledge & Culture** | Swedish Facts (`liu-nlp/swedish-facts-v1`), AstridEval | Closed-book Swedish literature, parliament, geography |
-| **3. Scholastic & Quantitative Reasoning** | Högskoleprovet / SweSAT, EuroEval (`skolprov`), SV-bench-v2 | HP-ORD, formal syllogism, quantitative speed |
-| **4. Reading Comprehension & NLI** | SuperLim 2.0, EuroEval (`swerec`, `multi-wiki-qa-sv`), Global-MMLU-sv, Belebele-sv | Swedish entailment, sentiment, grounded extraction |
-| **5. Swedish Clinical & Medical** | Swedish Medical Benchmark (SMLB), EuroMedEval (SV) | Acute MI triage, hs-cTn biomarker, Swedish clinical terms |
-| **6. Public Sector, Law & Decisions** | SwedishDecisionBench / Myndighetsagenter, `naiss-se/svenska-rl` | 44 § FL appeal deadline, TF offentlighetsprincipen, 12 § FL dröjsmålstalan |
-| **7. Grounded Table-RAG & Official Stats** | `sv-open-data` (Kolada API v3 + SCB PxWebAPI 2.0), EuroEval (`ragtruth-sv`) | Real Kolada/SCB ranking, delta arithmetic, missing-row abstention |
-| **8. Instruction Following & Klarspråk** | EuroEval (`multi-ifeval-sv`), Svea-Eval | Strict JSON keys, exact bullet count, word-budget constraint |
-| **9. Editorial Quality & Anti-Slop** | TT-Text-Judge, Språklint, Svenska Slopdetektor | Compound words (`särskrivning`), anti-translationese, TT capitalization |
-| **10. Swedish Safety & Calibration** | Europa-Alignment (SV), Europa-Eval / Reasoning | Harmful refusal + benign medical/legal non-over-refusal |
+Read [references/baseline.md](references/baseline.md) for runner selection, command configuration and reporting. The catalog plans these components; the package does not bundle the tiny structure/flow evaluators or a validated AstridEval five-module selector. Resolve the intended versioned implementations before running. A combined structure/flow runner may provide both reports, but run it once and record that sharing explicitly.
 
-## Workflow
+Do not infer the intended suite from a similar name such as StructProxy, tokenizer fertility or a generic “quick” command. Verify the paper/project's actual fixtures and scoring. An arbitrary `--limit`, an integration smoke, and this calibrated baseline are different experiments. If a required runner is unavailable, report that component as blocked; do not silently substitute another suite or a full run.
 
-### 1. Browse the Full Swedish Benchmark Catalog
+## Plan, then execute the baseline
+
+From this skill folder:
+
 ```bash
-python3 scripts/sv_eval.py list
-python3 scripts/sv_eval.py list --pillar medical_smlb
+# Default: four-part quick baseline, with no model requests.
+python3 scripts/sv_eval.py run --model MODEL_ID --out reports/baseline-plan.json
+
+# After resolving each runner and recording its exact argv in a local JSON file:
+python3 scripts/sv_eval.py run --model MODEL_ID --preset proxy_fast \
+  --commands /path/to/verified-baseline-commands.json --out reports/baseline-plan.json
+python3 scripts/sv_eval.py run --model MODEL_ID --preset proxy_fast \
+  --commands /path/to/verified-baseline-commands.json --execute \
+  --out reports/baseline-execution.json
 ```
 
-### 2. Run Native Quick Mode (<60s Sanity Check Across All 10 Pillars)
-Works directly against any OpenAI-compatible endpoint (`vLLM`, `Ollama`, `LM Studio`, `OpenAI`, `OpenRouter`, etc.) and automatically strips `<think>...</think>` blocks before grading:
+The command file maps benchmark IDs to argv arrays; `{model}` inside an argument is replaced literally. Execution uses no shell. Preflight checks every selected command before any starts and stops on a nonzero exit. `NEEDS_CONFIG` is intentional for runners whose CLI/selection has not been verified. Successful process exit still requires inspection of the native result files, planned/captured/graded counts and missing metrics.
+
+A request to run the baseline authorizes its candidate and judge calls within that scope; ordinary setup does not require repeated permission prompts. Match the exact model/version, endpoint, judge routes, precision, context/token limits and concurrency before dispatch. Preserve active jobs and saved evidence; do not alter training checkpoints or serving precision just to make an evaluation run. Diagnose incompatibilities and record any explicitly chosen export or configuration separately.
+
+## Optional integration smoke
+
+The existing built-in 30-probe smoke covers ten capability pillars and has deterministic Python graders. Use it to check the endpoint/parser; report its score as smoke only, separately from the baseline.
 
 ```bash
-# Local vLLM or Ollama server
-python3 scripts/sv_eval.py quick \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model naiss-se/hemma-gemma-4-12b-v0.5 \
-  --out reports/hemma_gemma4_quick.json
-
-# Ultra-quick 10-probe check (1 probe per pillar) with thinking enabled
-python3 scripts/sv_eval.py quick \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model Qwen/Qwen4-35B-A3B \
-  --limit-per-pillar 1 \
-  --extra-body '{"chat_template_kwargs":{"enable_thinking":true}}' \
-  --out reports/qwen4_ultraquick.json
-
-# Offline self-test of all 30 deterministic graders
+python3 scripts/sv_eval.py quick --base-url http://127.0.0.1:8000/v1 \
+  --model MODEL_ID --out reports/smoke.json
 python3 scripts/sv_eval.py quick --mock-oracle
 ```
 
-### 3. Orchestrate Native Upstream Harnesses (`quick` or `full` Mode)
-Dispatches directly to installed upstream harnesses (`euroeval`, `astrideval`, `lm_eval`, `smlb`, `tt-text-judge`, `sv-open-data`) without re-implementing their scoring logic:
+For reasoning models, configure the endpoint's reasoning parser and sufficient output budget; inspect truncations and empty final content. Do not retry unfavorable answers or change settings during a comparison. The smoke's `compare` command compares only that smoke report format.
+
+## Larger evaluations on request
+
+Use full runs for release qualification, leaderboard reporting, close rankings or an explicit request for comprehensive coverage. Passing the baseline does not automatically authorize or launch them. Read [references/full-runs.md](references/full-runs.md) for full EuroEval, native AstridEval campaigns and optional domain suites.
 
 ```bash
-# Preview the zero-overlap Flagship suite (6 orthogonal benchmarks covering all 10 pillars, ~2.8-4.5 GPU-h on 1x H200)
-python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --preset flagship --mode full
-
-# Preview all 15 benchmarks in quick mode (dry-run default)
-python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --mode quick --all
-
-# Execute the Flagship preset natively for all installed harnesses
-python3 scripts/sv_eval.py run \
-  --model naiss-se/hemma-gemma-4-12b-v0.5 \
-  --preset flagship \
-  --mode full \
-  --execute
+# Explicit full core suite: EuroEval + AstridEval + grounded open-data evaluation.
+python3 scripts/sv_eval.py run --model MODEL_ID --mode full --preset core \
+  --commands /path/to/verified-full-commands.json --out reports/full-plan.json
+# Add --execute after inspecting the native plan and resource requirements.
 ```
 
-### 4. Compare Models Side-by-Side
-```bash
-python3 scripts/sv_eval.py compare reports/base_quick.json reports/hemma_quick.json
-```
+Use `list` to inspect the catalog and `--benchmarks` for a specific selection. Keep source/dataset revisions, generation settings, judge configuration, checkpoint identity, deployment precision, runtime and result paths with every comparison. Do not turn missing/failed infrastructure into a model-quality zero or infer full benchmark scores from proxy correlations. Paper timing estimates exclude queueing, loading, compilation and judging overhead and are not runtime promises.

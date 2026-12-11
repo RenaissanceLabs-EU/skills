@@ -2,7 +2,7 @@
 """sv-eval: Unified Swedish LLM Evaluation Suite & Native Quick-Mode Runner.
 
 Zero external dependencies (Python 3.9+ stdlib only).
-- `list`    : Browse the 15-benchmark Swedish catalog across 10 capability pillars.
+- `list`    : Browse the Swedish benchmark and proxy catalog across 10 capability pillars.
 - `quick`   : Run the built-in 30-probe Swedish Quick Mode (3 probes x 10 pillars)
               against any OpenAI-compatible endpoint (vLLM, Ollama, OpenAI, OpenRouter, etc.).
 - `run`     : Orchestrate native upstream Swedish harnesses (EuroEval, AstridEval,
@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import shlex
 import subprocess
 import sys
 import time
@@ -370,58 +371,69 @@ def cmd_run(args: argparse.Namespace) -> None:
 
     if args.all:
         selected = list(cat["benchmarks"])
-    elif args.preset:
-        presets = cat.get("presets", {})
-        if args.preset not in presets:
-            raise SystemExit(f"Unknown preset '{args.preset}'. Available: {sorted(presets.keys())}")
-        ids = presets[args.preset]["benchmarks"]
-        selected = [bmap[x] for x in ids]
-        print(f"Preset: {args.preset} — {presets[args.preset]['label']}")
-    else:
+    elif args.benchmarks:
         ids = [x.strip() for x in args.benchmarks.split(",") if x.strip()]
         missing = [x for x in ids if x not in bmap]
         if missing:
             raise SystemExit(f"Unknown benchmark IDs: {missing}. Run `sv_eval.py list` first.")
         selected = [bmap[x] for x in ids]
+    else:
+        preset = args.preset or (cat["default_preset"] if args.mode == "quick" else "core")
+        presets = cat["presets"]
+        if preset not in presets:
+            raise SystemExit(f"Unknown preset '{preset}'. Available: {sorted(presets)}")
+        selected = [bmap[x] for x in presets[preset]["benchmarks"]]
+        print(f"Preset: {preset} — {presets[preset]['label']}")
 
+    overrides = load_json(Path(args.commands)) if args.commands else {}
+    if not isinstance(overrides, dict):
+        raise SystemExit("--commands must contain an object mapping benchmark IDs to argv arrays")
+    unknown = set(overrides) - set(bmap)
+    if unknown:
+        raise SystemExit(f"Unknown command override IDs: {sorted(unknown)}")
     plan: list[dict[str, Any]] = []
     for b in selected:
-        tpl = b["quick_cmd"] if args.mode == "quick" else b["native_cmd"]
-        cmd = tpl.format(model=args.model)
-        binary = cmd.split()[0]
-        installed = shutil.which(binary) is not None
-        plan.append(
-            {
-                "id": b["id"],
-                "name": b["name"],
-                "mode": args.mode,
-                "binary": binary,
-                "installed": installed,
-                "command": cmd,
-                "upstream": b["upstream"],
-            }
-        )
+        if b["id"] in overrides:
+            argv = overrides[b["id"]]
+            if not isinstance(argv, list) or not argv or not all(isinstance(v, str) and v for v in argv):
+                raise SystemExit(f"Command for {b['id']} must be a nonempty array of nonempty strings")
+        else:
+            template = b["quick_cmd"] if args.mode == "quick" else b["native_cmd"]
+            argv = shlex.split(template) if template else []
+        argv = [value.replace("{model}", args.model) for value in argv]
+        configured = bool(argv)
+        installed = configured and shutil.which(argv[0]) is not None
+        plan.append(dict(id=b["id"], name=b["name"], mode=args.mode,
+                         binary=argv[0] if argv else None, installed=bool(installed),
+                         configured=configured, command=shlex.join(argv) if argv else None,
+                         argv=argv, upstream=b["upstream"],
+                         status="READY" if installed else "MISSING_CLI" if configured else "NEEDS_CONFIG"))
 
     print(f"sv-eval native orchestrator ({args.mode.upper()} mode, model={args.model})\n")
     for step in plan:
-        status = "READY" if step["installed"] else "MISSING_CLI"
-        print(f"[{status:<11}] {step['id']:<28} -> {step['command']}")
-
+        print(f"[{step['status']:<12}] {step['id']:<28} -> {step['command'] or 'Configure the verified runner with --commands; see references/baseline.md'}")
+    def save_plan():
+        if args.out:
+            path = Path(args.out)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save_plan()
     if args.execute:
+        unavailable = [step["id"] for step in plan if step["status"] != "READY"]
+        if unavailable:
+            raise SystemExit(f"Preflight failed; no harnesses started. Configure/install: {', '.join(unavailable)}")
         for step in plan:
-            if not step["installed"]:
-                print(f"\n[SKIP] {step['id']}: `{step['binary']}` not found in PATH ({step['upstream']})")
-                continue
-            print(f"\n[EXEC] Running {step['id']}: {step['command']}")
-            subprocess.run(step["command"], shell=True, check=False)
+            print(f"\n[EXEC] {step['id']}: {step['command']}", flush=True)
+            result = subprocess.run(step["argv"], check=False)
+            step["returncode"] = result.returncode
+            step["status"] = "COMPLETED" if result.returncode == 0 else "FAILED"
+            save_plan()
+            if result.returncode:
+                raise SystemExit(f"{step['id']} failed with exit {result.returncode}; remaining steps were not started")
     else:
-        print("\nDry-run only. Re-run with `--execute` to run all READY native harnesses.")
-
+        print("\nDry-run only. Review all four baseline components and their runner versions before --execute.")
     if args.out:
-        out_path = Path(args.out)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"Saved campaign plan -> {out_path}")
+        print(f"Saved campaign plan -> {args.out}")
 
 
 def cmd_compare(args: argparse.Namespace) -> None:
@@ -450,7 +462,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="sv-eval: Unified Swedish LLM Evaluation CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_list = sub.add_parser("list", help="List all 15 Swedish benchmarks in the catalog")
+    p_list = sub.add_parser("list", help="List Swedish benchmark and proxy runners")
     p_list.add_argument("--pillar", default="", help="Filter by capability pillar ID")
     p_list.add_argument("--json", action="store_true")
 
@@ -471,9 +483,11 @@ def main() -> None:
     p_run = sub.add_parser("run", help="Orchestrate native upstream Swedish benchmarks")
     p_run.add_argument("--model", required=True, help="HF model ID or endpoint model name")
     p_run.add_argument("--mode", choices=["quick", "full"], default="quick")
-    p_run.add_argument("--benchmarks", default="euroeval-sv,astrideval,svbench-v2,swedish-medical-benchmark,sv-open-data-eval")
-    p_run.add_argument("--preset", default="", choices=["", "flagship", "core", "medical_public"], help="Named benchmark preset (e.g. flagship = 6 zero-overlap benchmarks)")
-    p_run.add_argument("--all", action="store_true", help="Include all 15 benchmarks in catalog")
+    selection = p_run.add_mutually_exclusive_group()
+    selection.add_argument("--benchmarks", default="", help="Explicit comma-separated benchmark IDs")
+    selection.add_argument("--preset", default="", choices=["proxy_fast", "flagship", "core", "medical_public"], help="Defaults to proxy_fast in quick mode; core when --mode full is explicitly selected")
+    selection.add_argument("--all", action="store_true", help="Include every catalog entry")
+    p_run.add_argument("--commands", default="", help="JSON mapping benchmark IDs to verified argv arrays; {model} is replaced literally")
     p_run.add_argument("--execute", action="store_true", help="Actually execute installed native CLIs (default is dry-run)")
     p_run.add_argument("--out", default="", help="Save campaign plan JSON")
 

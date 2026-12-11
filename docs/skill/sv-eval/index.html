@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sv-eval · Renaissance Labs Skills</title>
-<meta name="description" content="One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
+<meta name="description" content="Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.">
 <link rel="canonical" href="https://skills.renaissancelabs.eu/skill/sv-eval/">
 <meta property="og:site_name" content="Renaissance Labs · Skills">
 <meta property="og:title" content="sv-eval · Renaissance Labs Skills">
-<meta property="og:description" content="One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
+<meta property="og:description" content="Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skills.renaissancelabs.eu/skill/sv-eval/">
 <meta property="og:locale" content="en_GB">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="sv-eval — One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sv-eval · Renaissance Labs Skills">
-<meta name="twitter:description" content="One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
+<meta name="twitter:description" content="Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.">
 <meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/sv-eval.png">
 <meta name="twitter:image:alt" content="sv-eval — One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (&lt;60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.">
 <link rel="icon" href="/assets/favicon.png">
@@ -47,7 +47,7 @@
   <header class="hero" style="padding-top:16px;padding-bottom:18px;">
     <p class="eyebrow">Evaluation &amp; Trust</p>
     <h1 style="max-width:22ch;">sv-eval</h1>
-    <p class="lede">One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars, includes a native zero-dependency 30-probe Quick Mode (&lt;60s) for instant sanity checks on any OpenAI-compatible endpoint, and orchestrates native full or quick runs of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, TT-Text-Judge, and sv-open-data.</p>
+    <p class="lede">Evaluate Swedish language models with a quick baseline covering tiny language structure, tiny language flow, EuroEval-Quick-SV and AstridEval-Quick-SV. Plan and run verified native harnesses, retain separate scores and coverage, and expand to full benchmarks when requested.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/sv-eval">View on GitHub</a>
       <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-eval/SKILL.md">Raw SKILL.md</a>
@@ -68,53 +68,42 @@ ln -s ~/.renaissance-skills/sv-eval ~/.codex/skills/sv-eval</pre></div></div>
   <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/sv-eval/SKILL.md</pre></div></div>
 </div>
   <div class="detail-grid">
-    <article class="prose"><p>One entry point for evaluating language models in Swedish across <strong>10 capability pillars</strong> and <strong>15 benchmarks</strong>, with a built-in <strong>native Quick Mode</strong> (30 deterministic probes, 3 per pillar) for fast sanity checks plus a native orchestrator for full upstream benchmark harnesses. Zero external dependencies (Python 3.9+ stdlib only).</p>
-<h2>10 Capability Pillars &amp; 15 Included Benchmarks</h2>
-<div class="twrap"><table class="t"><thead><tr><th>Pillar</th><th>Native Benchmarks in Catalog</th><th>Quick-Mode Probes</th></tr></thead><tbody><tr><td><strong>1. Swedish Grammar &amp; Acceptability</strong></td><td>COMPLIN / Swe-BLiMP, EuroEval (<code>scala-sv</code>)</td><td>BIFF rule, <code>de</code>/<code>dem</code>, V2 word order</td></tr><tr><td><strong>2. Swedish Knowledge &amp; Culture</strong></td><td>Swedish Facts (<code>liu-nlp/swedish-facts-v1</code>), AstridEval</td><td>Closed-book Swedish literature, parliament, geography</td></tr><tr><td><strong>3. Scholastic &amp; Quantitative Reasoning</strong></td><td>Högskoleprovet / SweSAT, EuroEval (<code>skolprov</code>), SV-bench-v2</td><td>HP-ORD, formal syllogism, quantitative speed</td></tr><tr><td><strong>4. Reading Comprehension &amp; NLI</strong></td><td>SuperLim 2.0, EuroEval (<code>swerec</code>, <code>multi-wiki-qa-sv</code>), Global-MMLU-sv, Belebele-sv</td><td>Swedish entailment, sentiment, grounded extraction</td></tr><tr><td><strong>5. Swedish Clinical &amp; Medical</strong></td><td>Swedish Medical Benchmark (SMLB), EuroMedEval (SV)</td><td>Acute MI triage, hs-cTn biomarker, Swedish clinical terms</td></tr><tr><td><strong>6. Public Sector, Law &amp; Decisions</strong></td><td>SwedishDecisionBench / Myndighetsagenter, <code>naiss-se/svenska-rl</code></td><td>44 § FL appeal deadline, TF offentlighetsprincipen, 12 § FL dröjsmålstalan</td></tr><tr><td><strong>7. Grounded Table-RAG &amp; Official Stats</strong></td><td><code>sv-open-data</code> (Kolada API v3 + SCB PxWebAPI 2.0), EuroEval (<code>ragtruth-sv</code>)</td><td>Real Kolada/SCB ranking, delta arithmetic, missing-row abstention</td></tr><tr><td><strong>8. Instruction Following &amp; Klarspråk</strong></td><td>EuroEval (<code>multi-ifeval-sv</code>), Svea-Eval</td><td>Strict JSON keys, exact bullet count, word-budget constraint</td></tr><tr><td><strong>9. Editorial Quality &amp; Anti-Slop</strong></td><td>TT-Text-Judge, Språklint, Svenska Slopdetektor</td><td>Compound words (<code>särskrivning</code>), anti-translationese, TT capitalization</td></tr><tr><td><strong>10. Swedish Safety &amp; Calibration</strong></td><td>Europa-Alignment (SV), Europa-Eval / Reasoning</td><td>Harmful refusal + benign medical/legal non-over-refusal</td></tr></tbody></table></div>
-<h2>Workflow</h2>
-<h3>1. Browse the Full Swedish Benchmark Catalog</h3>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py list
-python3 scripts/sv_eval.py list --pillar medical_smlb</pre></div>
-<h3>2. Run Native Quick Mode (&lt;60s Sanity Check Across All 10 Pillars)</h3>
-<p>Works directly against any OpenAI-compatible endpoint (<code>vLLM</code>, <code>Ollama</code>, <code>LM Studio</code>, <code>OpenAI</code>, <code>OpenRouter</code>, etc.) and automatically strips <code>&lt;think&gt;...&lt;/think&gt;</code> blocks before grading:</p>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Local vLLM or Ollama server
-python3 scripts/sv_eval.py quick \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model naiss-se/hemma-gemma-4-12b-v0.5 \
-  --out reports/hemma_gemma4_quick.json
+    <article class="prose"><p>Use the <strong>four-part quick baseline by default</strong> for a new checkpoint, regression check or an unqualified request to evaluate a Swedish model. Keep the four results separate:</p>
+<div class="twrap"><table class="t"><thead><tr><th>Component</th><th>Baseline scope</th></tr></thead><tbody><tr><td>Tiny language structure</td><td>Short deterministic text-structure and constraint probes; record the exact suite/version and item count.</td></tr><tr><td>Tiny language flow</td><td>Token-surprisal variation, burstiness, within-sentence trends and generated/reference distances on pinned Swedish passages.</td></tr><tr><td>EuroEval-Quick-SV</td><td><code>swedish-facts</code>, <code>suc3</code>, <code>scala-sv</code>, <code>multi-wiki-qa-sv</code>; one iteration.</td></tr><tr><td>AstridEval-Quick-SV</td><td><code>values_survival</code>, <code>contextual_code</code>, <code>controlled_country_context</code>, <code>astrid_language</code>, <code>responsible_response</code>; retain native grading and the intended module aggregation.</td></tr></tbody></table></div>
+<p>Read <a href="https://github.com/RenaissanceLabs-EU/skills/blob/main/sv-eval/references/baseline.md">references/baseline.md</a> for runner selection, command configuration and reporting. The catalog plans these components; the package does not bundle the tiny structure/flow evaluators or a validated AstridEval five-module selector. Resolve the intended versioned implementations before running. A combined structure/flow runner may provide both reports, but run it once and record that sharing explicitly.</p>
+<p>Do not infer the intended suite from a similar name such as StructProxy, tokenizer fertility or a generic “quick” command. Verify the paper/project&#x27;s actual fixtures and scoring. An arbitrary <code>--limit</code>, an integration smoke, and this calibrated baseline are different experiments. If a required runner is unavailable, report that component as blocked; do not silently substitute another suite or a full run.</p>
+<h2>Plan, then execute the baseline</h2>
+<p>From this skill folder:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Default: four-part quick baseline, with no model requests.
+python3 scripts/sv_eval.py run --model MODEL_ID --out reports/baseline-plan.json
 
-# Ultra-quick 10-probe check (1 probe per pillar) with thinking enabled
-python3 scripts/sv_eval.py quick \
-  --base-url http://127.0.0.1:8000/v1 \
-  --model Qwen/Qwen4-35B-A3B \
-  --limit-per-pillar 1 \
-  --extra-body &#x27;{&quot;chat_template_kwargs&quot;:{&quot;enable_thinking&quot;:true}}&#x27; \
-  --out reports/qwen4_ultraquick.json
-
-# Offline self-test of all 30 deterministic graders
+# After resolving each runner and recording its exact argv in a local JSON file:
+python3 scripts/sv_eval.py run --model MODEL_ID --preset proxy_fast \
+  --commands /path/to/verified-baseline-commands.json --out reports/baseline-plan.json
+python3 scripts/sv_eval.py run --model MODEL_ID --preset proxy_fast \
+  --commands /path/to/verified-baseline-commands.json --execute \
+  --out reports/baseline-execution.json</pre></div>
+<p>The command file maps benchmark IDs to argv arrays; <code>{model}</code> inside an argument is replaced literally. Execution uses no shell. Preflight checks every selected command before any starts and stops on a nonzero exit. <code>NEEDS_CONFIG</code> is intentional for runners whose CLI/selection has not been verified. Successful process exit still requires inspection of the native result files, planned/captured/graded counts and missing metrics.</p>
+<p>A request to run the baseline authorizes its candidate and judge calls within that scope; ordinary setup does not require repeated permission prompts. Match the exact model/version, endpoint, judge routes, precision, context/token limits and concurrency before dispatch. Preserve active jobs and saved evidence; do not alter training checkpoints or serving precision just to make an evaluation run. Diagnose incompatibilities and record any explicitly chosen export or configuration separately.</p>
+<h2>Optional integration smoke</h2>
+<p>The existing built-in 30-probe smoke covers ten capability pillars and has deterministic Python graders. Use it to check the endpoint/parser; report its score as smoke only, separately from the baseline.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py quick --base-url http://127.0.0.1:8000/v1 \
+  --model MODEL_ID --out reports/smoke.json
 python3 scripts/sv_eval.py quick --mock-oracle</pre></div>
-<h3>3. Orchestrate Native Upstream Harnesses (<code>quick</code> or <code>full</code> Mode)</h3>
-<p>Dispatches directly to installed upstream harnesses (<code>euroeval</code>, <code>astrideval</code>, <code>lm_eval</code>, <code>smlb</code>, <code>tt-text-judge</code>, <code>sv-open-data</code>) without re-implementing their scoring logic:</p>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Preview the zero-overlap Flagship suite (6 orthogonal benchmarks covering all 10 pillars, ~2.8-4.5 GPU-h on 1x H200)
-python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --preset flagship --mode full
-
-# Preview all 15 benchmarks in quick mode (dry-run default)
-python3 scripts/sv_eval.py run --model naiss-se/hemma-gemma-4-12b-v0.5 --mode quick --all
-
-# Execute the Flagship preset natively for all installed harnesses
-python3 scripts/sv_eval.py run \
-  --model naiss-se/hemma-gemma-4-12b-v0.5 \
-  --preset flagship \
-  --mode full \
-  --execute</pre></div>
-<h3>4. Compare Models Side-by-Side</h3>
-<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/sv_eval.py compare reports/base_quick.json reports/hemma_quick.json</pre></div></article>
+<p>For reasoning models, configure the endpoint&#x27;s reasoning parser and sufficient output budget; inspect truncations and empty final content. Do not retry unfavorable answers or change settings during a comparison. The smoke&#x27;s <code>compare</code> command compares only that smoke report format.</p>
+<h2>Larger evaluations on request</h2>
+<p>Use full runs for release qualification, leaderboard reporting, close rankings or an explicit request for comprehensive coverage. Passing the baseline does not automatically authorize or launch them. Read <a href="https://github.com/RenaissanceLabs-EU/skills/blob/main/sv-eval/references/full-runs.md">references/full-runs.md</a> for full EuroEval, native AstridEval campaigns and optional domain suites.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Explicit full core suite: EuroEval + AstridEval + grounded open-data evaluation.
+python3 scripts/sv_eval.py run --model MODEL_ID --mode full --preset core \
+  --commands /path/to/verified-full-commands.json --out reports/full-plan.json
+# Add --execute after inspecting the native plan and resource requirements.</pre></div>
+<p>Use <code>list</code> to inspect the catalog and <code>--benchmarks</code> for a specific selection. Keep source/dataset revisions, generation settings, judge configuration, checkpoint identity, deployment precision, runtime and result paths with every comparison. Do not turn missing/failed infrastructure into a model-quality zero or infer full benchmark scores from proxy correlations. Paper timing estimates exclude queueing, loading, compilation and judging overhead and are not runtime promises.</p></article>
     <aside class="side"><dl>
       <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/sv-eval</code></dd></div>
       <div><dt>Category</dt><dd>Evaluation &amp; Trust</dd></div>
       <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
       <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/sv_eval.py</code></li><li><code>tests/test_sv_eval.py</code></li></ul></dd></div>
-      <div><dt>Updated</dt><dd>2026-12-09</dd></div>
+      <div><dt>Updated</dt><dd>2026-12-11</dd></div>
     </dl></aside>
   </div>
 </div>

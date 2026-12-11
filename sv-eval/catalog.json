@@ -3,6 +3,15 @@
   "name": "sv-eval",
   "description": "Unified catalog of Swedish LLM evaluation benchmarks spanning NLU, grammar, facts, scholastic exams, clinical medicine, public-sector law, grounded RAG/statistics, editorial style, and safety.",
   "presets": {
+    "proxy_fast": {
+      "label": "Quick baseline: tiny language structure + flow, EuroEval-Quick-SV and AstridEval-Quick-SV",
+      "benchmarks": [
+        "tiny-language-structure",
+        "tiny-language-flow",
+        "euroeval-sv",
+        "astrideval"
+      ]
+    },
     "flagship": {
       "label": "NAISS Flagship Zero-Overlap Suite (~2.8-4.5 GPU-h / model on 1x H200)",
       "benchmarks": [
@@ -89,35 +98,85 @@
       "id": "euroeval-sv",
       "name": "EuroEval Swedish",
       "pillar": "reading_nlu",
-      "covers_pillars": ["grammar_blimp", "swedish_facts", "scholastic_hp", "reading_nlu", "instruction_klarsprak", "grounded_rag_stats"],
+      "covers_pillars": [
+        "grammar_blimp",
+        "swedish_facts",
+        "scholastic_hp",
+        "reading_nlu",
+        "instruction_klarsprak",
+        "grounded_rag_stats"
+      ],
       "upstream": "https://github.com/EuroEval/EuroEval",
-      "datasets": ["swerec", "scala-sv", "suc3", "multi-wiki-qa-sv", "swedn", "skolprov", "swedish-facts", "multi-ifeval-sv", "ragtruth-sv", "winogrande-sv", "zebra-puzzles-easy-sv", "multi-bfcl-sv", "wmt24pp-en-sv", "flores-en-sv", "valeu-sv"],
+      "datasets": [
+        "swerec",
+        "scala-sv",
+        "suc3",
+        "multi-wiki-qa-sv",
+        "swedn",
+        "skolprov",
+        "swedish-facts",
+        "multi-ifeval-sv",
+        "ragtruth-sv",
+        "winogrande-sv",
+        "zebra-puzzles-easy-sv",
+        "multi-bfcl-sv",
+        "wmt24pp-en-sv",
+        "flores-en-sv",
+        "valeu-sv"
+      ],
       "runner": "euroeval",
       "native_cmd": "euroeval --model {model} --language sv --evaluate-test-split",
-      "quick_cmd": "euroeval --model {model} --language sv --num-iterations 1 --dataset scala-sv --dataset skolprov --dataset swedish-facts",
+      "quick_cmd": "euroeval --model {model} --language sv --num-iterations 1 --dataset swedish-facts --dataset suc3 --dataset scala-sv --dataset multi-wiki-qa-sv",
       "license": "MIT",
-      "notes": "27-task de-facto standard European leaderboard suite for Swedish."
+      "notes": "27-task de-facto standard European leaderboard suite for Swedish.",
+      "quick_datasets": [
+        "swedish-facts",
+        "suc3",
+        "scala-sv",
+        "multi-wiki-qa-sv"
+      ]
     },
     {
       "id": "astrideval",
       "name": "AstridEval",
       "pillar": "swedish_facts",
-      "covers_pillars": ["swedish_facts", "scholastic_hp", "public_sector_law", "reading_nlu"],
+      "covers_pillars": [
+        "swedish_facts",
+        "scholastic_hp",
+        "public_sector_law",
+        "reading_nlu"
+      ],
       "upstream": "https://skills.renaissancelabs.eu/skill/astrideval/",
-      "datasets": ["astrideval-sv"],
-      "runner": "astrideval",
-      "native_cmd": "astrideval run --model {model}",
-      "quick_cmd": "astrideval run --model {model} --limit 5",
+      "datasets": [
+        "astrideval-sv"
+      ],
+      "runner": "astrid-campaign",
+      "native_cmd": "",
+      "quick_cmd": "",
       "license": "Open",
-      "notes": "Multi-category Swedish LLM evaluation campaign with traceable per-category scoring."
+      "notes": "Use a verified upstream runner/config selecting exactly the five quick modules and native grading. An arbitrary --limit or smoke run is not this preset. Configure argv through --commands. Full campaigns follow the astrideval skill.",
+      "requires_command_config": true,
+      "quick_modules": [
+        "values_survival",
+        "contextual_code",
+        "controlled_country_context",
+        "astrid_language",
+        "responsible_response"
+      ]
     },
     {
       "id": "svbench-v2",
       "name": "SV-bench-v2",
       "pillar": "scholastic_hp",
-      "covers_pillars": ["scholastic_hp", "reading_nlu", "swedish_facts"],
+      "covers_pillars": [
+        "scholastic_hp",
+        "reading_nlu",
+        "swedish_facts"
+      ],
       "upstream": "https://github.com/BirgerMoell/svbench-v2",
-      "datasets": ["svbench-v2 (12 tasks, Swedish port of FIN-bench-v2)"],
+      "datasets": [
+        "svbench-v2 (12 tasks, Swedish port of FIN-bench-v2)"
+      ],
       "runner": "lm_eval",
       "native_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks svbench_v2",
       "quick_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks svbench_v2 --limit 10",
@@ -128,9 +187,15 @@
       "id": "svea-eval",
       "name": "Svea-Eval",
       "pillar": "instruction_klarsprak",
-      "covers_pillars": ["instruction_klarsprak", "swedish_facts", "reading_nlu"],
+      "covers_pillars": [
+        "instruction_klarsprak",
+        "swedish_facts",
+        "reading_nlu"
+      ],
       "upstream": "https://github.com/BirgerMoell/svea-eval",
-      "datasets": ["svea-eval"],
+      "datasets": [
+        "svea-eval"
+      ],
       "runner": "custom",
       "native_cmd": "svea-eval --model {model}",
       "quick_cmd": "svea-eval --model {model} --quick",
@@ -141,9 +206,16 @@
       "id": "swedish-medical-benchmark",
       "name": "Swedish Medical Benchmark (SMLB)",
       "pillar": "medical_smlb",
-      "covers_pillars": ["medical_smlb"],
+      "covers_pillars": [
+        "medical_smlb"
+      ],
       "upstream": "https://github.com/BirgerMoell/swedish-medical-benchmark",
-      "datasets": ["SwedishDoctorsExam", "EmergencyMedicine", "GeneralPractioner", "PubMedQA-L-SWE"],
+      "datasets": [
+        "SwedishDoctorsExam",
+        "EmergencyMedicine",
+        "GeneralPractioner",
+        "PubMedQA-L-SWE"
+      ],
       "runner": "smlb",
       "native_cmd": "python run_llm/huggingface.py --model-name {model} --benchmarks SwedishDoctorsExam EmergencyMedicine GeneralPractioner PubMedQA-L-SWE",
       "quick_cmd": "python run_llm/huggingface.py --model-name {model} --benchmarks SwedishDoctorsExam --limit 10",
@@ -154,9 +226,13 @@
       "id": "euromedeval-sv",
       "name": "EuroMedEval (Swedish)",
       "pillar": "medical_smlb",
-      "covers_pillars": ["medical_smlb"],
+      "covers_pillars": [
+        "medical_smlb"
+      ],
       "upstream": "https://github.com/BirgerMoell/EuroMedEval",
-      "datasets": ["euromedeval-sv"],
+      "datasets": [
+        "euromedeval-sv"
+      ],
       "runner": "custom",
       "native_cmd": "euromedeval --model {model} --lang sv",
       "quick_cmd": "euromedeval --model {model} --lang sv --limit 10",
@@ -167,9 +243,13 @@
       "id": "complin-swe-blimp",
       "name": "COMPLIN / Swe-BLiMP",
       "pillar": "grammar_blimp",
-      "covers_pillars": ["grammar_blimp"],
+      "covers_pillars": [
+        "grammar_blimp"
+      ],
       "upstream": "https://github.com/BirgerMoell/complin",
-      "datasets": ["Swe-BLiMP"],
+      "datasets": [
+        "Swe-BLiMP"
+      ],
       "runner": "custom",
       "native_cmd": "complin eval --model {model} --lang sv",
       "quick_cmd": "complin eval --model {model} --lang sv --limit 20",
@@ -180,9 +260,20 @@
       "id": "superlim-2",
       "name": "SuperLim 2.0",
       "pillar": "reading_nlu",
-      "covers_pillars": ["reading_nlu", "grammar_blimp"],
+      "covers_pillars": [
+        "reading_nlu",
+        "grammar_blimp"
+      ],
       "upstream": "https://github.com/spraakbanken/SuperLim-2",
-      "datasets": ["absabank-imm", "dalaj-ged", "swenli", "swewinogender", "swefracas", "swesat-synonyms", "swefaq"],
+      "datasets": [
+        "absabank-imm",
+        "dalaj-ged",
+        "swenli",
+        "swewinogender",
+        "swefracas",
+        "swesat-synonyms",
+        "swefaq"
+      ],
       "runner": "lm_eval",
       "native_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks superlim",
       "quick_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks superlim --limit 10",
@@ -193,9 +284,19 @@
       "id": "swesat-hp",
       "name": "Högskoleprovet / SweSAT",
       "pillar": "scholastic_hp",
-      "covers_pillars": ["scholastic_hp"],
+      "covers_pillars": [
+        "scholastic_hp"
+      ],
       "upstream": "https://github.com/elitan/hp-ai-benchmark",
-      "datasets": ["SweSAT-1.0", "HP-ORD", "HP-MEK", "HP-LÄS", "HP-XYZ", "HP-NOG", "HP-DTK"],
+      "datasets": [
+        "SweSAT-1.0",
+        "HP-ORD",
+        "HP-MEK",
+        "HP-LÄS",
+        "HP-XYZ",
+        "HP-NOG",
+        "HP-DTK"
+      ],
       "runner": "custom",
       "native_cmd": "hp-benchmark --model {model}",
       "quick_cmd": "hp-benchmark --model {model} --limit 10",
@@ -206,9 +307,13 @@
       "id": "swedish-facts-v1",
       "name": "Swedish Facts (LiU-NLP)",
       "pillar": "swedish_facts",
-      "covers_pillars": ["swedish_facts"],
+      "covers_pillars": [
+        "swedish_facts"
+      ],
       "upstream": "https://huggingface.co/datasets/liu-nlp/swedish-facts-v1",
-      "datasets": ["liu-nlp/swedish-facts-v1"],
+      "datasets": [
+        "liu-nlp/swedish-facts-v1"
+      ],
       "runner": "euroeval",
       "native_cmd": "euroeval --model {model} --language sv --dataset swedish-facts",
       "quick_cmd": "euroeval --model {model} --language sv --dataset swedish-facts --num-iterations 1",
@@ -219,9 +324,17 @@
       "id": "swedish-decision-bench",
       "name": "SwedishDecisionBench / Myndighetsagenter",
       "pillar": "public_sector_law",
-      "covers_pillars": ["public_sector_law"],
+      "covers_pillars": [
+        "public_sector_law"
+      ],
       "upstream": "https://github.com/BirgerMoell/myndighetsagenter",
-      "datasets": ["CSN", "ÖKS", "ÖNH", "Skolinspektionen", "naiss-se/svenska-rl"],
+      "datasets": [
+        "CSN",
+        "ÖKS",
+        "ÖNH",
+        "Skolinspektionen",
+        "naiss-se/svenska-rl"
+      ],
       "runner": "custom",
       "native_cmd": "python3 eval_decision_bench.py --model {model}",
       "quick_cmd": "python3 eval_decision_bench.py --model {model} --limit 10",
@@ -232,9 +345,16 @@
       "id": "tt-text-judge",
       "name": "TT-Text-Judge & Språklint",
       "pillar": "style_slop_tt",
-      "covers_pillars": ["style_slop_tt", "instruction_klarsprak"],
+      "covers_pillars": [
+        "style_slop_tt",
+        "instruction_klarsprak"
+      ],
       "upstream": "https://github.com/BirgerMoell/tt-text-judge",
-      "datasets": ["TT-språket 30 rules", "RenaissanceLabs-EU/spraklint", "BirgerMoell/svenska-slopdetektor"],
+      "datasets": [
+        "TT-språket 30 rules",
+        "RenaissanceLabs-EU/spraklint",
+        "BirgerMoell/svenska-slopdetektor"
+      ],
       "runner": "tt_judge",
       "native_cmd": "python3 scripts/tt_judge.py score --input outputs.jsonl",
       "quick_cmd": "python3 scripts/tt_judge.py score --input outputs.jsonl --runs 1",
@@ -245,9 +365,17 @@
       "id": "europa-eval-sv",
       "name": "Europa-Eval / Reasoning / Alignment (SV)",
       "pillar": "safety_alignment",
-      "covers_pillars": ["safety_alignment", "scholastic_hp", "reading_nlu"],
+      "covers_pillars": [
+        "safety_alignment",
+        "scholastic_hp",
+        "reading_nlu"
+      ],
       "upstream": "https://github.com/BirgerMoell/europa-alignment",
-      "datasets": ["europa-eval (sv)", "europa-reasoning (sv)", "europa-alignment (sv)"],
+      "datasets": [
+        "europa-eval (sv)",
+        "europa-reasoning (sv)",
+        "europa-alignment (sv)"
+      ],
       "runner": "custom",
       "native_cmd": "europa-eval --model {model} --lang sv",
       "quick_cmd": "europa-eval --model {model} --lang sv --limit 10",
@@ -258,9 +386,16 @@
       "id": "global-mmlu-belebele-sv",
       "name": "Global-MMLU-sv & Belebele-sv",
       "pillar": "reading_nlu",
-      "covers_pillars": ["reading_nlu", "swedish_facts"],
+      "covers_pillars": [
+        "reading_nlu",
+        "swedish_facts"
+      ],
       "upstream": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
-      "datasets": ["CohereLabs/Global-MMLU (sv)", "facebook/belebele (swe_Latn)", "facebook/flores (swe_Latn)"],
+      "datasets": [
+        "CohereLabs/Global-MMLU (sv)",
+        "facebook/belebele (swe_Latn)",
+        "facebook/flores (swe_Latn)"
+      ],
       "runner": "lm_eval",
       "native_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks global_mmlu_full_sv,belebele_swe_Latn",
       "quick_cmd": "lm_eval --model vllm --model_args pretrained={model} --tasks global_mmlu_full_sv,belebele_swe_Latn --limit 10",
@@ -271,14 +406,54 @@
       "id": "sv-open-data-eval",
       "name": "SV-Open-Data Dynamic Eval (Kolada v3 + SCB v2)",
       "pillar": "grounded_rag_stats",
-      "covers_pillars": ["grounded_rag_stats"],
+      "covers_pillars": [
+        "grounded_rag_stats"
+      ],
       "upstream": "https://skills.renaissancelabs.eu/skill/sv-open-data/",
-      "datasets": ["Kolada API v3 (290 kommuner, 21 regioner)", "SCB PxWebAPI 2.0 (CC0)"],
+      "datasets": [
+        "Kolada API v3 (290 kommuner, 21 regioner)",
+        "SCB PxWebAPI 2.0 (CC0)"
+      ],
       "runner": "sv_open_data",
       "native_cmd": "python3 build_dataset.py --source both --format rlvr --n 50 --out eval_sv_open_data.jsonl",
       "quick_cmd": "python3 build_dataset.py --source both --format rlvr --n 5 --out eval_sv_open_data_quick.jsonl",
       "license": "CC0 / Källa: Kolada",
       "notes": "Fresh, uncontaminated 2024–2026 Swedish municipal & national numerical reasoning and abstention."
+    },
+    {
+      "id": "tiny-language-structure",
+      "name": "Tiny Swedish language structure",
+      "pillar": "grammar_blimp",
+      "covers_pillars": [
+        "grammar_blimp"
+      ],
+      "upstream": "references/baseline.md",
+      "datasets": [
+        "versioned tiny-evaluation fixtures"
+      ],
+      "runner": "configured",
+      "native_cmd": "",
+      "quick_cmd": "",
+      "requires_command_config": true,
+      "notes": "Use the intended versioned structure evaluator; report its item counts, deterministic scores and composite separately. Do not silently substitute tokenizer-only diagnostics, 30-probe smoke or an unrelated named suite."
+    },
+    {
+      "id": "tiny-language-flow",
+      "name": "Tiny Swedish language flow",
+      "pillar": "style_slop_tt",
+      "covers_pillars": [
+        "style_slop_tt"
+      ],
+      "upstream": "references/baseline.md",
+      "datasets": [
+        "versioned tiny-evaluation fixtures"
+      ],
+      "runner": "configured",
+      "native_cmd": "",
+      "quick_cmd": "",
+      "requires_command_config": true,
+      "notes": "Use the intended versioned flow evaluator and pinned reference passages. Report per-token surprisal variation, burstiness, within-sentence slope and generated/reference distances separately from structural accuracy. Requires prompt logprobs; unsupported metrics remain missing."
     }
-  ]
+  ],
+  "default_preset": "proxy_fast"
 }

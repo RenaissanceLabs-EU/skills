@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-11",
   "count": 20,
   "skills": [
     {
@@ -253,9 +253,9 @@
     },
     {
       "name": "sv-eval",
-      "title": "`sv-eval` \u2014 Unified Swedish LLM Evaluation Suite",
-      "tagline": "One Swedish LLM evaluation suite to rule them all: 15 benchmarks across 10 capability pillars, a built-in zero-dependency 30-probe Quick Mode (<60s), and native orchestration of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, and TT-Text-Judge.",
-      "description": "One Swedish LLM evaluation suite to rule them all: catalogs 15 Swedish benchmarks across 10 capability pillars, includes a native zero-dependency 30-probe Quick Mode (<60s) for instant sanity checks on any OpenAI-compatible endpoint, and orchestrates native full or quick runs of EuroEval, AstridEval, SV-bench-v2, SuperLim 2.0, SMLB, TT-Text-Judge, and sv-open-data.",
+      "title": "Swedish model evaluation",
+      "tagline": "Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.",
+      "description": "Evaluate Swedish language models with a quick baseline covering tiny language structure, tiny language flow, EuroEval-Quick-SV and AstridEval-Quick-SV. Plan and run verified native harnesses, retain separate scores and coverage, and expand to full benchmarks when requested.",
       "category": "Evaluation & Trust",
       "license_label": "MIT",
       "scripts": [
