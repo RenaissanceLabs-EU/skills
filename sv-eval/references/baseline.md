@@ -17,12 +17,12 @@ A combined runner may calculate both components in one invocation. Configure a s
 The built-in quick command selects exactly:
 
 ```bash
-euroeval --model MODEL_ID --language sv --num-iterations 1 \
+euroeval --model MODEL_ID --num-iterations 1 \
   --dataset swedish-facts --dataset suc3 --dataset scala-sv \
   --dataset multi-wiki-qa-sv
 ```
 
-These cover closed-book Swedish facts, NER, grammatical acceptability and grounded reading comprehension. Retain the native task metrics; do not average incomparable raw metrics without the specified aggregation. Pin the harness/data and record whether dev or test splits were evaluated. For an OpenAI-compatible endpoint, verify that installed release's `euroeval --help` and configure its supported API options in the command file; the orchestrator does not infer a hosted/local backend.
+Explicit dataset selections already identify the language; current EuroEval rejects combining them with `--language`. These cover closed-book Swedish facts, NER, grammatical acceptability and grounded reading comprehension. Retain the native task metrics; do not average incomparable raw metrics without the specified aggregation. Pin the harness/data and record whether dev or test splits were evaluated. For an OpenAI-compatible endpoint, verify that installed release's `euroeval --help` and configure its supported API options in the command file; the orchestrator does not infer a hosted/local backend.
 
 ## AstridEval-Quick-SV
 

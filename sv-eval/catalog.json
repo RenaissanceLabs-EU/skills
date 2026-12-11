@@ -126,7 +126,7 @@
       ],
       "runner": "euroeval",
       "native_cmd": "euroeval --model {model} --language sv --evaluate-test-split",
-      "quick_cmd": "euroeval --model {model} --language sv --num-iterations 1 --dataset swedish-facts --dataset suc3 --dataset scala-sv --dataset multi-wiki-qa-sv",
+      "quick_cmd": "euroeval --model {model} --num-iterations 1 --dataset swedish-facts --dataset suc3 --dataset scala-sv --dataset multi-wiki-qa-sv",
       "license": "MIT",
       "notes": "27-task de-facto standard European leaderboard suite for Swedish.",
       "quick_datasets": [

@@ -50,6 +50,7 @@ class TestSvEval(unittest.TestCase):
         self.assertTrue(all(p["mode"] == "quick" for p in plan))
         euro = next(p for p in plan if p["id"] == "euroeval-sv")
         self.assertEqual([euro["argv"][i+1] for i,v in enumerate(euro["argv"]) if v == "--dataset"], ["swedish-facts", "suc3", "scala-sv", "multi-wiki-qa-sv"])
+        self.assertNotIn("--language", euro["argv"])
         self.assertEqual(next(p for p in plan if p["id"] == "astrideval")["status"], "NEEDS_CONFIG")
 
     def test_explicit_full_removes_proxy_subset(self):
