@@ -38,6 +38,7 @@ CATEGORY = {
     "explainer-video": ("Media & Teaching", "media"),
     "volunteer-gpu": ("Compute & Community", "compute"),
     "open-data": ("Data & Hub", "data"),
+    "renaissance-skill-finder": ("Agent Skill", "other"),
 }
 
 TAGLINE = {
@@ -59,6 +60,7 @@ TAGLINE = {
     "sv-eval": "Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.",
     "volunteer-gpu": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Smart's EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.",
     "open-data": "Fetch live official national & municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.",
+    "renaissance-skill-finder": "Meta-skill and live catalog router for skills.renaissancelabs.eu: discover, rank, and recommend Renaissance Labs AI lab skills on demand via skills.json with zero dependencies.",
 }
 
 
@@ -219,7 +221,7 @@ def discover_skills():
                 "scripts": scripts,
                 "tests": tests,
                 "lines": len(raw.splitlines()),
-                "body_html": md_to_html(re.sub(r"\]\((references/[^)]+)\)", lambda m: f"]({REPO}/blob/main/{entry}/{m.group(1)})", body) if entry == "sv-eval" else body),
+                "body_html": md_to_html(re.sub(r"\]\((references/[^)]+)\)", lambda m: f"]({REPO}/blob/main/{entry}/{m.group(1)})", body) if entry in ("sv-eval", "renaissance-skill-finder") else body),
                 "url": f"/skill/{name}/",
                 "github_url": f"{REPO}/tree/main/{entry}",
                 "raw_url": f"https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/{entry}/SKILL.md",

@@ -24,6 +24,7 @@ with instructions for the agent, plus any scripts it needs.
 | [explainer-video](explainer-video/) | Narrated explainer videos made entirely in code, in English or Swedish: `script.json` holds the narration, a voice (local Kokoro or Supertonic, macOS `say`, or ElevenLabs) reads it and writes the start and end of every sentence, and React/SVG scenes in Remotion are cued from those timings. Ships a tested starter project, review stills, a speech-recognition check of the voice, a memory-guarded render, `.srt` captions and chapters. |
 | [volunteer-gpu](volunteer-gpu/) | Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring a complete active path for [Dan Saattrup Smart](https://labs.renaissancelabs.eu/people/dan-saattrup-smart/)'s [EuroEval](https://euroeval.com/) Volunteer Worker (hard GPU-hour budget caps, strict container isolation, WAF-safe broker setup) and a zero-dependency helper CLI for humans and agents. |
 | [open-data](open-data/) | Multilingual zero-dependency open government statistics CLI launching with Sweden (Kolada API v3 + SCB PxWebAPI 2.0, CC0), Denmark (Danmarks Statistik StatBank API v1), and Norway (SSB PxWebAPI 2.0, NLOD/CC-BY 4.0) — extensible to all countries — generating 100% Python-verified RLVR and grounded Table-RAG datasets with provenance and QC receipts. |
+| [renaissance-skill-finder](renaissance-skill-finder/) | Meta-skill and live catalog router for [skills.renaissancelabs.eu](https://skills.renaissancelabs.eu/): queries the live `skills.json` directory with a zero-dependency Python CLI, ranks matching skills across all lanes, and recommends install commands only after explicit user approval. |
 
 Site: https://skills.renaissancelabs.eu (built into `docs/` with `python3 tools/build.py`).
 
@@ -33,7 +34,7 @@ For Claude Code, link or copy a skill folder into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/RenaissanceLabs-EU/skills.git
-for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge sv-open-data sv-eval metabench explainer-video volunteer-gpu open-data; do
+for s in astrideval hf-dataset-search hf-model-search hf-people-search grader-audit dataset-quality multilingual-dataset-quality lora-subspace benchmark-search language-probe train-at-home nemotron-personas-builder tt-text-judge sv-open-data sv-eval metabench explainer-video volunteer-gpu open-data renaissance-skill-finder; do
   ln -s "$PWD/skills/$s" ~/.claude/skills/$s
 done
 ```

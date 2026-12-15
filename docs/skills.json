@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11",
-  "count": 20,
+  "generated": "2026-12-15",
+  "count": 21,
   "skills": [
     {
       "name": "astrideval",
@@ -250,6 +250,23 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/public-release-check",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/public-release-check/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/public-release-check/"
+    },
+    {
+      "name": "renaissance-skill-finder",
+      "title": "Renaissance Labs Skill Finder",
+      "tagline": "Meta-skill and live catalog router for skills.renaissancelabs.eu: discover, rank, and recommend Renaissance Labs AI lab skills on demand via skills.json with zero dependencies.",
+      "description": "Use for AI lab, evaluation, Hugging Face Hub, Nordic/Swedish open-data, dataset-quality, RL grader auditing, local Apple Silicon LLM training, volunteer GPU compute, pre-publication audit, or narrated explainer-video requests where a Renaissance Labs skill (skills.renaissancelabs.eu) might help, even if the user did not ask for a skill. Trigger on Hugging Face dataset/model/org search, AI benchmark discovery, lm-eval/EuroEval/AstridEval, Swedish LLM evaluation or TT-spr\u00e5ket judging, dataset quality or multilingual grammar scoring, RL/Harbor/Lean grader auditing, tokenizer fertility or LoRA subspace analysis, SCB/Kolada/SSB/StatBank open statistics, NeMo synthetic personas, MLX QLoRA fine-tuning on Mac, EuroEval volunteer GPU donation, pre-release OPSEC/rigor checks, or Remotion narrated explainer videos. Do not use for generic web apps, UI styling, ordinary CRUD/SQL, or unrelated tasks.",
+      "category": "Agent Skill",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/find_renaissance_skill.py"
+      ],
+      "tests": [
+        "tests/test_find_renaissance_skill.py"
+      ],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/renaissance-skill-finder",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/renaissance-skill-finder/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/renaissance-skill-finder/"
     },
     {
       "name": "sv-eval",
