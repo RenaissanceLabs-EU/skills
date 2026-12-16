@@ -37,6 +37,7 @@ CATEGORY = {
     "sv-eval": ("Evaluation & Trust", "trust"),
     "explainer-video": ("Media & Teaching", "media"),
     "volunteer-gpu": ("Compute & Community", "compute"),
+    "supercomputers": ("Compute & Community", "compute"),
     "open-data": ("Data & Hub", "data"),
     "renaissance-skill-finder": ("Agent Skill", "other"),
 }
@@ -59,6 +60,7 @@ TAGLINE = {
     "sv-open-data": "Fetch live Swedish municipal & national statistics from Kolada API v3 and SCB PxWebAPI 2.0 and compile 100% Python-verified Swedish SFT, GRPO/RLVR, and table-RAG datasets.",
     "sv-eval": "Quick Swedish evaluation baseline: tiny language structure and flow, EuroEval-Quick-SV and AstridEval-Quick-SV, with explicit full-suite run instructions.",
     "volunteer-gpu": "Donate idle GPU compute (Docker workstations or rootless Apptainer + SLURM HPC clusters) to open AI evaluation, featuring Dan Saattrup Smart's EuroEval Volunteer Worker with hard GPU-hour budget caps and an isolation audit CLI.",
+    "supercomputers": "Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status & SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.",
     "open-data": "Fetch live official national & municipal statistics from open government APIs (launching with Sweden Kolada/SCB, Denmark StatBank, and Norway SSB PxWebAPI 2.0; extensible to all languages) and compile 100% Python-verified multilingual RLVR and grounded Table-RAG datasets.",
     "renaissance-skill-finder": "Meta-skill and live catalog router for skills.renaissancelabs.eu: discover, rank, and recommend Renaissance Labs AI lab skills on demand via skills.json with zero dependencies.",
 }

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15",
-  "count": 21,
+  "generated": "2026-12-16",
+  "count": 22,
   "skills": [
     {
       "name": "astrideval",
@@ -267,6 +267,21 @@
       "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/renaissance-skill-finder",
       "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/renaissance-skill-finder/SKILL.md",
       "url": "https://skills.renaissancelabs.eu/skill/renaissance-skill-finder/"
+    },
+    {
+      "name": "supercomputers",
+      "title": "`supercomputers` \u2014 European & Nordic AI Supercomputer Operations",
+      "tagline": "Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status & SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.",
+      "description": "Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) reliably from the terminal or an AI coding agent. Use when checking live cluster/login-node system status, configuring SSH multiplexing or short-lived certificates, writing SLURM job scripts for multi-GPU training or vLLM inference, managing project/scratch/flash storage and Hugging Face caches, loading CUDA/ROCm toolchains, or debugging common HPC failures.",
+      "category": "Compute & Community",
+      "license_label": "MIT",
+      "scripts": [
+        "scripts/cluster_status.py"
+      ],
+      "tests": [],
+      "github_url": "https://github.com/RenaissanceLabs-EU/skills/tree/main/supercomputers",
+      "raw_url": "https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/supercomputers/SKILL.md",
+      "url": "https://skills.renaissancelabs.eu/skill/supercomputers/"
     },
     {
       "name": "sv-eval",

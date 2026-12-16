@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>supercomputers · Renaissance Labs Skills</title>
+<meta name="description" content="Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status &amp; SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/supercomputers/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="supercomputers · Renaissance Labs Skills">
+<meta property="og:description" content="Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status &amp; SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/supercomputers/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://skills.renaissancelabs.eu/assets/og/supercomputers.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="supercomputers — Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status &amp; SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="supercomputers · Renaissance Labs Skills">
+<meta name="twitter:description" content="Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status &amp; SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.">
+<meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/supercomputers.png">
+<meta name="twitter:image:alt" content="supercomputers — Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) with live status &amp; SSH checks, ControlMaster/certificate auth, storage/cache hygiene, and SLURM templates.">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>supercomputers</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Compute &amp; Community</p>
+    <h1 style="max-width:22ch;">supercomputers</h1>
+    <p class="lede">Operate European and Nordic AI supercomputers (NAISS Berzelius, EuroHPC LUMI, and EuroHPC Leonardo) reliably from the terminal or an AI coding agent. Use when checking live cluster/login-node system status, configuring SSH multiplexing or short-lived certificates, writing SLURM job scripts for multi-GPU training or vLLM inference, managing project/scratch/flash storage and Hugging Face caches, loading CUDA/ROCm toolchains, or debugging common HPC failures.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/supercomputers">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/supercomputers/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill supercomputers</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/supercomputers ~/.claude/skills/supercomputers</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/supercomputers ~/.codex/skills/supercomputers</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/supercomputers/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Practical, field-tested reference and live status CLI for running AI training, reinforcement learning, and evaluation workloads on three major European GPU supercomputers:</p>
+<div class="twrap"><table class="t"><thead><tr><th>Cluster</th><th>Operator &amp; Location</th><th>GPUs per Node</th><th>Auth &amp; Login</th><th>Sub-Skill Reference</th></tr></thead><tbody><tr><td><strong>Berzelius</strong> (Hopper &amp; Ampere)</td><td>NAISS / NSC, Linköping University (SE)</td><td>8× NVIDIA H200 (141 GB) / 8× A100 (40/80 GB)</td><td>Password + TOTP (SSH <code>ControlMaster</code>)</td><td>[references/berzelius.md](references/berzelius.md)</td></tr><tr><td><strong>LUMI</strong></td><td>EuroHPC / CSC, Kajaani (FI)</td><td>4× AMD MI250X (8 GCDs × 64 GB HBM2e)</td><td>SSH key (<code>ed25519</code>)</td><td>[references/lumi.md](references/lumi.md)</td></tr><tr><td><strong>Leonardo</strong></td><td>EuroHPC / CINECA, Bologna (IT)</td><td>4× NVIDIA A100 SXM4 (64 GB)</td><td>12h <code>step ssh</code> certificate</td><td>[references/leonardo.md](references/leonardo.md)</td></tr></tbody></table></div>
+<p>---</p>
+<h2>1. Check Live Cluster Status Before Debugging SSH</h2>
+<p>When SSH hangs, returns <code>Connection refused</code>, or prints *&quot;This login node is currently not available&quot;*, <strong>always check the official status page and individual login nodes first</strong> — running SLURM jobs are typically unaffected during login-node maintenance or emergency security closures.</p>
+<p>Run the bundled zero-dependency status checker:</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash"># Check live status pages + TCP port 22 reachability for all three clusters:
+python3 scripts/cluster_status.py
+
+# Check a single cluster:
+python3 scripts/cluster_status.py --cluster berzelius
+python3 scripts/cluster_status.py --cluster lumi
+python3 scripts/cluster_status.py --cluster leonardo
+
+# Machine-readable JSON output for agents/scripts:
+python3 scripts/cluster_status.py --json</pre></div>
+<p>Official status pages:</p>
+<ul>
+<li><strong>Berzelius (NSC):</strong> https://www.nsc.liu.se/systemstatus/</li>
+<li><strong>LUMI (CSC):</strong> https://status.lumi-supercomputer.eu/</li>
+<li><strong>Leonardo (CINECA):</strong> https://status.hpc.cineca.it/</li>
+</ul>
+<p>---</p>
+<h2>2. Universal HPC-AI Rules (All Three Clusters)</h2>
+<p>1. **Use SSH <code>ControlMaster</code> multiplexing + non-interactive probes:** Configure <code>ControlMaster auto</code> + <code>ControlPersist 12h</code> in <code>~/.ssh/config</code> so agents and scripts reuse one authenticated session. Always guard automated commands with <code>ssh -o BatchMode=yes -o ConnectTimeout=5 &lt;alias&gt; true</code> so expired sessions fail cleanly instead of hanging on a password prompt. If a login node dies mid-session, clear the stale socket with <code>ssh -O exit &lt;alias&gt;</code>. 2. **Never put Hugging Face, <code>uv</code>, <code>pip</code>, <code>triton</code>, or <code>vllm</code> caches in <code>$HOME</code>:** Home directories have tight quotas (often 20–50 GB) and small inode limits. Always export <code>HF_HOME</code>, <code>UV_CACHE_DIR</code>, <code>TRITON_CACHE_DIR</code>, <code>TORCHINDUCTOR_CACHE_DIR</code>, <code>FLASHINFER_WORKSPACE_DIR</code>, and <code>VLLM_CACHE_ROOT</code> to project storage or node-local <code>$TMPDIR</code>. 3. <strong>Pre-stage weights and packages on clusters with offline compute nodes:</strong> Leonardo compute nodes have <strong>no outbound internet access</strong> — download Hugging Face snapshots, datasets, and wheels on the login node (or a data-transfer node) first, then set <code>HF_HUB_OFFLINE=1</code> inside SLURM jobs. 4. **Keep JIT compilers (<code>nvcc</code>, <code>CUDA_HOME</code>, <code>ninja</code>) on <code>PATH</code> for <code>vLLM</code> / FlashInfer / DeepGEMM:** Invoking <code>/path/to/venv/bin/vllm</code> directly without prepending <code>/path/to/venv/bin</code> to <code>PATH</code> and loading the cluster CUDA module causes <code>FileNotFoundError: &#x27;ninja&#x27;</code> or disabled FlashInfer/DeepGEMM kernels. 5. <strong>Check GPU-hour quotas before launching multi-node sweeps:</strong></p>
+<ul>
+<li>Berzelius: <code>projinfo -p &lt;project&gt;</code></li>
+<li>LUMI: <code>lumi-workspaces</code></li>
+<li>Leonardo: <code>saldo -b</code></li>
+</ul>
+<p>---</p>
+<h2>3. Cluster Sub-Skills (Load When Targeting a Specific Cluster)</h2>
+<ul>
+<li><strong>Berzelius (NAISS / NSC):</strong> Read [references/berzelius.md](references/berzelius.md) for Hopper (<code>berzelius-hopper1</code>/<code>hopper2</code>, 8× H200 141 GB) vs. Ampere (<code>berzelius1</code>/<code>berzelius2</code>), <code>nsc.liu.se/systemstatus</code> triage, <code>buildenv-gcccuda</code> module loading, <code>/proj</code> &amp; <code>$TMPDIR</code> layout, and ready-to-use SLURM templates.</li>
+<li><strong>LUMI (EuroHPC / CSC):</strong> Read [references/lumi.md](references/lumi.md) for AMD MI250X (<code>small-g</code> / <code>standard-g</code> / <code>dev-g</code>), Singularity/ROCm containers, <code>/flash</code> vs <code>/scratch</code> vs <code>/projappl</code>, mandatory Cray bind mounts, and serving <code>vLLM</code> on 64 GB GCDs.</li>
+<li><strong>Leonardo (EuroHPC / CINECA):</strong> Read [references/leonardo.md](references/leonardo.md) for <code>step ssh</code> 12-hour certificate login, <code>boost_usr_prod</code> (4× A100 64 GB), offline compute-node staging (<code>HF_HUB_OFFLINE=1</code>), <code>$WORK</code> / <code>$SCRATCH</code>, and <code>saldo -b</code>.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/supercomputers</code></dd></div>
+      <div><dt>Category</dt><dd>Compute &amp; Community</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/cluster_status.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-16</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>
