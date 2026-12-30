@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>synthetic-training-data · Renaissance Labs Skills</title>
+<meta name="description" content="Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/synthetic-training-data/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="synthetic-training-data · Renaissance Labs Skills">
+<meta property="og:description" content="Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/synthetic-training-data/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://skills.renaissancelabs.eu/assets/og/synthetic-training-data.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="synthetic-training-data — Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="synthetic-training-data · Renaissance Labs Skills">
+<meta name="twitter:description" content="Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.">
+<meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/synthetic-training-data.png">
+<meta name="twitter:image:alt" content="synthetic-training-data — Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>synthetic-training-data</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Data &amp; Hub</p>
+    <h1 style="max-width:22ch;">synthetic-training-data</h1>
+    <p class="lede">Build and verify synthetic training data for structured extraction, contrastive routing pairs, preference pairs and arithmetic rewards. Use seeded fixtures to test schemas, then design task-specific data with independent validation and provenance.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/synthetic-training-data">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/synthetic-training-data/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill synthetic-training-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/synthetic-training-data ~/.claude/skills/synthetic-training-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/synthetic-training-data ~/.codex/skills/synthetic-training-data</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/synthetic-training-data/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Use the offline generator to exercise a pipeline with invented orders. It writes JSONL to stdout.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/synthetic_training_data.py contrast --count 10 --seed 42 &gt; contrast.jsonl
+python3 scripts/synthetic_training_data.py preference --count 20 &gt; pairs.jsonl</pre></div>
+<ul>
+<li>Use extraction for literal fields, arithmetic for exact answers, contrast for paired intent changes and preference for a correct and an off-by-one answer. Contrast emits two rows per group.</li>
+<li>For a new domain, first define the output contract and failure modes. Sample source scenarios, derive gold answers independently, and vary wording and distractors. Keep all variants of a source in one split using meta.group.</li>
+<li>Use Renaissance Train design for a public task-specific draft, open-data for grounded tables and nemotron-personas-builder for simulated users. Record source, license, prompt version, generator, seed and reviewer for each batch.</li>
+<li>Check every deterministic answer against its source. Verify rejected answers really fail. Audit label balance, duplicates, privacy signals, template shortcuts and overlap with real evaluation examples using dataset-quality. Review ambiguous cases manually.</li>
+<li>Do not use these repetitive fixtures as evidence of generalization. Preference rows need a preference trainer. Training on synthetic records requires independent real-world tests.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/synthetic-training-data</code></dd></div>
+      <div><dt>Category</dt><dd>Data &amp; Hub</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/synthetic_training_data.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-30</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

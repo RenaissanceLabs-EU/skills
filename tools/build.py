@@ -20,6 +20,8 @@ TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
 
 CATEGORY = {
+    "training-strategy": ("Compute & Community", "compute"),
+    "synthetic-training-data": ("Data & Hub", "data"),
     "astrideval": ("Evaluation & Trust", "trust"),
     "benchmark-search": ("Evaluation & Trust", "trust"),
     "metabench": ("Evaluation & Trust", "trust"),
@@ -43,6 +45,8 @@ CATEGORY = {
 }
 
 TAGLINE = {
+    "training-strategy": "Choose a training method using data, reward signals and measured GPU constraints.",
+    "synthetic-training-data": "Generate reproducible extraction, contrast, arithmetic and preference examples with source groups.",
     "astrideval": "Run and safely resume Swedish model evaluations with the native AstridEval runner, then compare every category with traceable scores and coverage.",
     "benchmark-search": "Find AI evaluations across registries and benchmark catalogs — multilingual search, purpose-aware ranking and evaluation planning.",
     "metabench": "Lean runner and native result-file reader for lm-eval and EuroEval: one Hugging Face model ID, a JSON benchmark list, and one table with harness versions (fails loud, zero regexes).",

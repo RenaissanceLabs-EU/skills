@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>training-strategy · Renaissance Labs Skills</title>
+<meta name="description" content="Choose a training method using data, reward signals and measured GPU constraints.">
+<link rel="canonical" href="https://skills.renaissancelabs.eu/skill/training-strategy/">
+<meta property="og:site_name" content="Renaissance Labs · Skills">
+<meta property="og:title" content="training-strategy · Renaissance Labs Skills">
+<meta property="og:description" content="Choose a training method using data, reward signals and measured GPU constraints.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skills.renaissancelabs.eu/skill/training-strategy/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://skills.renaissancelabs.eu/assets/og/training-strategy.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="training-strategy — Choose a training method using data, reward signals and measured GPU constraints.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="training-strategy · Renaissance Labs Skills">
+<meta name="twitter:description" content="Choose a training method using data, reward signals and measured GPU constraints.">
+<meta name="twitter:image" content="https://skills.renaissancelabs.eu/assets/og/training-strategy.png">
+<meta name="twitter:image:alt" content="training-strategy — Choose a training method using data, reward signals and measured GPU constraints.">
+<link rel="icon" href="/assets/favicon.png">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=fb6a2417">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="/"><img src="/assets/mark.png" alt="" width="26" height="26"><span>Renaissance Labs &middot; Skills</span></a>
+  <nav aria-label="Main">
+    <a href="/">Directory</a>
+    <a href="#how">How it works</a>
+    <a class="ext" href="https://practice.renaissancelabs.eu/">Practice</a>
+    <a class="ext" href="https://math.renaissancelabs.eu/">Math</a>
+    <a class="ext" href="https://code.renaissancelabs.eu/">Code</a>
+    <a class="ext" href="https://labs.renaissancelabs.eu/">Labs</a>
+    <a class="ext" href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Skills</a> / <span>training-strategy</span></p>
+  <header class="hero" style="padding-top:16px;padding-bottom:18px;">
+    <p class="eyebrow">Compute &amp; Community</p>
+    <h1 style="max-width:22ch;">training-strategy</h1>
+    <p class="lede">Choose a baseline and post-training algorithm from a user task, demonstrations, preference pairs, verifier quality, privacy, GPU memory, measured throughput and compute budget. Compare retrieval, classifiers, LoRA SFT, DPO and verifiable RL.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/RenaissanceLabs-EU/skills/tree/main/training-strategy">View on GitHub</a>
+      <a class="btn ghost" href="https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/training-strategy/SKILL.md">Raw SKILL.md</a>
+    </div>
+  </header>
+  <div class="install-box">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" role="tab" aria-selected="true">npx skills</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Claude Code</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Codex / OpenCode</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Raw / Any Agent</button>
+  </div>
+  <div class="pane"><div class="codebox"><button class="copy" type="button">Copy</button><pre>npx skills add RenaissanceLabs-EU/skills --skill training-strategy</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/training-strategy ~/.claude/skills/training-strategy</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>git clone https://github.com/RenaissanceLabs-EU/skills.git ~/.renaissance-skills
+ln -s ~/.renaissance-skills/training-strategy ~/.codex/skills/training-strategy</pre></div></div>
+  <div class="pane" hidden><div class="codebox"><button class="copy" type="button">Copy</button><pre>curl -fsSL https://raw.githubusercontent.com/RenaissanceLabs-EU/skills/main/training-strategy/SKILL.md</pre></div></div>
+</div>
+  <div class="detail-grid">
+    <article class="prose"><p>Translate a task into the smallest experiment that can change a decision. Ask about missing constraints only when they affect the next step. Use measured hardware performance for budget estimates.</p>
+<div class="codebox"><button class="copy" type="button">Copy</button><pre data-lang="bash">python3 scripts/training_strategy.py &quot;Extract order fields&quot; --rows 500 --gpu-hours 2 --gpus 1 --tokens 400000 --tps 120</pre></div>
+<ul>
+<li>Count reviewed training rows and preference pairs separately. Reserve validation and final test groups before augmentation. Establish a prompt or rules baseline.</li>
+<li>Pass --verifier for a tested deterministic grader. Only pass --reward-variation after observing different rewards for completions of the same prompt. Use grader-audit where supported. Sparse or constant rewards need investigation.</li>
+<li>Use --private to flag local handling. Pass --vram in GiB per device and --params in billions for a single-device weight floor. Include activations, optimizer state and workspace in a measured peak before launch.</li>
+<li>Use --budget and --price in the same currency per GPU-hour. Throughput is aggregate tokens per second across --gpus. Include all passes in --tokens. Sampling, evaluation, idle and provider fees may add cost. This is not a Tinker quote.</li>
+<li>Review heuristic routing with the user’s actual goal. Recommendations are independent of executor availability. DPO needs compatible training software. Never launch a paid job from this recommendation alone.</li>
+</ul></article>
+    <aside class="side"><dl>
+      <div><dt>Package</dt><dd><code>RenaissanceLabs-EU/skills/training-strategy</code></dd></div>
+      <div><dt>Category</dt><dd>Compute &amp; Community</dd></div>
+      <div><dt>Licence</dt><dd><span class="pill green">MIT</span></dd></div>
+      <div><dt>Files</dt><dd><ul style="margin:4px 0 0;padding-left:18px;"><li><code>SKILL.md</code></li><li><code>scripts/training_strategy.py</code></li></ul></dd></div>
+      <div><dt>Updated</dt><dd>2026-12-30</dd></div>
+    </dl></aside>
+  </div>
+</div>
+</main>
+<footer class="foot wrap">
+  <span class="brand"><img src="/assets/mark.png" alt="" width="22" height="22"> Renaissance Labs &middot; Open Agent Skills &middot; MIT</span>
+  <div class="foot-links">
+    <a href="/skills.json">skills.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/RenaissanceLabs-EU/skills">GitHub</a>
+    <a href="https://renaissancelabs.eu/">renaissancelabs.eu</a>
+  </div>
+</footer>
+<script src="/app.js?v=fb6a2417" defer></script>
+</body>
+</html>

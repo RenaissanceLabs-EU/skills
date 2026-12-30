@@ -5,6 +5,8 @@ with instructions for the agent, plus any scripts it needs.
 
 | Skill | What it does |
 |---|---|
+| [training-strategy](training-strategy/) | Select a baseline and algorithm from the task, labels, reward evidence and GPU budget. |
+| [synthetic-training-data](synthetic-training-data/) | Generate grouped extraction, arithmetic, contrastive and preference fixtures offline. |
 | [astrideval](astrideval/) | Run and safely resume AstridEval smoke/full campaigns through the native runner; audit saved evidence and export every category with source-checked family weighting, coverage and optional lower-bound scores. |
 | [benchmark-search](benchmark-search/) | Search 35,352 records across evaluation registries, benchmarks.ml/evals.ml and a primary-source supplement, with offline SQLite/BM25, multilingual vectors, evaluation-purpose ranking, generator/detector distinctions, typed routing, suite planning and a read-only MCP server. Preserves configurations, suites and catalog entry types; source metadata retains upstream terms. |
 | [metabench](metabench/) | Lean runner and native result-file reader for `lm-eval` (general) and `EuroEval` (Swedish/European): takes one Hugging Face model ID and a plain JSON benchmark list, runs both harnesses, and builds one table directly from their own result files with harness versions beside it. |

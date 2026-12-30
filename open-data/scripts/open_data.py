@@ -492,7 +492,7 @@ def main() -> int:
     p_fd.add_argument("--out", default="")
     p_fd.set_defaults(func=cmd_fetch_demo)
 
-    p_rl = sub.add_parser("build-rlvr", help="Build 100% Python-verified multilingual RLVR JSONL.")
+    p_rl = sub.add_parser("build-rlvr", help="Build 100%% Python-verified multilingual RLVR JSONL.")
     p_rl.add_argument("--countries", default="se,dk,no")
     p_rl.add_argument("--out", required=True)
     p_rl.add_argument("--qc-out", default="")
